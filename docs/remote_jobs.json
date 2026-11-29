@@ -467,9 +467,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -520,7 +521,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -106218,9 +106219,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -106255,7 +106257,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -106433,9 +106435,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -106468,7 +106471,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -140969,11 +140972,11 @@
     "pay_pending": 893,
     "location_pending": 1053,
     "excluded": 508,
-    "assessment_pending": 52,
+    "blocked": 11,
     "posting_pending": 6,
     "qualified": 53,
-    "blocked": 8,
-    "closed": 6
+    "closed": 6,
+    "assessment_pending": 49
   },
   "coverage": {
     "sources": {
@@ -141036,27 +141039,27 @@
   },
   "processing": {
     "complete": 567,
-    "waiting": 3,
+    "waiting": 0,
     "processing": 0,
-    "blocked": 1507,
+    "blocked": 1510,
     "outside_scope": 502,
     "total": 2579,
     "finished": 1069,
     "percent": 41.5,
     "new_arrivals": 0,
     "started_at": "2026-11-29T09:20:56.026841+00:00",
-    "status": "processing",
+    "status": "blocked",
     "assessment": {
-      "attempted": 23,
-      "completed": 16,
-      "seconds": 316.31,
-      "completed_per_minute": 3.04,
-      "workers": 3,
-      "waves": 5,
-      "last_wave_seconds": 47.28,
+      "attempted": 3,
+      "completed": 0,
+      "seconds": 38.65,
+      "completed_per_minute": 0.0,
+      "workers": 1,
+      "waves": 1,
+      "last_wave_seconds": 26.96,
       "verification_checked": 0
     },
-    "pause_reason": null
+    "pause_reason": "No completed results in the last wave; inspect provider/validation before continuing."
   },
-  "assessment_updated_at": "2026-11-29T09:41:10.227681+00:00"
+  "assessment_updated_at": "2026-11-29T09:42:25.278473+00:00"
 }
