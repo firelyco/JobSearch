@@ -73,6 +73,10 @@ def fetch(tenant: str) -> list[Job]:
             title=safe_str(j.get("title")),
             remote_description=safe_str(j.get("descriptionHtml") or j.get("descriptionPlain"))+"\n"+ashby_salary(j),
             employment_type=safe_str(j.get("employmentType")),
+            # Explicit workplace type overrides Ashby's sometimes-conflicting isRemote flag.
+            # Keep the existing location identity so this metadata fix does not force paid rescoring.
+            workplace_type=safe_str(j.get("workplaceType")),
+            is_remote=j.get("isRemote") if isinstance(j.get("isRemote"),bool) else None,
             location=_location(j),
             url=safe_str(j.get("jobUrl")),
             posted_at=safe_str(j.get("publishedAt")),

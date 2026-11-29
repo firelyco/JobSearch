@@ -15,6 +15,8 @@ Missing pay or remote-work wording does not hold assessment or completion: Stron
 
 ## Data flow
 
+Explicit employer workplace metadata (Hybrid/OnSite) overrides an isRemote flag, a generated Remote location prefix, and generic body text. Ashby workplace fields are retained through collection and cached snapshots. `python -m src.refresh_workplace` repairs saved Ashby workplace facts once per employer board without AI or changing assessment identities.
+
 1. `src.poll` collects the raw employer/public-feed/discovery results before the main seniority/title screen. Broad remote role queries live in `config/discovery.yml`; learned ATS boards use the existing persistent registry and source rotation.
 2. `src.remote_program_jobs.collect` builds `docs/remote_jobs.json`. ATS descriptions are stored as remote-specific metadata so existing main assessment snapshots do not change. Description checks are bounded, cached by posting input and fairly shared between visibly remote roles and roles whose work arrangement is only in the description. Failed sources and deferred work are reported.
 3. The existing serialized `fit.yml` worker runs `src.remote_assess` after the main lane. There is no competing assessment workflow. Unfinished remote batches automatically continue through the same worker and watchdog.

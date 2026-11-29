@@ -55,11 +55,11 @@ def remote_evidence(job):
     sentences=re.split(r'[\n.!?]+',body)
     evidence=[s.strip() for s in sentences if re.search(r'\bremote\b|\bremotely\b|\bworldwide\b|\banywhere\b',s,re.I)]
     proof=' '.join(evidence)
-    mode=str(job.get('workplace_type') or '').lower()
+    mode=re.sub(r'[\s_-]+','',str(job.get('workplace_type') or job.get('workplaceType') or '').lower())
     deny=re.search(r'\bhybrid\b|\bon[- ]site\b|\bnot remote\b|\bnon[- ]remote\b',location,re.I) or mode in {'hybrid','onsite','on-site'}
     hybrid_role=re.search(r'(?:this (?:role|position)|you (?:will|must)|we (?:use|require)).{0,100}(?:hybrid|in[- ]office|office.{0,20}[2-5] days)|(?:required|expected).{0,50}office.{0,25}[2-5] days',body,re.I)
     if not hybrid_role:hybrid_role=re.search(r'requires.{0,60}come into the office on short notice|must.{0,40}(?:commut|attend the office)',body,re.I)
-    if deny or hybrid_role or job.get('is_remote') is False:return {'status':'excluded','label':'On-site / hybrid','quote':location if not hybrid_role else hybrid_role.group(),'reason':'The posting is not fully remote.'}
+    if deny or hybrid_role or (job.get('is_remote') is False and mode!='remote'):return {'status':'excluded','label':'On-site / hybrid','quote':('Employer workplace type: '+str(job.get('workplace_type') or job.get('workplaceType'))) if mode in {'hybrid','onsite'} else location if not hybrid_role else hybrid_role.group(),'reason':'The posting is not fully remote.'}
     if re.search(r'work (?:model|arrangement).{0,20}(?:to confirm|unconfirmed|to be determined)',body,re.I):return {'status':'pending','label':'Work arrangement unconfirmed','quote':location,'reason':'The employer explicitly leaves the work arrangement unconfirmed.'}
     explicit=bool(job.get('is_remote') is True or mode=='remote' or re.search(r'\bremote\b',location,re.I) or re.search(r'fully remote|100% remote|remote (?:role|position|job)|work remotely|remote[- ]first|work from anywhere',proof,re.I))
     if not explicit:return {'status':'pending','label':'Remote arrangement unverified','quote':location,'reason':'Fully remote work is not established.'}
@@ -224,6 +224,9 @@ def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,l
     for j in candidates:
         previous_job=prior_jobs.get(key(j),{})
         if previous_job.get('remote_jd') and snapshot_hash(previous_job)==snapshot_hash(j):j['remote_jd']=previous_job['remote_jd']
+        if snapshot_hash(previous_job)==snapshot_hash(j) and not j.get('workplace_type'):
+            for field in ('workplace_type','is_remote','workplace_check'):
+                if field in previous_job:j[field]=previous_job[field]
     for j in candidates:
         if j.get('remote_description'):j['remote_jd']=plain(j['remote_description'])
         cached=cache.get('remote-jd:'+j.get('url','')+':'+snapshot_hash(j),{})
