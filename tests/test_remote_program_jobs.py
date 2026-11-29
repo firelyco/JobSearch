@@ -15,6 +15,13 @@ def score(j,career='strong',**overrides):
     return {**POLICY,'validated':True,'career_fit':career,'recommendation':'medium','comp_status':'below_floor','job_snapshot_hash':snapshot_hash(j),'scored_at':'2026-11-29T00:00:00Z','reason':'Career evidence supports this role. Posted base salary is below the minimum or location requires confirmation.',**overrides}
 
 class RemoteEligibility(unittest.TestCase):
+    def test_amazon_excluded_without_affecting_other_employers(self):
+        for changes in [dict(company='amazon'),dict(company='Amazon.com Services LLC'),dict(company='Amazon Web Services'),dict(company='AWS'),dict(source='amazon_jobs'),dict(url='https://www.amazon.jobs/en/jobs/123')]:
+            j=job(**changes)
+            self.assertTrue(r.excluded_employer(j))
+            self.assertEqual(r.classify(j,{key(j):score(j)},POLICY)['status'],'excluded')
+            self.assertEqual(remote_assess.pending(r.build([j],{},POLICY,now=NOW),{},POLICY),[])
+        self.assertFalse(r.excluded_employer(job(company='Other startup')))
     def test_broad_titles_not_just_senior_tpm(self):
         for title in ['TPM','Technical Program Manager','Manager TPM','Director TPM','VP Technical Program Management','Program Manager','Head of Program Management','Engineering Program Manager','VP Enterprise PMO']:
             self.assertTrue(r.role_candidate(job(title=title)),title)

@@ -28,4 +28,9 @@ assert(!r.isApplied(a,{'ashby:Startup:1':'reviewing'}));
 assert(r.isApplied({...a,aliases:['other:key']},{'other:key':'applied'}));
 assert(r.isApplied(a,{}, {'ashby:Startup:1':{applied_at:'2026-11-29'}}));
 assert(html.includes('<th>Applied</th><th>Role</th><th>Company</th>'));
+for(const extra of [{company:'amazon'},{company:'Amazon.com Services LLC'},{company:'Amazon Web Services'},{company:'AWS'},{source:'amazon_jobs'},{url:'https://www.amazon.jobs/en/jobs/123'}]){
+  const amazon=job('amazon',extra);
+  assert.equal(r.select({jobs:[amazon,a]}).length,1);
+  assert.equal(r.select({jobs:[{...amazon,remote:{status:'excluded'}}]},{view:'excluded'}).length,0);
+}
 console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');

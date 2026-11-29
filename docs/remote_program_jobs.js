@@ -3,11 +3,13 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const jobKey=j=>[j.source,j.company,j.id].join(':');
   const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:'';}catch{return '';}};
+  const excludedEmployer=j=>j.source==='amazon_jobs'||/^amazon(?:\.com)?(?:\b|_)/i.test(String(j.company||'').trim())||String(j.company||'').toLowerCase().trim()==='aws'||/^https:\/\/(?:[^/]+\.)?amazon\.jobs(?:\/|$)/i.test(safeURL(j.url));
   const isApplied=(job,statuses={},history={})=>[jobKey(job),...(job.aliases||[])].some(k=>history[k]||['applied','interviewing','rejected'].includes(statuses[k]));
   const unfinished=['assessment_pending','processing','blocked','location_pending','pay_pending','posting_pending'];
   const views={matches:['qualified'],pending:unfinished,blocked:unfinished,excluded:['excluded','closed']};
   function select(report,filters={},statuses={}){
     const now=Date.now();return (report.jobs||[]).filter(j=>{
+      if(excludedEmployer(j))return false;
       const r=j.remote||{},aliases=[jobKey(j),...(j.aliases||[])],status=aliases.map(k=>statuses[k]).find(s=>s&&s!=='new')||'new';
       if(!views[filters.view||'matches'].includes(r.status))return false;
       const blocked=r.processing_stage==='blocked'||r.status==='blocked';
