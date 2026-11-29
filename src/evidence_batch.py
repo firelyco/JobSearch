@@ -178,7 +178,9 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
             if metrics_token is None:metrics.blocked(job,category)
             log.warning('Assessment pending for %s (%s); no unpersisted verdict published',job_key,category)
             return job_key,None
-    with ThreadPoolExecutor(max_workers=min(max(1,min(6,int(os.environ.get('FIT_WORKERS','3')))),len(selected))) as pool:
+    # Remote drain may opt into a higher bounded cap; main-lane defaults stay unchanged.
+    cap=24 if os.environ.get('FIT_REMOTE_PARALLEL')=='true' else 6
+    with ThreadPoolExecutor(max_workers=min(max(1,min(cap,int(os.environ.get('FIT_WORKERS','3')))),len(selected))) as pool:
         for future in as_completed([pool.submit(evaluate,j) for j in selected]):
             job_key,verdict=future.result()
             if verdict is None:continue

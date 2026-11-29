@@ -33,6 +33,18 @@ class RemoteProcessing(unittest.TestCase):
             a.drain(report,state,POLICY,scores,{}, {},scorer=lambda **kw:self.fail('Completed jobs must be reused'))
         self.assertEqual(state['attempts'],counts)
 
+    def test_remote_pool_ramps_up_and_backs_off_without_changing_retry_policy(self):
+        report=self.report(50);state={};sizes=[]
+        def scorer(**kw):
+            sizes.append(len(kw['jobs']));result=dict(kw['existing'])
+            for j in kw['jobs']:
+                result[key(j)]=score(j);kw['on_scored'](result)
+            return result
+        a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
+        self.assertEqual(sizes[:3],[6,10,14])
+        self.assertLessEqual(max(sizes),24)
+        self.assertEqual(report['processing']['finished'],50)
+
     def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
         report=self.report();state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])

@@ -34,8 +34,8 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
     """Bound paid concurrency; reserve only the next wave, checkpoint each result."""
     started=clock();deadline=started+max(0,minutes)*60
     processing.freeze(report,state)
-    worker_cap=max(1,min(6,workers))
-    workers=max(1,min(worker_cap,state.get('throughput',{}).get('workers',worker_cap)))
+    worker_cap=max(1,min(24,workers))
+    workers=max(1,min(worker_cap,state.get('throughput',{}).get('workers',6)))
     attempted=set();completed=0;waves=0;last_publish=started
     cutoff=assessment_scope.cutoff()
     def classify(jobs=None):
@@ -90,7 +90,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
             elapsed=max(.001,clock()-score_start)
             successes=sum(state['attempts'][key(j)]['status']=='complete' for j in selected)
             if successes<len(selected):workers=max(1,workers//2)
-            elif workers<worker_cap:workers+=1
+            elif workers<worker_cap:workers=min(worker_cap,workers+4)
             os.environ['FIT_WORKERS']=str(workers)
             state['throughput']={'attempted':len(attempted),'completed':completed,'seconds':round(elapsed,2),
                 'completed_per_minute':round(completed*60/elapsed,2),'workers':workers,'waves':waves,
@@ -108,7 +108,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
 def main(argv=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=2000)
-    parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=6)
+    parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=24)
     args=parser.parse_args(argv)
     docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});state=remote.read(docs/'remote_fit_state.json',{'attempts':{}});policy=remote.read(docs/'fit_policy.json',{})
     if not report:return 1 if args.should_continue else 0
@@ -123,6 +123,7 @@ def main(argv=None):
     actual={'context_hash':context_hash(profile,rules,fit._fit_model()),'fitment_skill_hash':rules['fitment_skill_hash'],'scorer_revision':scorer_revision()}
     if any(policy.get(k)!=v for k,v in actual.items()):raise RuntimeError('Main assessment policy changed; remote assessments await policy reconciliation.')
     scores=remote.combined_scores(fit.load_json(fit.FIT_FILE,{}),remote.read(docs/'remote_fit_scores.json',{}))
+    os.environ['FIT_REMOTE_PARALLEL']='true'
     os.environ['FIT_WORKERS']=str(max(1,min(6,args.workers)))
     from src.checkpoint_publisher import Publisher
     publisher=Publisher(docs.parent) if os.environ.get('GITHUB_ACTIONS')=='true' else None
