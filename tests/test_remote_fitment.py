@@ -81,3 +81,15 @@ class RequiredRemoteGuardrails(unittest.TestCase):
                      'Deep expertise in EVT, DVT, PVT is preferred.']:
             v=EvidenceVerdict('strong','Reviewed','none',{'validated':True},{})
             self.assertEqual(f.enforce_required_guardrails(v,text,rules).recommendation,'strong')
+
+
+class OptionalCitationRecovery(unittest.TestCase):
+    def test_only_unrequired_noncritical_invented_job_criteria_are_removed(self):
+        prior={'extraction':{'requirements':[{'id':'R1','quote':'20+ years TPM leadership','required':False,'critical':False},
+            {'id':'R2','quote':'Mandatory specialized work','required':True,'critical':True}]},
+            'independent_review':{'requirements':[{'id':'R1','required':False,'critical':False},{'id':'R2','required':True,'critical':True}],
+                'policy_steps':[{'requirement_ids':['R1','R2']}], 'accepted_differentiator_evidence':[]}}
+        result=f.recover_optional_citations(prior,'Actual employer description here')
+        self.assertEqual([q['id'] for q in result['extraction']['requirements']],['R2'])
+        self.assertEqual(result['independent_review']['policy_steps'][0]['requirement_ids'],['R2'])
+        self.assertEqual(len(prior['extraction']['requirements']),2)

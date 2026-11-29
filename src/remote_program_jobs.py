@@ -160,8 +160,8 @@ def classify(job,scores,policy,state=None):
         if salary['status']=='excluded':reasons.append(salary['reason'])
         if verdict=='pass':reasons.append(score.get('reason') or 'Approved fitment skill found a central mismatch.')
     else:
-        if job.get('remote_source_unverified') or job.get('open_status')=='unverified_source_failure':reasons.append('Posting is absent from the current collection or its source is unavailable; open status needs verification.');status='posting_pending'
-        if str(job.get('company','')).lower() in {'jobgether','ladders'}:reasons.append('Aggregator posting: the original employer and employment terms need verification.');status='posting_pending'
+        if job.get('remote_source_unverified') or job.get('open_status')=='unverified_source_failure':reasons.append('Posting is absent from the current collection or its source is unavailable; open status needs verification.');status='posting_pending' if len(posting_text(job))<200 else status
+        if str(job.get('company','')).lower() in {'jobgether','ladders'}:reasons.append('Aggregator posting: the original employer and employment terms need verification.');status='posting_pending' if len(posting_text(job))<200 else status
         if remote['status']=='pending':reasons.append('Remote work not confirmed; confirm with the employer.')
         if salary['status']=='pending':reasons.append('Pay not published in the captured posting; confirm with the employer.')
         if verdict not in {'strong','middle'}:

@@ -105,3 +105,24 @@ def enforce_required_guardrails(verdict,jd,rules):
         'finding':'excluded','reason':'Required deep EVT/DVT/PVT expertise exceeds the program-level hardware experience permitted by the source skill.'},
         public=dict(verdict.public))
     return verdict
+
+
+def recover_optional_citations(prior,jd):
+    """Discard invented optional job criteria; required evidence still fails closed."""
+    import copy,unicodedata
+    def norm(text):
+        return ' '.join(re.sub(r"['\u2019\u2018\ufffd\u2013\u2014-]",' ',unicodedata.normalize('NFKC',str(text)).casefold()).split())
+    result=copy.deepcopy(prior);review=result.get('independent_review') or {}
+    checks={q.get('id'):q for q in review.get('requirements',[])};removed=[]
+    for q in result.get('extraction',{}).get('requirements',[]):
+        c=checks.get(q.get('id'),{})
+        if q.get('required') is False and q.get('critical') is False and c.get('required') is False and c.get('critical') is False:
+            quote=q.get('quote','')
+            if len(quote.strip())<8 or norm(quote) not in norm(jd):removed.append(q['id'])
+    if not removed:return prior
+    result['extraction']['requirements']=[q for q in result['extraction']['requirements'] if q['id'] not in removed]
+    review['requirements']=[q for q in review.get('requirements',[]) if q.get('id') not in removed]
+    for step in review.get('policy_steps',[]):step['requirement_ids']=[i for i in step.get('requirement_ids',[]) if i not in removed]
+    for edge in review.get('accepted_differentiator_evidence',[]):edge['requirement_ids']=[i for i in edge.get('requirement_ids',[]) if i not in removed]
+    result['remote_optional_citation_audit']={'removed_ids':removed,'reason':'Not present in employer JD; both extraction and independent review marked optional/noncritical.'}
+    return result
