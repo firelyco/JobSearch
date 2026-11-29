@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T09:37:45.205518+00:00",
+  "updated_at": "2026-11-29T09:38:25.295986+00:00",
   "attempts": {
     "ashby:openai:1f1ea997-283b-4d49-b25b-e8dbe2491938": {
       "snapshot": "61474ed6062b38b84734f083f28c1df634cc99b8a8e7886d84e94e9d7f9df2ee",
@@ -862,7 +862,7 @@
       "job_snapshot_hash": "b6b52988291dbae8606b594cc7bfb77d9ab4a4da212dd69c56794cbaf7b37434",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -871,7 +871,7 @@
       "job_snapshot_hash": "8b298b2269ea0f8ba4dc7c39032b9cb8b571ea9ac0333cca77c71537e45f60fc",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -880,7 +880,7 @@
       "job_snapshot_hash": "cf0a3d305d5b62d16c103fafe4aa1bf0370006086973f16bedb35dc26d61bdbc",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -889,7 +889,7 @@
       "job_snapshot_hash": "3c75e8f20e4af125a880b4a1c6ae6cd40022726a40e4167738a1f08be75b4213",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -898,16 +898,17 @@
       "job_snapshot_hash": "9ed3e52e5946b088d9c606717872ab4b58ff49d62d80289995cdee04fb7d08bf",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "ashby:harvey:9ea6dcda-7869-4181-b493-2822bbc14097": {
       "snapshot": "6d3b0bac282dcb0c993d30600eb9c0802ddccedb1a921616d87f979fdd71b7fd",
       "job_snapshot_hash": "6d3b0bac282dcb0c993d30600eb9c0802ddccedb1a921616d87f979fdd71b7fd",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -916,7 +917,7 @@
       "job_snapshot_hash": "9f9955e9663a2161b36e467591502c44d2860d010dfc71ce9c138d997182ccee",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T09:37:15.098603+00:00",
       "pipeline_version": "remote-v1"
     }
@@ -3507,13 +3508,13 @@
     "started_at": "2026-11-29T09:20:56.026841+00:00"
   },
   "throughput": {
-    "attempted": 16,
-    "completed": 10,
-    "seconds": 256.65,
-    "completed_per_minute": 2.34,
-    "workers": 7,
-    "waves": 4,
-    "last_wave_seconds": 34.28,
+    "attempted": 23,
+    "completed": 16,
+    "seconds": 316.31,
+    "completed_per_minute": 3.04,
+    "workers": 3,
+    "waves": 5,
+    "last_wave_seconds": 47.28,
     "verification_checked": 0
   }
 }
