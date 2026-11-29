@@ -15,6 +15,20 @@ def score(j,career='strong',**overrides):
     return {**POLICY,'validated':True,'career_fit':career,'recommendation':'medium','comp_status':'below_floor','job_snapshot_hash':snapshot_hash(j),'scored_at':'2026-11-29T00:00:00Z','reason':'Career evidence supports this role. Posted base salary is below the minimum or location requires confirmation.',**overrides}
 
 class RemoteEligibility(unittest.TestCase):
+    def test_explicit_workplace_type_overrides_legacy_remote_label_and_flag(self):
+        for mode in ['Hybrid','OnSite','On-site','On Site']:
+            j=job(is_remote=True,workplace_type=mode)
+            row=r.classify(j,{key(j):score(j)},POLICY)
+            self.assertEqual(row['status'],'excluded',mode)
+            self.assertIn(mode,row['remote']['quote'])
+    def test_verified_workplace_metadata_survives_legacy_collection_cache(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);docs=root/'docs';j=job();typed={**j,'workplace_type':'Hybrid','is_remote':True}
+            r.write(docs/'remote_jobs.json',r.build([typed],{},POLICY,now=NOW))
+            report=r.collect([j],{}, {},POLICY,root=root,now=NOW,limit=0)
+            self.assertEqual(report['jobs'][0]['workplace_type'],'Hybrid')
+            self.assertEqual(report['jobs'][0]['remote']['status'],'excluded')
+            self.assertEqual(snapshot_hash(report['jobs'][0]),snapshot_hash(j))
     def test_amazon_excluded_without_affecting_other_employers(self):
         for changes in [dict(company='amazon'),dict(company='Amazon.com Services LLC'),dict(company='Amazon Web Services'),dict(company='AWS'),dict(source='amazon_jobs'),dict(url='https://www.amazon.jobs/en/jobs/123')]:
             j=job(**changes)

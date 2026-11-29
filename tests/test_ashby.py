@@ -15,6 +15,16 @@ def addr(region, country):
 
 
 class TestAshbyLocation(unittest.TestCase):
+    def test_explicit_hybrid_workplace_is_preserved_despite_remote_flag(self):
+        from unittest.mock import patch,MagicMock
+        from src.adapters import ashby
+        from src.remote_program_jobs import remote_evidence
+        response=MagicMock(status_code=200)
+        response.json.return_value={'jobs':[{'id':'cogent-case','title':'Technical Program Manager','location':'New York, NY','isRemote':True,'workplaceType':'Hybrid','jobUrl':'https://jobs.ashbyhq.com/cogent-security/cogent-case'}]}
+        with patch.object(ashby.requests,'get',return_value=response):rows=ashby.fetch('cogent-security')
+        self.assertEqual(rows[0]['workplace_type'],'Hybrid')
+        self.assertTrue(rows[0]['is_remote'])
+        self.assertEqual(remote_evidence(rows[0])['status'],'excluded')
 
     def test_current_fields_build_full_location(self):
         # Ashby dropped `locationName`; reading it left every location blank.
