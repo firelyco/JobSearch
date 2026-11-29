@@ -65,3 +65,19 @@ class RemoteFitment(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class RequiredRemoteGuardrails(unittest.TestCase):
+    def test_deep_required_build_expertise_cannot_be_replaced_by_program_alignment(self):
+        from src.evidence_fit import EvidenceVerdict
+        rules={'_fitment_skill':'- Deep hardware bring-up / EVT-DVT-PVT ownership (he has program-level hardware alignment only).'}
+        jd='Minimum requirements for the role: Deep expertise in the NPI lifecycle and builds (EVT, DVT, PVT), BOM and ECO management. An ideal candidate also has: IoT.'
+        v=EvidenceVerdict('strong','Reviewed','none',{'validated':True},{})
+        result=f.enforce_required_guardrails(v,jd,rules)
+        self.assertEqual(result.recommendation,'not')
+        self.assertEqual(result.public['verdict'],'pass')
+        self.assertIn('EVT',result.private['remote_guardrail_audit']['job_quote'])
+        for text in ['Minimum requirements: Program-level hardware NPI alignment. Preferred qualifications: Deep expertise in EVT, DVT, PVT.',
+                     'Deep expertise in EVT, DVT, PVT is preferred.']:
+            v=EvidenceVerdict('strong','Reviewed','none',{'validated':True},{})
+            self.assertEqual(f.enforce_required_guardrails(v,text,rules).recommendation,'strong')

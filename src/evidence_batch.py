@@ -145,10 +145,13 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
                         checkpoint=checkpoint)
                 else:
                     verdict=fit_scorer.score_fit(profile,job,jd,client=client,model=model,rules=rules)
+            if rules.get('fit_policy_version')=='remote-skill-three-v1':
+                from src.remote_fitment import enforce_required_guardrails
+                verdict=enforce_required_guardrails(verdict,jd,rules)
             if verdict.public.get('career_fit')=='strong' and verdict.public.get('validated') is True:
                 # Verify new shortlist entries before publication, independently of AI.
                 from src.refresh_salaries import retrieve,apply_check
-                check=retrieve(job)
+                check=retrieve(job,floor=rules.get('comp_floor_usd',250000))
                 updated=apply_check({**verdict.public,'recommendation':verdict.recommendation,
                     'reason':verdict.reason,'step':verdict.step},check)
                 verdict.recommendation=updated.pop('recommendation')
