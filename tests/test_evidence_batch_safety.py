@@ -84,3 +84,26 @@ class ExhaustedRemoteBudget(unittest.TestCase):
                 fake_client=None,jd_text_for={KEY:'Employer program management duties.'},stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None)
         self.assertEqual(scores[KEY]['failure_category'],'attempt_budget_exhausted')
         self.assertFalse(scores[KEY]['validated']);client.assert_not_called()
+
+
+class RollingEvidenceAdmission(unittest.TestCase):
+    def test_fast_worker_takes_next_job_while_first_job_is_still_running(self):
+        import threading,time
+        third=threading.Event();started=[]
+        jobs=[{**JOB,'id':str(i)} for i in range(5)]
+        def assess(profile,job,*args,**kw):
+            if job['id']=='0':self.assertTrue(third.wait(2),'A slow job must not block admission after another worker finishes')
+            if job['id']=='2':third.set()
+            return EvidenceVerdict('medium','Reviewed','evidence',{'career_fit':'medium','validated':True},{})
+        with patch.dict('os.environ',{'FIT_REMOTE_PARALLEL':'true','FIT_WORKERS':'2','FIT_RESUME_PIPELINE':'false'}),patch('src.evidence_batch.fit_scorer.score_fit',side_effect=assess),patch('src.evidence_batch.save_private'):
+            result=run(jobs=jobs,profile={},existing={},rules={'fit_policy_version':'remote-skill-three-v1'},
+                max_jobs=5,rescore=False,fake_client=object(),jd_text_for={':'.join([j['source'],j['company'],j['id']]):'Employer duties' for j in jobs},
+                stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None,on_started=lambda j:started.append(j['id']),admission_deadline=time.monotonic()+5)
+        self.assertEqual(len(result),5);self.assertEqual(len(started),5)
+    def test_expired_deadline_skips_all_model_and_attempt_work(self):
+        import time
+        with patch('src.evidence_batch.fit_scorer.score_fit') as model,patch('src.evidence_batch.cache.reserve') as reserve:
+            result=run(jobs=[JOB],profile={},existing={},rules={},max_jobs=1,rescore=False,fake_client=None,
+                jd_text_for={KEY:'Employer duties'},stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None,
+                admission_deadline=time.monotonic()-1,on_started=lambda j:self.fail('Must not mark unstarted job as processing'))
+        self.assertEqual(result,{});model.assert_not_called();reserve.assert_not_called()

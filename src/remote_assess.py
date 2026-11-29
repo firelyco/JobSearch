@@ -1,5 +1,5 @@
 """Continuously drain a frozen remote cohort using the approved private scorer."""
-import argparse, json, os, time
+import argparse, json, os, time, threading
 from datetime import datetime, timezone
 from src import fit, assessment_scope, remote_processing as processing, remote_fitment
 from src import remote_program_jobs as remote
@@ -166,6 +166,64 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
     return scores
 
 
+def drain_stream(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,workers=24,
+                 scorer=fit.run,fetcher=processing.fetch,persist=lambda:None,publish=lambda:None,clock=time.monotonic):
+    """Rolling admission uses the bounded evidence pool, without wave barriers."""
+    begin=clock();deadline=begin+max(0,minutes)*60;processing.freeze(report,state)
+    lock=threading.RLock();started=set();completed=set();last_results=dict(scores);last_publish=[begin]
+    by_key={key(j):j for j in report['jobs']};checked=[0]
+    def classify(jobs=None):
+        for j in report['jobs'] if jobs is None else jobs:
+            j['remote']=remote.classify(j,scores,policy,state)
+            j['remote']['processing_stage']=processing.stage(j)
+        report['processing']=processing.summary(report,state)
+    classify()
+    def fact_saved(j):
+        k=key(j);report['jobs'][report['jobs'].index(by_key[k])]=j;by_key[k]=j;checked[0]+=1
+        if k in state.get('source_retry_keys',[]):state['source_retry_keys'].remove(k)
+    processing.verify_batch(facts_pending(report,state),workers=16,seconds=min(90,max(0,deadline-clock())),fetcher=fetcher,on_saved=fact_saved,clock=clock)
+    classify();persist();publish();last_publish[0]=clock()
+    jobs=pending(report,state,policy)[:max(0,max_jobs)]
+    cap=max(1,min(24,workers));os.environ['FIT_WORKERS']=str(cap)
+    def on_started(j):
+        with lock:
+            k=key(j);a=state.setdefault('attempts',{}).get(k,{})
+            same=a.get('snapshot')==snapshot_hash(j) and a.get('context_hash')==policy['context_hash']
+            state['attempts'][k]={'snapshot':snapshot_hash(j),'job_snapshot_hash':snapshot_hash(j),'context_hash':policy['context_hash'],
+                'count':(a.get('count',0) if same else 0)+1,'status':'processing',
+                'last_attempt_at':datetime.now(timezone.utc).isoformat(),'pipeline_version':'remote-v1'}
+            started.add(k);j['remote']=remote.classify(j,scores,policy,state)
+            j['remote']['processing_stage']=processing.stage(j)
+    stopped=[]
+    def save(updated):
+        with lock:
+            changed=[k for k,v in updated.items() if k in started and v!=last_results.get(k)]
+            scores.update(updated)
+            for k in changed:
+                last_results[k]=scores[k];a=state['attempts'][k]
+                if remote.current_score(by_key[k],scores,policy):a['status']='complete';completed.add(k)
+                elif scores[k].get('failure_category')=='attempt_budget_exhausted':a.update(status='exhausted',reason=scores[k]['reason'])
+                else:a.update(status='failed',reason='No validated result; private retry ledger retained.')
+            classify([by_key[k] for k in changed]);persist()
+        if clock()-last_publish[0]>=60:publish();last_publish[0]=clock()
+    if jobs and clock()<deadline:
+        result=scorer(jobs=jobs,profile=profile,rules=rules,existing=scores,max_jobs=len(jobs),rescore=False,
+            on_scored=save,on_started=on_started,admission_deadline=deadline,on_admission_stopped=stopped.append,
+            job_keys=[key(j) for j in jobs],jd_text_for={key(j):remote.posting_text(j) for j in jobs})
+        save(result)
+    for k in started:
+        a=state['attempts'][k]
+        if a['status']=='processing':a.update(status='failed',reason='No validated result; private retry ledger retained.')
+    elapsed=max(.001,clock()-begin)
+    state['throughput']={'attempted':len(started),'completed':len(completed),'seconds':round(elapsed,2),
+        'completed_per_minute':round(len(completed)*60/elapsed,2),'workers':cap,'scheduling':'rolling',
+        'verification_checked':checked[0]}
+    if stopped:
+        state['provider_pause']=stopped[-1];state['provider_pause_collection']=report.get('checked_at')
+    else:state.pop('provider_pause',None);state.pop('provider_pause_collection',None)
+    classify();persist();publish();return scores
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=2000)
@@ -233,7 +291,7 @@ def main(argv=None):
             scores.update(value);original(value)
         kwargs['on_scored']=update
         result=fit.run(**kwargs);scores.update(result);return result
-    drain(report,state,policy,scores,profile,rules,max_jobs=max(0,args.max),minutes=args.minutes,workers=args.workers,
+    drain_stream(report,state,policy,scores,profile,rules,max_jobs=max(0,args.max),minutes=args.minutes,workers=args.workers,
           scorer=scorer,persist=persist,publish=publish,fetcher=processing.fetch_with_archive)
     remote.reconcile(docs.parent)
     print(json.dumps({'throughput':state.get('throughput',{}),'processing':report.get('processing',{})}))

@@ -75,6 +75,41 @@ class RemoteProcessing(unittest.TestCase):
         self.assertNotIn('provider_pause',state)
         self.assertTrue(all(v['count']==1 and v['status']=='exhausted' for v in state['attempts'].values()))
 
+    def test_rolling_admission_does_not_reserve_future_jobs_and_reuses_completed(self):
+        report=self.report(25);state={};ticks=[0]
+        def scorer(**kw):
+            self.assertEqual(len(kw['jobs']),25);self.assertFalse(kw['rescore'])
+            result=dict(kw['existing'])
+            for j in kw['jobs']:
+                if ticks[0]>=kw['admission_deadline']:break
+                kw['on_started'](j);result[key(j)]=score(j);kw['on_scored'](result);ticks[0]+=30
+            return result
+        scores=a.drain_stream(report,state,POLICY,{}, {},{},minutes=1,scorer=scorer,clock=lambda:ticks[0])
+        self.assertEqual(len(state['attempts']),2)
+        self.assertEqual(report['processing']['waiting'],23)
+        self.assertEqual(state['throughput']['scheduling'],'rolling')
+        def rest(**kw):
+            result=dict(kw['existing'])
+            for j in kw['jobs']:
+                self.assertNotIn(key(j),scores);kw['on_started'](j);result[key(j)]=score(j);kw['on_scored'](result)
+            return result
+        scores=a.drain_stream(report,state,POLICY,scores,{}, {},scorer=rest)
+        self.assertEqual(report['processing']['waiting'],0)
+        self.assertEqual(report['processing']['blocked'],0)
+        a.drain_stream(report,state,POLICY,scores,{}, {},scorer=lambda **kw:self.fail('Completed jobs are cached'))
+
+    def test_rolling_provider_stop_retains_unstarted_queue_and_budget(self):
+        report=self.report(25);state={}
+        def scorer(**kw):
+            result=dict(kw['existing'])
+            for j in kw['jobs'][:6]:
+                kw['on_started'](j);result[key(j)]={'recommendation':'review','validated':False,'failure_category':'provider_unavailable'}
+            kw['on_scored'](result);kw['on_admission_stopped']('Provider unavailable');return result
+        a.drain_stream(report,state,POLICY,{}, {},{},scorer=scorer)
+        self.assertEqual(len(state['attempts']),6)
+        self.assertEqual(report['processing']['waiting'],25)
+        self.assertEqual(state['provider_pause'],'Provider unavailable')
+
     def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
         report=self.report();state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])

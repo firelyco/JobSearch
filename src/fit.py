@@ -79,6 +79,9 @@ def run(
     now: datetime | None = None,
     on_scored=None,
     job_keys: list[str] | None = None,
+    on_started=None,
+    admission_deadline=None,
+    on_admission_stopped=None,
 ) -> dict:
     """Score fit for jobs lacking a cached verdict. Returns the updated scores dict.
 
@@ -97,7 +100,7 @@ def run(
     if rules.get('evidence_required'):
         from src.evidence_batch import run as run_evidence
         return run_evidence(jobs=jobs,profile=profile,existing=scores,rules=rules,max_jobs=max_jobs,rescore=rescore,
-            fake_client=fake_client,jd_text_for=jd_text_for,stamp=stamp,model=_fit_model(),on_scored=on_scored,job_keys=job_keys)
+            fake_client=fake_client,jd_text_for=jd_text_for,stamp=stamp,model=_fit_model(),on_scored=on_scored,job_keys=job_keys,on_started=on_started,admission_deadline=admission_deadline,on_admission_stopped=on_admission_stopped)
     raise RuntimeError('Private skill evidence assessment is required; generic scoring is retired')
 
 

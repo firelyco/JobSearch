@@ -2,6 +2,7 @@
 import logging
 import os
 import time
+import threading
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from datetime import datetime
 from src import fit_scorer,jd_fetch,llm_client
@@ -66,7 +67,7 @@ def reusable_extraction(prior,profile,job,jd,rules,model,fingerprint):
         'repair_errors':(prior.get('_revalidation_errors') or prior.get('validation_errors',[])) if prior.get('public',{}).get('fitment_skill_hash')==rules.get('fitment_skill_hash') else []}
 
 
-def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,stamp,model,on_scored,job_keys):
+def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,stamp,model,on_scored,job_keys,on_started=None,admission_deadline=None,on_admission_stopped=None):
     # Keep completed records when a posting leaves the feed; reappearance is not a new assessment.
     scores=dict(existing)
     jobs=[j for j in jobs if assessment_scope.allowed(j)]
@@ -84,12 +85,15 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
         if changed and score.get('recommendation')=='strong' and score.get('validated') is True:return 0
         if score.get('recommendation') not in cache.FINAL:return 1
         return 2 if changed else 3  # Freshness-only source checks follow real assessment work.
-    pending.sort(key=lambda j:j.get('posted_at') or j.get('first_seen_at') or '',reverse=True)
+    pending.sort(key=lambda j:(j.get('first_seen_at') or j.get('posted_at') or '') if rules.get('fit_policy_version')=='remote-skill-three-v1' else (j.get('posted_at') or j.get('first_seen_at') or ''),reverse=True)
     pending.sort(key=priority)
     selected=pending[:max(0,max_jobs)]
     if not selected:return scores
+    admission_stop=threading.Event();transport_lock=threading.Lock();transport_streak=[0]
     def evaluate(job):
         job_key=key(job)
+        if admission_stop.is_set() or (admission_deadline is not None and time.monotonic()>=admission_deadline):return job_key,None
+        if on_started:on_started(job)
         attempt=None
         from src import metrics_history as metrics
         metrics_token=None
@@ -171,6 +175,7 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
             verdict.private.update(assessment_cache_key=semantic_key,semantic_context_hash=context)
             save_private(verdict.private,job_key=job_key)
             cache.finish(job_key,attempt,'complete' if verdict.recommendation in cache.FINAL else 'incomplete')
+            with transport_lock:transport_streak[0]=0
             log.info('Evidence final storage seconds=%.3f',time.monotonic()-storage_started)
             if metrics_token is None:metrics.reused(job,'revalidated_without_ai')
             metrics.finish(metrics_token,'complete' if verdict.recommendation in cache.FINAL else 'incomplete',verdict=verdict.recommendation)
@@ -193,6 +198,16 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
                     'failure_category':'attempt_budget_exhausted','reason':'Private automatic attempt budget exhausted; no new fit verdict. Manual review required.',
                     'context_hash':context,'job_snapshot_hash':snapshot_hash(job),'scored_at':stamp,
                     'fitment_skill_hash':rules.get('fitment_skill_hash')}
+            if rules.get('fit_policy_version')=='remote-skill-three-v1':
+                transport=(type(error).__name__ in {'RateLimitError','APIStatusError','APIConnectionError','APITimeoutError','InternalServerError','AuthenticationError','PermissionDeniedError','ReadTimeout','ConnectTimeout','ConnectionError'} or str(error).startswith(('Private assessment read HTTP ','Private evidence storage HTTP ')))
+                if transport and admission_deadline is not None:
+                    with transport_lock:
+                        transport_streak[0]+=1
+                        if transport_streak[0]>=6:admission_stop.set()
+                return job_key,{'recommendation':'review','validated':False,'assessment_status':'pending',
+                    'failure_category':'provider_unavailable' if transport else 'review_error',
+                    'reason':'Assessment transport unavailable; retry budget retained.' if transport else 'Review could not be validated; bounded retry retained.',
+                    'context_hash':context,'job_snapshot_hash':snapshot_hash(job),'scored_at':stamp,'fitment_skill_hash':rules.get('fitment_skill_hash')}
             return job_key,None
     # Remote drain may opt into a higher bounded cap; main-lane defaults stay unchanged.
     cap=24 if os.environ.get('FIT_REMOTE_PARALLEL')=='true' else 6
@@ -203,5 +218,6 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
             scores[job_key]=verdict
             if on_scored:on_scored(scores)
             log.info('Evidence rating %s %s',job_key,verdict['recommendation'])
+    if admission_stop.is_set() and on_admission_stopped:on_admission_stopped('Repeated assessment transport failures; provider recovery required.')
     log.info('Evidence refresh checked %d roles; %d remain',len(selected),len(pending)-len(selected))
     return scores
