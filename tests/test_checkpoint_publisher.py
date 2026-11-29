@@ -9,6 +9,15 @@ def git(root,*args):
     return subprocess.run(['git',*args],cwd=root,check=True,capture_output=True,text=True)
 
 class MergeTests(unittest.TestCase):
+    def test_cleared_pause_publishes_without_resetting_attempts_or_overwriting_new_failure(self):
+        base={'provider_pause':'old','provider_pause_collection':'collection','attempts':{'job':{'count':2}}}
+        local={'attempts':base['attempts']}
+        merged=merge_state(base,local,base)
+        self.assertNotIn('provider_pause',merged)
+        self.assertNotIn('provider_pause_collection',merged)
+        self.assertEqual(merged['attempts'],base['attempts'])
+        latest={**base,'provider_pause':'new failure'}
+        self.assertEqual(merge_state(base,local,latest)['provider_pause'],'new failure')
     def test_newer_completed_review_beats_pending_and_freshness_only_old_review(self):
         old={'validated':True,'recommendation':'strong','scored_at':'2026-10-20','jd_checked_at':'2026-10-29'}
         new={**old,'recommendation':'medium','scored_at':'2026-10-28'}
