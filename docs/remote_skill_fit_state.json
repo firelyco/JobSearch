@@ -2585,15 +2585,15 @@
     ],
     "started_at": "2026-11-29T11:58:37.394704+00:00"
   },
-  "updated_at": "2026-11-29T13:29:37.442021+00:00",
+  "updated_at": "2026-11-29T13:31:09.005452+00:00",
   "throughput": {
-    "attempted": 30,
-    "completed": 26,
-    "seconds": 191.25,
-    "completed_per_minute": 8.16,
-    "workers": 18,
-    "waves": 3,
-    "last_wave_seconds": 38.67,
+    "attempted": 48,
+    "completed": 42,
+    "seconds": 262.29,
+    "completed_per_minute": 9.61,
+    "workers": 22,
+    "waves": 4,
+    "last_wave_seconds": 62.75,
     "verification_checked": 183
   },
   "attempts": {
@@ -3436,9 +3436,10 @@
       "job_snapshot_hash": "37186592c3cbd77685bf5aeffb00db7c47eb7a9088731c61af8dde1b74789e9c",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:28:44.969774+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "apple:apple:200643766": {
       "snapshot": "f3c84fe5ca81c9edc9cfd9ea7811c158f567bf3fcdfd7d54df7012d9c4fcb456",
@@ -3517,7 +3518,7 @@
       "job_snapshot_hash": "5773ccd5f682e2a9b3608f254766dcd5b95e877a056b8028764991c9b7dbb1dc",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T13:28:44.969774+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -3526,9 +3527,10 @@
       "job_snapshot_hash": "0753a3838dc2f724fa04ed07aff3c65b26b41db7d060d713898f341b42bf95bb",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:28:44.969774+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:samsara:8358633": {
       "snapshot": "7dab039e2a16555ac932a59112c3a6439aa2dc2c565eaae389db6964bef214ae",
@@ -3537,6 +3539,204 @@
       "count": 1,
       "status": "complete",
       "last_attempt_at": "2026-11-29T13:28:44.969774+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349954": {
+      "snapshot": "b25dae957b6fb301a0abc90f16c70f175b27411334f8e9235fc3b5edc607c7b8",
+      "job_snapshot_hash": "b25dae957b6fb301a0abc90f16c70f175b27411334f8e9235fc3b5edc607c7b8",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349857": {
+      "snapshot": "a278610eb13b982ce3596695a7ee09da0b5ad54adc0b4fadd5318ea9588d9237",
+      "job_snapshot_hash": "a278610eb13b982ce3596695a7ee09da0b5ad54adc0b4fadd5318ea9588d9237",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349916": {
+      "snapshot": "2bc56616305e55e9e2432094cebf5c7a1a775c0ab2761814698be7419a858f19",
+      "job_snapshot_hash": "2bc56616305e55e9e2432094cebf5c7a1a775c0ab2761814698be7419a858f19",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "lever:thinkahead:67a15cd9-6162-4cab-b072-5312cf3d2b27": {
+      "snapshot": "a09401029d87ed97cdbb6e8e5bf0f9b11f656aafbb70b346582de2042d38d534",
+      "job_snapshot_hash": "a09401029d87ed97cdbb6e8e5bf0f9b11f656aafbb70b346582de2042d38d534",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:datadog:8335262": {
+      "snapshot": "5e4a1e8bb7088a366c5a4a3130a92cf8b0dc2230bdfdc816eaa7e8720ed4c40c",
+      "job_snapshot_hash": "5e4a1e8bb7088a366c5a4a3130a92cf8b0dc2230bdfdc816eaa7e8720ed4c40c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:347479": {
+      "snapshot": "329398bf17b981b61763dca6d80e637e0fbbf2afd4b684692d5ad9a9203dbdb6",
+      "job_snapshot_hash": "329398bf17b981b61763dca6d80e637e0fbbf2afd4b684692d5ad9a9203dbdb6",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:347098": {
+      "snapshot": "9cfc3e9e2500c30fbbb12ee3b90780239be04d4f2602192100098eb4c63b9713",
+      "job_snapshot_hash": "9cfc3e9e2500c30fbbb12ee3b90780239be04d4f2602192100098eb4c63b9713",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "apple:apple:200690532": {
+      "snapshot": "bbd3c185d85dbcd30e2c9f3b5691fb2a0dabdf0d28d524a1be388b27935c6014",
+      "job_snapshot_hash": "bbd3c185d85dbcd30e2c9f3b5691fb2a0dabdf0d28d524a1be388b27935c6014",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:doordashusa:8353930": {
+      "snapshot": "4f93b7aa663a4f782986d3b97452efc117f52b24251b83e720f161b44d7e698e",
+      "job_snapshot_hash": "4f93b7aa663a4f782986d3b97452efc117f52b24251b83e720f161b44d7e698e",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:cohere:e49063ea-b829-4718-be74-02f36fa3d983": {
+      "snapshot": "0807e5a032fc09edd756293788bb441e9ee1beffdf23359aecab0adb7fb25602",
+      "job_snapshot_hash": "0807e5a032fc09edd756293788bb441e9ee1beffdf23359aecab0adb7fb25602",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "lever:lyrahealth:a128dba9-5186-4caf-ba92-c9940c4dca2e": {
+      "snapshot": "fdfafa088c86336e5db65b70578f6bb81d5da0ca3ee509466cb54df8c60b26bc",
+      "job_snapshot_hash": "fdfafa088c86336e5db65b70578f6bb81d5da0ca3ee509466cb54df8c60b26bc",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:tessera-labs:d4bcd977-7528-47e1-b9a9-0aba16f98418": {
+      "snapshot": "46231d596c5e817edd86e8aa9383b37bf74700c795439be269f6f2c51e39f591",
+      "job_snapshot_hash": "46231d596c5e817edd86e8aa9383b37bf74700c795439be269f6f2c51e39f591",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:abnormalsecurity:8181711003": {
+      "snapshot": "f3f86969a9c61bf8e044d8a8765d2b1b7fd170a27a4ff3fbd9766076f0e3e5f2",
+      "job_snapshot_hash": "f3f86969a9c61bf8e044d8a8765d2b1b7fd170a27a4ff3fbd9766076f0e3e5f2",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:scaleai:4749989005": {
+      "snapshot": "e9c22a8ca83df078f68d4fbbe55c48f2cb97de04ebf6169780bcd491bd399a1c",
+      "job_snapshot_hash": "e9c22a8ca83df078f68d4fbbe55c48f2cb97de04ebf6169780bcd491bd399a1c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "google:google:115535518233436870": {
+      "snapshot": "0b5e6c77f92bfbe5fb87e0cd53f8f80f09927f4861c2df466ffcbef4de8afdda",
+      "job_snapshot_hash": "0b5e6c77f92bfbe5fb87e0cd53f8f80f09927f4861c2df466ffcbef4de8afdda",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "google:google:136399850882114246": {
+      "snapshot": "bb064083de719a5d2679193aa12b34ae4f73c5ebc66713ef687e8299a860c3ca",
+      "job_snapshot_hash": "bb064083de719a5d2679193aa12b34ae4f73c5ebc66713ef687e8299a860c3ca",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:doordashusa:8348372": {
+      "snapshot": "ee0b67bac4ec2ae7f88a97744ab8a296255584effdfd0f32b9b1f596180716c9",
+      "job_snapshot_hash": "ee0b67bac4ec2ae7f88a97744ab8a296255584effdfd0f32b9b1f596180716c9",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:343265": {
+      "snapshot": "b2408e0a0ab8cffba1167aa353fc5484e09649e6b1e627c2ff10b34074e2ca93",
+      "job_snapshot_hash": "b2408e0a0ab8cffba1167aa353fc5484e09649e6b1e627c2ff10b34074e2ca93",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:343266": {
+      "snapshot": "5290b2b2df258d5c97b6a45c816eb46990356cd09baeb4ed1dc6adb622b02d2a",
+      "job_snapshot_hash": "5290b2b2df258d5c97b6a45c816eb46990356cd09baeb4ed1dc6adb622b02d2a",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:342279": {
+      "snapshot": "ea034403f3b0e29e886668e7808c7d377079d310ecb93ba09e1233059b4b0f5f",
+      "job_snapshot_hash": "ea034403f3b0e29e886668e7808c7d377079d310ecb93ba09e1233059b4b0f5f",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349639": {
+      "snapshot": "562a9403175ce4c6eb5b5815c424cc3e936a5e0fefd946559a0e32830718ac94",
+      "job_snapshot_hash": "562a9403175ce4c6eb5b5815c424cc3e936a5e0fefd946559a0e32830718ac94",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349625": {
+      "snapshot": "93220b43ec315ab3ae3c3cded16739046a186d2027023c4f61e7686ef9c51ff2",
+      "job_snapshot_hash": "93220b43ec315ab3ae3c3cded16739046a186d2027023c4f61e7686ef9c51ff2",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:29:56.008298+00:00",
       "pipeline_version": "remote-v1"
     }
   },
