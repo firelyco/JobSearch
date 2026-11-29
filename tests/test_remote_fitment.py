@@ -110,3 +110,14 @@ class ArchivedPostingDurability(unittest.TestCase):
         self.assertEqual(r.apply_archived_jds([closed],records)[0],closed)
         changed={**old,'title':'Different job'}
         self.assertNotIn('remote_jd',r.apply_archived_jds([changed],records)[0])
+
+
+class CanonicalRemoteJDIdentity(unittest.TestCase):
+    def test_html_entities_use_the_same_input_as_the_scorer_without_reassessment(self):
+        j=job(remote_jd='Lead R&amp;D technical programs. '+('Cross-functional delivery ownership. '*10))
+        result=score(j,assessment_cache_key=r.digest({'context':POLICY['context_hash'],'jd':r.content_hash(r.posting_text(j)),
+            'job':{k:j.get(k) for k in ('title','company','location','url')}}))
+        self.assertTrue(r.current_score(j,{key(j):result},POLICY))
+        self.assertEqual(r.classify(j,{key(j):result},POLICY)['status'],'qualified')
+        changed={**j,'remote_jd':j['remote_jd']+' New required specialist capabilities.'}
+        self.assertFalse(r.current_score(changed,{key(j):result},POLICY))

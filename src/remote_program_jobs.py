@@ -145,7 +145,7 @@ def current_score(job,scores,policy):
              bool(policy.get('context_hash')) and score.get('context_hash')==policy['context_hash'] and
              score.get('fitment_skill_hash')==policy.get('fitment_skill_hash') and score.get('scorer_revision')==policy.get('scorer_revision'))
     if current and job.get('remote_jd'):
-        semantic=digest({'context':policy['context_hash'],'jd':content_hash(job['remote_jd']),'job':{k:job.get(k) for k in ('title','company','location','url')}})
+        semantic=digest({'context':policy['context_hash'],'jd':content_hash(posting_text(job)),'job':{k:job.get(k) for k in ('title','company','location','url')}})
         current=score.get('assessment_cache_key')==semantic
     return score if current else {}
 
