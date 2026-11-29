@@ -123,6 +123,16 @@ class RemoteProcessing(unittest.TestCase):
         self.assertEqual(report['processing']['blocked'],1)
         self.assertEqual(report['jobs'][0]['remote_verification']['outcome'],'source_unavailable')
 
+    def test_explicit_source_retry_is_consumed_once_without_touching_paid_history(self):
+        j=job(description='',location='Remote - United States')
+        j['remote_verification']={'identity':p.identity(j),'outcome':'source_unavailable'}
+        report=r.build([j],{},POLICY,now=NOW);state={'source_retry_keys':[key(j)]};calls=[]
+        def fetcher(j):calls.append(key(j));raise TimeoutError()
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No JD'),fetcher=fetcher)
+        self.assertEqual(calls,[key(j)]);self.assertEqual(state['source_retry_keys'],[])
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No JD'),fetcher=fetcher)
+        self.assertEqual(len(calls),1)
+
     def test_freeze_excludes_new_arrivals_until_batch_finishes(self):
         report=self.report(1);state={};p.freeze(report,state)
         other=job(id='new',url='https://example.com/jobs/new')

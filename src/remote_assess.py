@@ -34,7 +34,7 @@ def facts_pending(report,state):
     members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
     return sorted([j for j in report.get('jobs',[]) if key(j) in members and assessment_scope.allowed(j)
         and (j.get('remote',{}).get('status')=='posting_pending' or
-             (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and not processing.checked(j)],
+             (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and (not processing.checked(j) or key(j) in state.get('source_retry_keys',[]))],
         key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
 
 
@@ -99,6 +99,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
         job['remote']=remote.classify(job,scores,policy,state)
         job['remote']['processing_stage']=processing.stage(job,cutoff)
         fact_count+=1
+        if key(job) in state.get('source_retry_keys',[]):state['source_retry_keys'].remove(key(job))
         if fact_count%20==0:
             report['processing']=processing.summary(report,state);persist()
     processing.verify_batch(facts_pending(report,state),workers=16,seconds=min(verify_seconds,max(0,deadline-clock())),fetcher=fetcher,on_saved=fact_saved,clock=clock)
@@ -196,6 +197,7 @@ def main(argv=None):
     migrate_listing_policy(state)
     if args.resume:
         state.pop('provider_pause',None);state.pop('provider_pause_collection',None)
+        state['source_retry_keys']=[key(j) for j in report['jobs'] if assessment_scope.allowed(j) and not remote.posting_text(j) and processing.checked(j).get('outcome')=='source_unavailable']
     if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
         print('Remote worker paused for this collection:',state['provider_pause'])
         return 0
