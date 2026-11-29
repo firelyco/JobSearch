@@ -7929,10 +7929,11 @@
         "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351616"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -7967,7 +7968,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -11983,10 +11984,9 @@
         "source_url": "https://jobs.apple.com/en-us/details/200695068/business-intelligence-and-reporting-program-manager-places"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -12015,13 +12015,13 @@
           "source_url": "https://jobs.apple.com/en-us/details/200695068/business-intelligence-and-reporting-program-manager-places",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-11-29T12:11:39.704695+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -20380,10 +20380,9 @@
         "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351023"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -20412,13 +20411,13 @@
           "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351023",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-11-29T12:11:39.704695+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -20443,7 +20442,7 @@
         "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351024"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "processing",
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Awaiting the current approved career-fit assessment."
@@ -20481,7 +20480,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "processing"
       }
     },
     {
@@ -155238,10 +155237,12 @@
     }
   ],
   "counts": {
-    "excluded": 1149,
-    "assessment_pending": 1217,
-    "qualified": 19,
+    "excluded": 1150,
+    "assessment_pending": 1213,
+    "qualified": 20,
     "posting_pending": 186,
+    "blocked": 1,
+    "processing": 1,
     "closed": 8
   },
   "coverage": {
@@ -155299,35 +155300,35 @@
     "posting_checks_deferred": 57
   },
   "publication_changes": {
-    "previous_qualified": 19,
-    "current_qualified": 19,
+    "previous_qualified": 20,
+    "current_qualified": 20,
     "removed": []
   },
   "processing": {
-    "complete": 1176,
-    "waiting": 823,
-    "processing": 0,
-    "blocked": 218,
+    "complete": 1178,
+    "waiting": 819,
+    "processing": 1,
+    "blocked": 219,
     "outside_scope": 362,
     "total": 2579,
-    "finished": 1538,
-    "percent": 59.6,
+    "finished": 1540,
+    "percent": 59.7,
     "new_arrivals": 0,
     "started_at": "2026-11-29T11:58:37.394704+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 60,
-      "completed": 52,
-      "seconds": 526.08,
-      "completed_per_minute": 5.93,
-      "workers": 3,
-      "waves": 8,
-      "last_wave_seconds": 58.38,
-      "verification_checked": 120
+      "attempted": 3,
+      "completed": 2,
+      "seconds": 56.43,
+      "completed_per_minute": 2.13,
+      "workers": 1,
+      "waves": 1,
+      "last_wave_seconds": 47.35,
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-11-29T12:11:11.600990+00:00",
+  "assessment_updated_at": "2026-11-29T12:12:58.020599+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
