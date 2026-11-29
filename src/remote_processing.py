@@ -33,6 +33,23 @@ def fetch(job):
     return {'text': text + '\n' + compensation.page_salary_metadata(response.text, job), 'method': 'employer_page'}
 
 
+def fetch_with_archive(job):
+    """Recover a saved public employer JD; never call an archived page current."""
+    def archived():
+        from src.private_fit_store import load_private
+        prior=load_private(key(job)) or {}
+        facts={k:job.get(k) for k in ('title','company','location','url')}
+        if prior.get('job')!=facts or len(prior.get('job_text') or '')<200:
+            raise ValueError('No matching archived employer description')
+        return {'text':prior['job_text'],'method':'archived_employer_jd','source_unverified':True}
+    # A just-failed public source does not need another identical HTTP retry.
+    if checked(job).get('outcome')=='source_unavailable':return archived()
+    try:return fetch(job)
+    except Exception as original:
+        try:return archived()
+        except Exception:raise original
+
+
 def verify(job, fetcher=fetch):
     updated = dict(job)
     try:
@@ -45,7 +62,10 @@ def verify(job, fetcher=fetch):
             if result.get('closed'):
                 updated['open_status'] = 'closed'
             else:
-                updated.update(remote_jd=result['text'], remote_source_unverified=False, open_status='verified_detail')
+                archived=result.get('source_unverified',False)
+                updated.update(remote_jd=result['text'], remote_source_unverified=archived,
+                    open_status='unverified_source_failure' if archived else 'verified_detail')
+                if archived:updated['remote_jd_provenance']='Archived employer description; current posting availability unverified.'
         outcome = 'checked'
     except Exception as error:
         outcome = 'source_unavailable'
@@ -85,6 +105,8 @@ def stage(job, cutoff=None):
     if status in {'qualified', 'excluded', 'closed'}: return 'complete'
     date=assessment_scope.posting_date(job)
     if date is not None and date < (cutoff or assessment_scope.cutoff()): return 'outside_scope'
+    if row.get('recovery_pending'):return 'waiting'
+    if status == 'unassessed':return 'unassessed'
     if status == 'blocked': return 'blocked'
     if status == 'processing': return 'processing'
     if status == 'assessment_pending':
@@ -97,13 +119,13 @@ def summary(report, state):
     jobs = {key(j): j for j in report.get('jobs', [])}
     batch = state.get('batch') or {}
     members = batch.get('keys', list(jobs))
-    counts = dict.fromkeys(('complete', 'waiting', 'processing', 'blocked', 'outside_scope'), 0)
+    counts = dict.fromkeys(('complete', 'waiting', 'processing', 'blocked', 'outside_scope', 'unassessed'), 0)
     cutoff=assessment_scope.cutoff()
     for k in members:
         # Missing members must not silently become complete.
         counts[stage(jobs[k],cutoff) if k in jobs else 'blocked'] += 1
     total = len(members)
-    finished = counts['complete'] + counts['outside_scope']
+    finished = counts['complete'] + counts['outside_scope'] + counts['unassessed']
     return {**counts, 'total': total, 'finished': finished,
         'percent': round(100*finished/total, 1) if total else 100,
         'new_arrivals': len(set(jobs)-set(members)), 'started_at': batch.get('started_at'),

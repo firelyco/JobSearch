@@ -33,7 +33,7 @@ def pending(report,state,policy):
 def facts_pending(report,state):
     members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
     return sorted([j for j in report.get('jobs',[]) if key(j) in members and assessment_scope.allowed(j)
-        and (j.get('remote',{}).get('status')=='posting_pending' or
+        and (j.get('remote',{}).get('status')=='posting_pending' or key(j) in state.get('source_retry_keys',[]) or
              (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and (not processing.checked(j) or key(j) in state.get('source_retry_keys',[]))],
         key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
 
@@ -121,13 +121,16 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
         classify();persist()
         wave_start=clock()
         before_wave={key(j):scores.get(key(j)) for j in selected}
-        def save(updated):
+        last_results=dict(before_wave)
+        def save(updated,final=False):
             nonlocal scores,completed,last_publish
             scores=updated
-            for job in selected:
+            changed=selected if final else [j for j in selected if scores.get(key(j))!=last_results.get(key(j))]
+            for job in changed:
+                last_results[key(job)]=scores.get(key(job))
                 a=state['attempts'][key(job)]
                 if a['status']!='complete' and remote.current_score(job,scores,policy):a['status']='complete';completed+=1
-            classify(selected);persist()
+            classify(changed);persist()
             if clock()-last_publish>=60:publish();last_publish=clock()
         try:
             scores=scorer(jobs=selected,profile=profile,rules=rules,existing=scores,max_jobs=len(selected),rescore=False,on_scored=save,
@@ -146,7 +149,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
             state['throughput']={'attempted':len(attempted),'completed':completed,'seconds':round(elapsed,2),
                 'completed_per_minute':round(completed*60/elapsed,2),'workers':workers,'waves':waves,
                 'last_wave_seconds':round(clock()-wave_start,2),'verification_checked':fact_count}
-            save(scores)
+            save(scores,final=True)
         # Stop a failed wave before provider/validation trouble consumes the backlog.
         if all(scores.get(key(j))==before_wave[key(j)] for j in selected):
             state['provider_pause']='No completed results in the last wave; inspect provider/validation before continuing.'
@@ -197,7 +200,7 @@ def main(argv=None):
     migrate_listing_policy(state)
     if args.resume:
         state.pop('provider_pause',None);state.pop('provider_pause_collection',None)
-        state['source_retry_keys']=[key(j) for j in report['jobs'] if assessment_scope.allowed(j) and not remote.posting_text(j) and processing.checked(j).get('outcome')=='source_unavailable']
+        state['source_retry_keys']=[key(j) for j in report['jobs'] if assessment_scope.allowed(j) and j.get('remote',{}).get('status') not in {'excluded','closed'} and not remote.posting_text(j) and processing.checked(j).get('outcome')=='source_unavailable']
     if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
         print('Remote worker paused for this collection:',state['provider_pause'])
         return 0
@@ -205,13 +208,16 @@ def main(argv=None):
     scores=recover_exhausted(report,state,policy,scores,profile,rules)
     os.environ['FIT_REMOTE_PARALLEL']='true'
     os.environ['FIT_WORKERS']=str(max(1,min(6,args.workers)))
+    last_report_write=[0.]
     def persist():
         state['updated_at']=datetime.now(timezone.utc).isoformat()
         keys={key(j) for j in report['jobs']}
         remote.write(docs/remote.score_file(policy),{k:v for k,v in scores.items() if k in keys and v.get('context_hash')==policy['context_hash']})
         remote.write(docs/remote.state_file(policy),state)
-        remote.write(docs/'remote_jobs.json',report)
+        if time.monotonic()-last_report_write[0]>=10:
+            remote.write(docs/'remote_jobs.json',report);last_report_write[0]=time.monotonic()
     def publish():
+        remote.write(docs/'remote_jobs.json',report);last_report_write[0]=time.monotonic()
         if publisher:
             try:publisher.publish()
             except Exception as error:print('Checkpoint retained for final publisher:',type(error).__name__)
@@ -222,7 +228,7 @@ def main(argv=None):
         kwargs['on_scored']=update
         result=fit.run(**kwargs);scores.update(result);return result
     drain(report,state,policy,scores,profile,rules,max_jobs=max(0,args.max),minutes=args.minutes,workers=args.workers,
-          scorer=scorer,persist=persist,publish=publish)
+          scorer=scorer,persist=persist,publish=publish,fetcher=processing.fetch_with_archive)
     remote.reconcile(docs.parent)
     print(json.dumps({'throughput':state.get('throughput',{}),'processing':report.get('processing',{})}))
     return 0

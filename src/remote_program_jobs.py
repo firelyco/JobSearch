@@ -173,14 +173,18 @@ def classify(job,scores,policy,state=None):
     attempt=(state or {}).get('attempts',{}).get(key(job),{})
     if status=='assessment_pending' and attempt.get('snapshot')==snapshot_hash(job) and attempt.get('context_hash')==policy.get('context_hash'):
         if attempt.get('status')=='processing':status='processing'
-        elif attempt.get('count',0)>=2:status='blocked';reasons.append(attempt.get('reason') or 'Automatic assessment attempts exhausted; review required.')
+        elif attempt.get('count',0)>=2:status='unassessed';reasons.append(attempt.get('reason') or 'Automatic assessment attempts exhausted; review required.')
+    from src.remote_processing import checked
+    recovery_pending=key(job) in (state or {}).get('source_retry_keys',[])
+    if status in {'assessment_pending','posting_pending'} and not posting_text(job) and checked(job).get('outcome')=='source_unavailable' and not recovery_pending:
+        status='unassessed';reasons.append('Employer description unavailable after source recovery; no fit verdict issued. Manual review required.')
     stage=str(job.get('company_stage') or 'unknown').lower()
     if stage not in {'startup','growth','established'}:stage='unknown'
     fit_reason=score.get('reason','').split(' Posted base salary is below')[0]
     notes=[]
     if salary['status']=='pending':notes.append('Pay not published in captured posting')
     if remote['status']=='pending':notes.append('Remote work not confirmed')
-    return {'status':status,'reasons':reasons,'notes':notes,'details_verified':remote['status']=='eligible' and salary['status']=='eligible','remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
+    return {'status':status,'recovery_pending':recovery_pending,'reasons':reasons,'notes':notes,'details_verified':remote['status']=='eligible' and salary['status']=='eligible','remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
 
 def combined_scores(main,remote,policy=None):
     result=dict(main)

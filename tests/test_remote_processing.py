@@ -101,7 +101,9 @@ class RemoteProcessing(unittest.TestCase):
         report=self.report(1);j=report['jobs'][0]
         state={'attempts':{key(j):{'snapshot':r.snapshot_hash(j),'context_hash':POLICY['context_hash'],'count':2,'status':'failed'}}}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('Exhausted attempts'))
-        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['unassessed'],1)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'unassessed')
         self.assertEqual(state['attempts'][key(j)]['count'],2)
 
     def test_unpublished_salary_is_assessed_and_completes_with_note(self):
@@ -120,7 +122,9 @@ class RemoteProcessing(unittest.TestCase):
         j=job(description='',location='Remote - United States')
         report=r.build([j],{},POLICY,now=NOW);state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No employer text'),fetcher=lambda j:(_ for _ in ()).throw(TimeoutError()))
-        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['unassessed'],1)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'unassessed')
         self.assertEqual(report['jobs'][0]['remote_verification']['outcome'],'source_unavailable')
 
     def test_explicit_source_retry_is_consumed_once_without_touching_paid_history(self):
@@ -132,6 +136,19 @@ class RemoteProcessing(unittest.TestCase):
         self.assertEqual(calls,[key(j)]);self.assertEqual(state['source_retry_keys'],[])
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No JD'),fetcher=fetcher)
         self.assertEqual(len(calls),1)
+
+    def test_archive_recovery_requires_exact_role_and_keeps_source_warning(self):
+        j=job(description='',location='Remote - United States')
+        prior={'job':{k:j.get(k) for k in ('title','company','location','url')},'job_text':'Original employer program duties. '*20}
+        with patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value=prior):
+            recovered=p.verify(j,p.fetch_with_archive)
+        self.assertEqual(recovered['remote_jd'],prior['job_text'])
+        self.assertTrue(recovered['remote_source_unverified'])
+        self.assertEqual(recovered['open_status'],'unverified_source_failure')
+        with patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value={**prior,'job':{}}):
+            self.assertEqual(p.verify(j,p.fetch_with_archive)['remote_verification']['outcome'],'source_unavailable')
+        with patch.object(p,'fetch',return_value={'closed':True}),patch('src.private_fit_store.load_private') as load:
+            self.assertEqual(p.fetch_with_archive(j),{'closed':True});load.assert_not_called()
 
     def test_freeze_excludes_new_arrivals_until_batch_finishes(self):
         report=self.report(1);state={};p.freeze(report,state)
