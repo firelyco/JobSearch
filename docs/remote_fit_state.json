@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T09:27:10.109093+00:00",
+  "updated_at": "2026-11-29T09:28:35.509822+00:00",
   "attempts": {
     "ashby:openai:1f1ea997-283b-4d49-b25b-e8dbe2491938": {
       "snapshot": "61474ed6062b38b84734f083f28c1df634cc99b8a8e7886d84e94e9d7f9df2ee",
@@ -552,9 +552,10 @@
       "job_snapshot_hash": "227c65b0151bc7b5a7979015891caedde026d94d30addba074671c6172a44ea6",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T09:26:07.116588+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "ashby:openai:2bdd1b8b-2883-40fb-b006-583959ad4c5f": {
       "snapshot": "23d24210b52ceea5521a14959875edbf758a23a02520b629b6869873820de4e3",
@@ -581,6 +582,78 @@
       "count": 1,
       "status": "complete",
       "last_attempt_at": "2026-11-29T09:26:07.116588+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:347000": {
+      "snapshot": "9172a86b5008fa41155931ba26f798755561b372435783ddb0da520e7b6f0666",
+      "job_snapshot_hash": "9172a86b5008fa41155931ba26f798755561b372435783ddb0da520e7b6f0666",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T09:27:27.244928+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:tessera-labs:b3bd0562-b2eb-483a-8efc-b77bcda21afe": {
+      "snapshot": "7f17f33d9db6a73f0639b434ac5be7860fe37f54025d5598a919529065218247",
+      "job_snapshot_hash": "7f17f33d9db6a73f0639b434ac5be7860fe37f54025d5598a919529065218247",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T09:27:27.244928+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:fireworks:124bffb0-b1ae-440f-957f-48324b82a19f": {
+      "snapshot": "2b6619195fe6058ad6293e9016792d538ed26a5d9a4cd7ca818fbb8fc102b908",
+      "job_snapshot_hash": "2b6619195fe6058ad6293e9016792d538ed26a5d9a4cd7ca818fbb8fc102b908",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:plaid:a063f469-1ec5-44d1-8cc5-1da47a7b8783": {
+      "snapshot": "02f6bba2c55f3a8de39e2eaaec8114dc0837040dcc6d9fc852f91bc444b407a5",
+      "job_snapshot_hash": "02f6bba2c55f3a8de39e2eaaec8114dc0837040dcc6d9fc852f91bc444b407a5",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:samsara:8223708": {
+      "snapshot": "015eaea6805126a1449f743c84b24fedf355a052ec38be45079dc412d8a65074",
+      "job_snapshot_hash": "015eaea6805126a1449f743c84b24fedf355a052ec38be45079dc412d8a65074",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:notion:e7c18c11-c8ab-47cf-afb6-6bfc61b5e74f": {
+      "snapshot": "38e512016a58432bcd35e34696ad20612d673a4500e217310a831966ff36c02c",
+      "job_snapshot_hash": "38e512016a58432bcd35e34696ad20612d673a4500e217310a831966ff36c02c",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:coinbase:8232211": {
+      "snapshot": "7c2f7097c81a95124a017abb995636c6558b2afd351b13989821a0a16844cbce",
+      "job_snapshot_hash": "7c2f7097c81a95124a017abb995636c6558b2afd351b13989821a0a16844cbce",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:openai:125db0ea-d5e1-4c49-bc1a-e6ffc8ea71ff": {
+      "snapshot": "d5e9befbb30de29175f3b2b3570110489e38dab10dc61f71493b60e326f552ff",
+      "job_snapshot_hash": "d5e9befbb30de29175f3b2b3570110489e38dab10dc61f71493b60e326f552ff",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T09:28:10.906622+00:00",
       "pipeline_version": "remote-v1"
     }
   },
@@ -3170,13 +3243,13 @@
     "started_at": "2026-11-29T09:20:56.026841+00:00"
   },
   "throughput": {
-    "attempted": 10,
-    "completed": 7,
-    "seconds": 186.4,
-    "completed_per_minute": 2.25,
-    "workers": 5,
-    "waves": 3,
-    "last_wave_seconds": 43.23,
+    "attempted": 17,
+    "completed": 13,
+    "seconds": 310.17,
+    "completed_per_minute": 2.51,
+    "workers": 6,
+    "waves": 5,
+    "last_wave_seconds": 36.18,
     "verification_checked": 1521
   }
 }
