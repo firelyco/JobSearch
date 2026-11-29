@@ -52,6 +52,28 @@ def apply_workplaces(jobs,checks):
         result.append(j)
     return result
 
+def remember_archived_jds(jobs,records):
+    result=dict(records)
+    for j in jobs:
+        if j.get('remote_jd_provenance') and len(posting_text(j))>=200:
+            result[key(j)]={'snapshot':snapshot_hash(j),'job':{k:j.get(k) for k in ('title','company','location','url')},
+                'text':posting_text(j),'provenance':j['remote_jd_provenance']}
+    return result
+
+
+def apply_archived_jds(jobs,records):
+    result=[]
+    for j in jobs:
+        record=records.get(key(j),{})
+        if (j.get('open_status') not in {'closed','expired','removed'} and len(posting_text(j))<200 and record.get('snapshot')==snapshot_hash(j)
+            and record.get('job')=={k:j.get(k) for k in ('title','company','location','url')}
+            and len(record.get('text',''))>=200):
+            j={**j,'remote_jd':record['text'],'remote_jd_provenance':record['provenance'],
+                'remote_source_unverified':True,'open_status':'unverified_source_failure'}
+        result.append(j)
+    return result
+
+
 def plain(text):return jd_fetch.strip_html(html.unescape(str(text or '')))
 
 def posting_text(job):return plain(job.get('remote_jd') or job.get('description') or job.get('remote_description'))
@@ -262,7 +284,7 @@ def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email
 def reconcile(root=ROOT):
     docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
     if not previous:return None
-    previous['jobs']=apply_workplaces(previous['jobs'],read(docs/'remote_workplace_checks.json',{}))
+    previous['jobs']=apply_archived_jds(apply_workplaces(previous['jobs'],read(docs/'remote_workplace_checks.json',{})),read(docs/'remote_archived_jds.json',{}))
     policy=active_policy(docs);scores=saved_scores(docs,policy)
     result=build(previous['jobs'],scores,policy,state=read(docs/state_file(policy),{}),previous=previous,health=[])
     result['checked_at']=previous['checked_at'];result['coverage']=previous.get('coverage',{})
@@ -280,8 +302,8 @@ def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,l
     candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j) and not excluded_employer(j)]
     checks=remember_workplaces(candidates,read(docs/'remote_workplace_checks.json',{}))
     write(docs/'remote_workplace_checks.json',checks)
-    candidates=apply_workplaces(candidates,checks)
-    previous['jobs']=apply_workplaces(previous.get('jobs',[]),checks)
+    candidates=apply_archived_jds(apply_workplaces(candidates,checks),read(docs/'remote_archived_jds.json',{}))
+    previous['jobs']=apply_archived_jds(apply_workplaces(previous.get('jobs',[]),checks),read(docs/'remote_archived_jds.json',{}))
     prior_jobs={key(j):j for j in previous.get('jobs',[])}
     for j in candidates:
         previous_job=prior_jobs.get(key(j),{})

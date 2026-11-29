@@ -97,6 +97,7 @@ jobs:
       FIT_WORKERS: ${{ vars.JOBSEARCH_FIT_WORKERS || '3' }}
       NVIDIA_FIT_JSON_SCHEMA: ${{ vars.JOBSEARCH_NVIDIA_JSON_SCHEMA || 'false' }}
       HISTORY_SCORER_TOKEN: ${{ secrets.HISTORY_SCORER_TOKEN }}
+      JOBSEARCH_ARCHIVE_JD_EXPORT_APPROVED: ${{ vars.JOBSEARCH_ARCHIVE_JD_EXPORT_APPROVED }}
       LLM_PROVIDER: ${{ (inputs.provider != 'default' && inputs.provider) || vars.JOBSEARCH_LLM_PROVIDER || 'anthropic' }}
       NVIDIA_MODEL: ${{ vars.JOBSEARCH_NVIDIA_MODEL || 'nvidia/nemotron-3-super-120b-a12b' }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -352,6 +353,7 @@ jobs:
             docs/remote_skill_fit_scores.json
             docs/remote_skill_fit_state.json
             docs/remote_fit_validation.json
+            docs/remote_archived_jds.json
             docs/metrics/
           retention-days: 14
 
