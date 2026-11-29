@@ -97,3 +97,15 @@ jobs:
             node src/validate_shortlist.cjs --check-only
             git push
           fi
+      - name: Retain unpublished public collection
+        if: failure() && steps.daily.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unpublished-job-collection-${{ github.run_id }}
+          path: |
+            docs/remote_jobs.json
+            docs/jobs.json
+            docs/meta.json
+            docs/email_alerts.json
+            docs/coverage_audit.json
+          retention-days: 7

@@ -39,7 +39,7 @@ def posting_text(job):return plain(job.get('remote_jd') or job.get('description'
 def role_candidate(job):
     if ROLE.search(job.get('title','')):return True
     # Adjacent titles need responsibility evidence; no fit verdict is inferred.
-    text=plain(job.get('description'))
+    text=posting_text(job)
     return bool(re.search(r'\b(?:portfolio|delivery|operations)\b',job.get('title',''),re.I) and
                 len(re.findall(r'cross.functional|program delivery|dependency management|program governance|program roadmap',text,re.I))>=2)
 
@@ -189,6 +189,10 @@ def reconcile(root=ROOT):
 def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,limit=60):
     now=now or datetime.now(timezone.utc);docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
     candidates=[dict(j) for j in jobs if role_candidate(j)]
+    prior_jobs={key(j):j for j in previous.get('jobs',[])}
+    for j in candidates:
+        previous_job=prior_jobs.get(key(j),{})
+        if previous_job.get('remote_jd') and snapshot_hash(previous_job)==snapshot_hash(j):j['remote_jd']=previous_job['remote_jd']
     for j in candidates:
         if j.get('remote_description'):j['remote_jd']=plain(j['remote_description'])
         cached=cache.get('remote-jd:'+j.get('url','')+':'+snapshot_hash(j),{})
