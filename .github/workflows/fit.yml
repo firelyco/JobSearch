@@ -360,6 +360,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -m src.fit_backfill --should-continue || python -m src.remote_assess --should-continue; then
-            gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f remote_mode=${{ inputs.remote_mode == 'default' && 'default' || 'drain' }} -f backfill=true -f max=${{ vars.JOBSEARCH_BACKFILL_BATCH_SIZE || '6' }}
+          if [ "${{ inputs.remote_mode }}" = "drain" ] || [ "${{ inputs.remote_mode }}" = "resume" ] || [ "${{ inputs.remote_mode }}" = "activate" ]; then
+            if python -m src.remote_assess --should-continue; then
+              gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f remote_mode=drain -f backfill=true
+            fi
+          elif python -m src.fit_backfill --should-continue || python -m src.remote_assess --should-continue; then
+            gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill=true -f max=${{ vars.JOBSEARCH_BACKFILL_BATCH_SIZE || '6' }}
           fi
