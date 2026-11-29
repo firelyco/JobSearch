@@ -212,6 +212,7 @@ def main(argv=None):
     last_report_write=[0.]
     def persist():
         state['updated_at']=datetime.now(timezone.utc).isoformat()
+        remote.write(docs/'remote_archived_jds.json',remote.remember_archived_jds(report['jobs'],remote.read(docs/'remote_archived_jds.json',{})))
         keys={key(j) for j in report['jobs']}
         remote.write(docs/remote.score_file(policy),{k:v for k,v in scores.items() if k in keys and v.get('context_hash')==policy['context_hash']})
         remote.write(docs/remote.state_file(policy),state)

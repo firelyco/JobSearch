@@ -93,3 +93,20 @@ class OptionalCitationRecovery(unittest.TestCase):
         self.assertEqual([q['id'] for q in result['extraction']['requirements']],['R2'])
         self.assertEqual(result['independent_review']['policy_steps'][0]['requirement_ids'],['R2'])
         self.assertEqual(len(prior['extraction']['requirements']),2)
+
+
+class ArchivedPostingDurability(unittest.TestCase):
+    def test_inflight_older_snapshot_cannot_erase_recovered_jd_and_fresh_body_wins(self):
+        old=job(description='');recovered={**old,'remote_jd':'Original employer program leadership duties. '*20,
+            'remote_jd_provenance':'Archived employer description; current availability unverified.'}
+        records=r.remember_archived_jds([recovered],{})
+        restored=r.apply_archived_jds([old],records)[0]
+        self.assertEqual(restored['remote_jd'],recovered['remote_jd'].strip())
+        self.assertTrue(restored['remote_source_unverified'])
+        self.assertEqual(restored['open_status'],'unverified_source_failure')
+        fresh={**old,'description':'New official employer duties. '*20}
+        self.assertEqual(r.apply_archived_jds([fresh],records)[0],fresh)
+        closed={**old,'open_status':'closed'}
+        self.assertEqual(r.apply_archived_jds([closed],records)[0],closed)
+        changed={**old,'title':'Different job'}
+        self.assertNotIn('remote_jd',r.apply_archived_jds([changed],records)[0])
