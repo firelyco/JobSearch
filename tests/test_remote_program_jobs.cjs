@@ -34,3 +34,8 @@ for(const extra of [{company:'amazon'},{company:'Amazon.com Services LLC'},{comp
   assert.equal(r.select({jobs:[{...amazon,remote:{status:'excluded'}}]},{view:'excluded'}).length,0);
 }
 console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');
+
+const unavailable=job("unassessed",{remote:{status:"unassessed",processing_stage:"unassessed",fit:"pending"}});
+assert.equal(r.select({jobs:[unavailable]},{view:"matches"}).length,0);
+assert.equal(r.select({jobs:[unavailable]},{view:"unassessed"}).length,1);
+assert.equal(r.select({jobs:[unavailable]},{view:"pending"}).length,0);

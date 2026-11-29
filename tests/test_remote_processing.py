@@ -101,7 +101,9 @@ class RemoteProcessing(unittest.TestCase):
         report=self.report(1);j=report['jobs'][0]
         state={'attempts':{key(j):{'snapshot':r.snapshot_hash(j),'context_hash':POLICY['context_hash'],'count':2,'status':'failed'}}}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('Exhausted attempts'))
-        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['unassessed'],1)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'unassessed')
         self.assertEqual(state['attempts'][key(j)]['count'],2)
 
     def test_unpublished_salary_is_assessed_and_completes_with_note(self):
@@ -120,7 +122,9 @@ class RemoteProcessing(unittest.TestCase):
         j=job(description='',location='Remote - United States')
         report=r.build([j],{},POLICY,now=NOW);state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No employer text'),fetcher=lambda j:(_ for _ in ()).throw(TimeoutError()))
-        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['unassessed'],1)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'unassessed')
         self.assertEqual(report['jobs'][0]['remote_verification']['outcome'],'source_unavailable')
 
     def test_explicit_source_retry_is_consumed_once_without_touching_paid_history(self):
