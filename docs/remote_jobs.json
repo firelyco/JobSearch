@@ -71895,9 +71895,10 @@
         "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/348831"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -71930,7 +71931,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -85753,9 +85754,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -85788,7 +85790,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -87986,9 +87988,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -88021,7 +88024,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -92616,9 +92619,9 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "remote": {
           "status": "eligible",
@@ -92645,13 +92648,13 @@
           "source_url": "https://jobs.ashbyhq.com/hims-and-hers/efd2c70a-c416-4330-b201-8743e9eefca7",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-11-29T09:33:08.454102+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -96611,7 +96614,7 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "processing",
         "reasons": [
           "Awaiting the current approved career-fit assessment."
         ],
@@ -96648,7 +96651,7 @@
           "a16z"
         ],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "processing"
       }
     },
     {
@@ -101334,9 +101337,9 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "remote": {
           "status": "eligible",
@@ -101363,13 +101366,13 @@
           "source_url": "https://jobs.ashbyhq.com/osmo/64356bd6-0598-40d0-b068-7e7f5b3143f0",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-11-29T09:34:06.618304+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -110830,9 +110833,10 @@
       "last_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "blocked",
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "remote": {
           "status": "eligible",
@@ -110867,7 +110871,7 @@
           "greylock"
         ],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -140986,12 +140990,13 @@
   "counts": {
     "pay_pending": 893,
     "location_pending": 1053,
-    "excluded": 503,
-    "assessment_pending": 72,
+    "excluded": 505,
+    "assessment_pending": 65,
     "posting_pending": 6,
     "qualified": 42,
-    "blocked": 4,
-    "closed": 6
+    "blocked": 8,
+    "closed": 6,
+    "processing": 1
   },
   "coverage": {
     "sources": {
@@ -141053,28 +141058,28 @@
     "removed": []
   },
   "processing": {
-    "complete": 551,
-    "waiting": 23,
-    "processing": 0,
-    "blocked": 1503,
+    "complete": 553,
+    "waiting": 16,
+    "processing": 1,
+    "blocked": 1507,
     "outside_scope": 502,
     "total": 2579,
-    "finished": 1053,
-    "percent": 40.8,
+    "finished": 1055,
+    "percent": 40.9,
     "new_arrivals": 0,
     "started_at": "2026-11-29T09:20:56.026841+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 33,
-      "completed": 28,
-      "seconds": 436.3,
-      "completed_per_minute": 3.85,
-      "workers": 5,
-      "waves": 7,
-      "last_wave_seconds": 48.52,
-      "verification_checked": 1521
+      "attempted": 5,
+      "completed": 1,
+      "seconds": 56.96,
+      "completed_per_minute": 1.05,
+      "workers": 2,
+      "waves": 1,
+      "last_wave_seconds": 45.78,
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-11-29T09:32:35.186642+00:00"
+  "assessment_updated_at": "2026-11-29T09:34:22.951925+00:00"
 }
