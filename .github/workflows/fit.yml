@@ -6,6 +6,11 @@ on:
     types: [completed]
   workflow_dispatch:
     inputs:
+      remote_mode:
+        description: "Remote rubric validation or reviewed activation; main ratings stay unchanged"
+        type: choice
+        options: [default, validate, activate]
+        default: default
       cache_only:
         description: "Verify cache reuse with all paid AI calls disabled"
         type: boolean
@@ -72,7 +77,7 @@ on:
 
 # Serialize fit runs; never run two at once (they both write fit_scores.json).
 concurrency:
-  group: ${{ inputs.provider_health && 'fit-provider-health' || inputs.validate_only && 'fit-validation' || inputs.benchmark && 'fit-benchmark' || 'fit' }}
+  group: ${{ inputs.remote_mode == 'validate' && 'fit-remote-validation' || inputs.provider_health && 'fit-provider-health' || inputs.validate_only && 'fit-validation' || inputs.benchmark && 'fit-benchmark' || 'fit' }}
   cancel-in-progress: false
 
 permissions:
@@ -198,6 +203,21 @@ jobs:
           print('Assessment extraction and review provider: NVIDIA; model:', model)
           PY
 
+      - name: Load private remote-only fitment skill
+        env:
+          REMOTE_FITMENT_SKILL_TEXT: ${{ secrets.JOBSEARCH_REMOTE_FITMENT_SKILL }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from src.remote_fitment import load_rules
+          text = os.environ.get('REMOTE_FITMENT_SKILL_TEXT')
+          if text:
+              rules = load_rules({}, text=text)
+              Path('config/remote_fitment_skill.md').write_text(text, encoding='utf-8')
+              print('Private remote skill loaded:', rules['fitment_skill_hash'])
+          PY
+
       - name: Check provider before scoring
         id: provider_check
         # Automatic cached/free replay must not depend on a paid health probe.
@@ -209,6 +229,7 @@ jobs:
         run: python -m src.fit_backfill --provider-error
 
       - name: Score fit for new jobs
+        if: inputs.remote_mode != 'validate' && inputs.remote_mode != 'activate'
         env:
           FIT_DRAIN_BACKLOG: ${{ inputs.drain_backlog }}
           FIT_BACKFILL: ${{ inputs.backfill }}
@@ -290,11 +311,21 @@ jobs:
           PY
 
       - name: Assess eligible remote program candidates
-        if: success() && inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''
-        run: python -m src.remote_assess --max 2000 --minutes 10 --workers 24
+        if: success() && (inputs.remote_mode == 'validate' || inputs.remote_mode == 'activate' || (inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''))
+        env:
+          REMOTE_MODE: ${{ inputs.remote_mode }}
+          REMOTE_VALIDATION_JOB_KEYS: ${{ inputs.job_keys }}
+        run: |
+          if [ "$REMOTE_MODE" = "validate" ]; then
+            python -m src.remote_assess --validate-only --max 3
+          elif [ "$REMOTE_MODE" = "activate" ]; then
+            python -m src.remote_assess --activate-policy --max 2000 --minutes 10 --workers 24
+          else
+            python -m src.remote_assess --max 2000 --minutes 10 --workers 24
+          fi
 
       - name: Update daily completion record
-        if: always() && inputs.validate_only != true && inputs.provider_health != true
+        if: always() && inputs.validate_only != true && inputs.provider_health != true && inputs.remote_mode != 'validate'
         run: python -m src.daily_batch
 
       - name: Publish public assessment checkpoint
@@ -315,11 +346,15 @@ jobs:
             docs/remote_jobs.json
             docs/remote_fit_scores.json
             docs/remote_fit_state.json
+            docs/remote_fit_policy.json
+            docs/remote_skill_fit_scores.json
+            docs/remote_skill_fit_state.json
+            docs/remote_fit_validation.json
             docs/metrics/
           retention-days: 14
 
       - name: Continue assessment backfill
-        if: success() && steps.publish.outcome == 'success' && inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''
+        if: success() && steps.publish.outcome == 'success' && inputs.remote_mode != 'validate' && inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

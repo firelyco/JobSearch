@@ -1,7 +1,7 @@
 """Continuously drain a frozen remote cohort using the approved private scorer."""
 import argparse, json, os, time
 from datetime import datetime, timezone
-from src import fit, assessment_scope, remote_processing as processing
+from src import fit, assessment_scope, remote_processing as processing, remote_fitment
 from src import remote_program_jobs as remote
 from src.evidence_batch import key, snapshot_hash, context_hash
 from src.evidence_fit import scorer_revision
@@ -36,6 +36,24 @@ def facts_pending(report,state):
         and (j.get('remote',{}).get('status')=='posting_pending' or
              (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and not processing.checked(j)],
         key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
+
+
+def validate_sample(report,requested,rules,profile,*,keys=None,max_jobs=3,scorer=fit.run,on_saved=lambda result:None):
+    jobs=[j for j in report.get('jobs',[]) if (keys is None or key(j) in keys) and assessment_scope.allowed(j)
+        and remote.classify(j,{},requested,{})['status']=='assessment_pending' and len(remote.posting_text(j))>=200]
+    jobs.sort(key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
+    jobs=jobs[:max(0,max_jobs)]
+    if not jobs or (keys is not None and set(keys)!={key(j) for j in jobs}):
+        raise RuntimeError('Sample must contain eligible, readable, in-scope US remote candidates.')
+    result={'policy':requested,'job_keys':[key(j) for j in jobs],'scores':{},'status':'running'}
+    def save(scores):
+        result['scores']={key(j):scores[key(j)] for j in jobs if remote.current_score(j,scores,requested)}
+        result['status']='passed' if len(result['scores'])==len(jobs) else 'incomplete'
+        result['checked_at']=datetime.now(timezone.utc).isoformat();on_saved(result)
+    scores=scorer(jobs=jobs,profile=profile,rules=rules,existing={},max_jobs=len(jobs),rescore=False,on_scored=save,
+        job_keys=result['job_keys'],jd_text_for={key(j):remote.posting_text(j) for j in jobs})
+    save(scores)
+    return result
 
 
 def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,workers=6,verify_seconds=90,
@@ -120,33 +138,50 @@ def main(argv=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=2000)
     parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=24)
+    parser.add_argument('--validate-only',action='store_true');parser.add_argument('--activate-policy',action='store_true')
     args=parser.parse_args(argv)
-    docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});state=remote.read(docs/'remote_fit_state.json',{'attempts':{}});policy=remote.read(docs/'fit_policy.json',{})
-    migrate_listing_policy(state)
+    docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});policy=remote.active_policy(docs)
+    state=remote.read(docs/remote.state_file(policy),{'attempts':{}})
     if not report:return 1 if args.should_continue else 0
     if args.should_continue:
+        requested_hash=remote_fitment.requested_hash()
+        if (requested_hash or remote_fitment.dedicated(policy)) and requested_hash!=policy.get('fitment_skill_hash'):return 1
         report=remote.reconcile(docs.parent) or report
         processing.freeze(report,state)
         if state.get('provider_pause'):return 1
         return 0 if pending(report,state,policy) or facts_pending(report,state) else 1
+    rules=remote_fitment.load_rules(fit.load_json(fit.FIT_RULES_FILE,{}));profile=fit.load_json(fit.PROFILE_FILE,{})
+    if not profile or not rules.get('evidence_required'):raise RuntimeError('Approved private evidence and skill are required.')
+    actual=remote_fitment.policy(profile,rules,fit._fit_model())
+    from src.checkpoint_publisher import Publisher
+    publisher=Publisher(docs.parent) if os.environ.get('GITHUB_ACTIONS')=='true' else None
+    if args.validate_only:
+        keys=json.loads(os.environ['REMOTE_VALIDATION_JOB_KEYS']) if os.environ.get('REMOTE_VALIDATION_JOB_KEYS') else None
+        result=validate_sample(report,actual,rules,profile,keys=keys,max_jobs=min(args.max,6),
+            on_saved=lambda result:remote.write(docs/remote_fitment.VALIDATION_FILE,result))
+        print(json.dumps({'validation':result['status'],'job_keys':result['job_keys']}))
+        return 0 if result['status']=='passed' else 1
+    if args.activate_policy:
+        if not remote_fitment.dedicated(actual):raise RuntimeError('No independent remote rubric configured.')
+        scores=remote_fitment.activate(remote.read(docs/remote_fitment.VALIDATION_FILE,{}),actual,report['jobs'],remote.read(docs/remote_fitment.SCORES_FILE,{}))
+        remote.write(docs/remote_fitment.POLICY_FILE,actual);remote.write(docs/remote_fitment.SCORES_FILE,scores)
+        policy=actual;state=remote.read(docs/remote_fitment.STATE_FILE,{'attempts':{}})
+        report=remote.reconcile(docs.parent) or report
+    if any(policy.get(k)!=actual[k] for k in ('context_hash','fitment_skill_hash','scorer_revision')):
+        print('Remote rubric is awaiting reviewed sample validation and activation. Existing published ratings are unchanged.')
+        return 0
+    migrate_listing_policy(state)
     if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
         print('Remote worker paused for this collection:',state['provider_pause'])
         return 0
-    from src.fitment_skill import attach
-    rules=attach(fit.load_json(fit.FIT_RULES_FILE,{}));profile=fit.load_json(fit.PROFILE_FILE,{})
-    if not profile or not rules.get('evidence_required'):raise RuntimeError('Approved private evidence and skill are required.')
-    actual={'context_hash':context_hash(profile,rules,fit._fit_model()),'fitment_skill_hash':rules['fitment_skill_hash'],'scorer_revision':scorer_revision()}
-    if any(policy.get(k)!=v for k,v in actual.items()):raise RuntimeError('Main assessment policy changed; remote assessments await policy reconciliation.')
-    scores=remote.combined_scores(fit.load_json(fit.FIT_FILE,{}),remote.read(docs/'remote_fit_scores.json',{}))
+    scores=remote.saved_scores(docs,policy)
     os.environ['FIT_REMOTE_PARALLEL']='true'
     os.environ['FIT_WORKERS']=str(max(1,min(6,args.workers)))
-    from src.checkpoint_publisher import Publisher
-    publisher=Publisher(docs.parent) if os.environ.get('GITHUB_ACTIONS')=='true' else None
     def persist():
         state['updated_at']=datetime.now(timezone.utc).isoformat()
         keys={key(j) for j in report['jobs']}
-        remote.write(docs/'remote_fit_scores.json',{k:v for k,v in scores.items() if k in keys})
-        remote.write(docs/'remote_fit_state.json',state)
+        remote.write(docs/remote.score_file(policy),{k:v for k,v in scores.items() if k in keys and v.get('context_hash')==policy['context_hash']})
+        remote.write(docs/remote.state_file(policy),state)
         remote.write(docs/'remote_jobs.json',report)
     def publish():
         if publisher:

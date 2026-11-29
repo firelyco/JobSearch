@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse, json, subprocess, tempfile, time, sys
 from pathlib import Path
 
-FILES=('docs/remote_jobs.json','docs/remote_workplace_checks.json','docs/remote_fit_scores.json','docs/remote_fit_state.json','docs/daily_batch.json','docs/email_alerts.json','docs/fit_scores.json','docs/fit_policy.json','docs/fit_backfill.json','docs/fit_benchmark.json')
+FILES=('docs/remote_jobs.json','docs/remote_workplace_checks.json','docs/remote_fit_scores.json','docs/remote_fit_state.json','docs/remote_fit_policy.json','docs/remote_skill_fit_scores.json','docs/remote_skill_fit_state.json','docs/remote_fit_validation.json','docs/daily_batch.json','docs/email_alerts.json','docs/fit_scores.json','docs/fit_policy.json','docs/fit_backfill.json','docs/fit_benchmark.json')
 FINAL={'strong','medium','not'}
 
 def read(path):
@@ -97,7 +97,7 @@ class Publisher:
                                 for k,v in value.items():
                                     if v.get('workplace_check',{}).get('checked_at','')>=combined.get(k,{}).get('workplace_check',{}).get('checked_at',''):combined[k]=v
                                 value=combined
-                            elif path.endswith(('fit_backfill.json','remote_fit_state.json')):value=merge_state(base,value,remote)
+                            elif path.endswith(('fit_backfill.json','remote_fit_state.json','remote_skill_fit_state.json')):value=merge_state(base,value,remote)
                             elif path.endswith('remote_jobs.json'):
                                 value=merge_remote_report(base,value,remote)
                             elif path.endswith('daily_batch.json'):
@@ -113,7 +113,7 @@ class Publisher:
                             incoming['events']=sorted(rows.values(),key=lambda e:(e['at'],e['id']))
                             target.parent.mkdir(parents=True,exist_ok=True)
                             target.write_text(json.dumps(incoming,separators=(',',':')),encoding='utf-8')
-                        if any(p in changed for p in ('docs/fit_backfill.json','docs/remote_jobs.json','docs/remote_workplace_checks.json','docs/remote_fit_scores.json','docs/remote_fit_state.json')):
+                        if any(p in changed for p in ('docs/fit_backfill.json','docs/remote_jobs.json','docs/remote_workplace_checks.json','docs/remote_fit_scores.json','docs/remote_fit_state.json','docs/remote_fit_policy.json','docs/remote_skill_fit_scores.json','docs/remote_skill_fit_state.json')):
 
                             # Counters describe the merged results and latest employer snapshot.
                             subprocess.run([sys.executable,'-m','src.checkpoint_publisher','--reconcile'],cwd=scratch,check=True,capture_output=True,text=True)

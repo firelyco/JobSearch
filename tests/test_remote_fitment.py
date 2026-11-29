@@ -1,0 +1,67 @@
+import copy,hashlib,tempfile,unittest
+from pathlib import Path
+from src import remote_fitment as f,remote_program_jobs as r,remote_assess as a
+from src.evidence_batch import key
+from tests.test_remote_program_jobs import job,score,POLICY,NOW
+
+TEXT='# Job Fitment Check\n## OVERALL RATING (three verdicts only)\nStrong / Middle / Pass\nCOMP RULE: target base comp should be $250K or more.\n'
+
+
+class RemoteFitment(unittest.TestCase):
+    def test_source_is_preserved_but_remote_override_uses_100k_maximum(self):
+        rules=f.load_rules({},text=TEXT)
+        self.assertEqual(rules['_remote_source_hash'],hashlib.sha256(TEXT.encode()).hexdigest())
+        self.assertEqual(rules['fitment_skill_hash'],hashlib.sha256(rules['_fitment_skill'].encode()).hexdigest())
+        self.assertEqual(rules['comp_floor_usd'],100000)
+        self.assertIn('exactly $100,000 clears',rules['_fitment_skill'])
+        policy=f.policy({},rules,'model')
+        self.assertEqual(policy['career_comp_target_usd'],100000)
+        self.assertEqual(policy['listing_base_maximum_floor_usd'],100000)
+        self.assertNotIn(TEXT,str(policy))
+
+    def test_bad_private_skill_fails_closed(self):
+        for text in ['Strong Middle Pass',TEXT.replace('$250K','unlimited')]:
+            with self.assertRaises(RuntimeError):f.load_rules({},text=text)
+
+    def test_active_remote_policy_survives_old_main_and_remote_worker_outputs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            docs=Path(folder)/'docs';j=job();new={**POLICY,'lane':'remote-job-fitment-check','context_hash':'new','fitment_skill_hash':'new-skill'}
+            oldscore=score(j,scored_at='2099-01-01T00:00:00Z')
+            newscore=score(j,context_hash='new',fitment_skill_hash='new-skill')
+            r.write(docs/'fit_policy.json',POLICY);r.write(docs/'fit_scores.json',{key(j):oldscore})
+            r.write(docs/'remote_fit_scores.json',{key(j):oldscore});r.write(docs/f.POLICY_FILE,new)
+            r.write(docs/f.SCORES_FILE,{key(j):newscore})
+            r.write(docs/'remote_jobs.json',r.build([j],{},POLICY,now=NOW))
+            main=(docs/'fit_scores.json').read_bytes();mainpolicy=(docs/'fit_policy.json').read_bytes()
+            report=r.reconcile(Path(folder))
+            self.assertEqual(report['jobs'][0]['remote']['status'],'qualified')
+            self.assertEqual(r.saved_scores(docs,new)[key(j)]['context_hash'],'new')
+            self.assertEqual((docs/'fit_scores.json').read_bytes(),main)
+            self.assertEqual((docs/'fit_policy.json').read_bytes(),mainpolicy)
+            self.assertEqual(r.state_file(new),f.STATE_FILE)
+
+    def test_changed_skill_moves_old_rating_to_pending_with_reason(self):
+        j=job();new={**POLICY,'context_hash':'new','fitment_skill_hash':'new'}
+        result=r.classify(j,{key(j):score(j)},new)
+        self.assertEqual(result['status'],'assessment_pending')
+        self.assertIn('different rubric',' '.join(result['reasons']))
+
+    def test_activation_requires_validated_current_profile_skill_and_job(self):
+        j=job();sample={'policy':POLICY,'status':'passed','job_keys':[key(j)],'scores':{key(j):score(j)}}
+        self.assertIn(key(j),f.activate(sample,POLICY,[j],{}))
+        for invalid in [{**sample,'status':'incomplete'},{**sample,'policy':{}},{**sample,'scores':{}}]:
+            with self.assertRaises(RuntimeError):f.activate(invalid,POLICY,[j],{})
+        with self.assertRaises(RuntimeError):f.activate(sample,POLICY,[{**j,'title':'Changed title'}],{})
+
+    def test_sample_is_staged_without_touching_existing_report_or_forcing_rescore(self):
+        j=job(description=job()['description']*4);report=r.build([j],{},POLICY,now=NOW);before=copy.deepcopy(report)
+        def scorer(**kw):
+            self.assertFalse(kw['rescore'])
+            value={key(j):score(j)};kw['on_scored'](value);return value
+        result=a.validate_sample(report,POLICY,{}, {},keys=[key(j)],scorer=scorer)
+        self.assertEqual(result['status'],'passed');self.assertEqual(report,before)
+        amazon=job(company='amazon');invalid=r.build([amazon],{},POLICY,now=NOW)
+        with self.assertRaises(RuntimeError):a.validate_sample(invalid,POLICY,{}, {},keys=[key(amazon)],scorer=lambda **kw:self.fail('No paid inference for excluded roles'))
+
+
+if __name__=='__main__':unittest.main()

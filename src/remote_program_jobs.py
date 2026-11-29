@@ -165,6 +165,9 @@ def classify(job,scores,policy,state=None):
         if remote['status']=='pending':reasons.append('Remote work not confirmed; confirm with the employer.')
         if salary['status']=='pending':reasons.append('Pay not published in the captured posting; confirm with the employer.')
         if verdict not in {'strong','middle'}:
+            prior=scores.get(key(job),{})
+            if prior.get('validated') and prior.get('fitment_skill_hash')!=policy.get('fitment_skill_hash'):
+                reasons.append('The saved rating used a different rubric; reassessment under job-fitment-check is pending.')
             reasons.append('Awaiting the current approved career-fit assessment.')
             if status=='qualified':status='assessment_pending'
     attempt=(state or {}).get('attempts',{}).get(key(job),{})
@@ -179,11 +182,34 @@ def classify(job,scores,policy,state=None):
     if remote['status']=='pending':notes.append('Remote work not confirmed')
     return {'status':status,'reasons':reasons,'notes':notes,'details_verified':remote['status']=='eligible' and salary['status']=='eligible','remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
 
-def combined_scores(main,remote):
+def combined_scores(main,remote,policy=None):
     result=dict(main)
     for k,v in remote.items():
-        if v.get('scored_at','')>=result.get(k,{}).get('scored_at',''):result[k]=v
+        previous=result.get(k,{})
+        matches=lambda s:bool(policy) and s.get('context_hash')==policy.get('context_hash') and s.get('fitment_skill_hash')==policy.get('fitment_skill_hash')
+        if (matches(v) and not matches(previous)) or (matches(v)==matches(previous) and v.get('scored_at','')>=previous.get('scored_at','')):result[k]=v
     return result
+
+
+def active_policy(docs):
+    from src.remote_fitment import POLICY_FILE
+    return read(Path(docs)/POLICY_FILE,{}) or read(Path(docs)/'fit_policy.json',{})
+
+
+def score_file(policy):
+    from src.remote_fitment import dedicated,SCORES_FILE
+    return SCORES_FILE if dedicated(policy) else 'remote_fit_scores.json'
+
+
+def state_file(policy):
+    from src.remote_fitment import dedicated,STATE_FILE
+    return STATE_FILE if dedicated(policy) else 'remote_fit_state.json'
+
+
+def saved_scores(docs,policy):
+    docs=Path(docs)
+    scores=combined_scores(read(docs/'fit_scores.json',{}),read(docs/'remote_fit_scores.json',{}),policy)
+    return combined_scores(scores,read(docs/score_file(policy),{}),policy)
 
 def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email=None):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();previous=previous or {};prior={key(j):j for j in previous.get('jobs',[])}
@@ -233,17 +259,20 @@ def reconcile(root=ROOT):
     docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
     if not previous:return None
     previous['jobs']=apply_workplaces(previous['jobs'],read(docs/'remote_workplace_checks.json',{}))
-    policy=read(docs/'fit_policy.json',{});scores=combined_scores(read(docs/'fit_scores.json',{}),read(docs/'remote_fit_scores.json',{}))
-    result=build(previous['jobs'],scores,policy,state=read(docs/'remote_fit_state.json',{}),previous=previous,health=[])
+    policy=active_policy(docs);scores=saved_scores(docs,policy)
+    result=build(previous['jobs'],scores,policy,state=read(docs/state_file(policy),{}),previous=previous,health=[])
     result['checked_at']=previous['checked_at'];result['coverage']=previous.get('coverage',{})
     prior_seen={key(j):j.get('last_seen_at') for j in previous['jobs']}
     for j in result['jobs']:
         if key(j) in prior_seen:j['last_seen_at']=prior_seen[key(j)]
-    result['assessment_updated_at']=read(docs/'remote_fit_state.json',{}).get('updated_at')
+    result['assessment_updated_at']=read(docs/state_file(policy),{}).get('updated_at')
+    result['fitment_policy']={k:policy[k] for k in ('source_name','fitment_skill_hash','career_comp_target_usd') if k in policy}
     write(docs/'remote_jobs.json',result);return result
 
 def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,limit=60):
     now=now or datetime.now(timezone.utc);docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
+    independent=active_policy(docs)
+    if independent:policy=independent
     candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j) and not excluded_employer(j)]
     checks=remember_workplaces(candidates,read(docs/'remote_workplace_checks.json',{}))
     write(docs/'remote_workplace_checks.json',checks)
@@ -306,7 +335,8 @@ def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,l
         except Exception:open_checks.append({'key':key(j),'status':'unknown'})
     if limit:
         with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check_open,absent[:8]))
-    result=build(candidates,combined_scores(scores,read(docs/'remote_fit_scores.json',{})),policy,state=read(docs/'remote_fit_state.json',{}),previous=previous,now=now,health=health,email=email)
+    result=build(candidates,combined_scores(scores,saved_scores(docs,policy),policy),policy,state=read(docs/state_file(policy),{}),previous=previous,now=now,health=health,email=email)
+    result['fitment_policy']={k:policy[k] for k in ('source_name','fitment_skill_hash','career_comp_target_usd') if k in policy}
     result['coverage'].update(description_candidates=len(missing),description_checked=len(selected),description_deferred=max(0,len(missing)-len(selected)),posting_checks=open_checks,posting_checks_deferred=max(0,len(absent)-len(open_checks)))
     write(docs/'remote_jobs.json',result);return result
 
