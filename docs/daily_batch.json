@@ -8,11 +8,11 @@
   "counts": {
     "found": 9,
     "eligible": 1,
-    "completed": 0,
+    "completed": 1,
     "strong": 0,
-    "middle": 0,
+    "middle": 1,
     "pass": 0,
-    "waiting": 1,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "excluded": 8,
@@ -92,9 +92,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "73b3043ad604339b01151b2c095070b4148ebe1fac47cfff9010f238fde3d0f3",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "arbeitnow:Teneo:management-consulting-senior-consultant-london-44811",
@@ -844,21 +844,21 @@
       "status": "partial"
     }
   ],
-  "checked_at": "2026-11-29T06:16:50.961443+00:00",
+  "checked_at": "2026-11-29T06:17:34.329160+00:00",
   "legacy_backlog": {
-    "assessed": 546,
-    "pending": 2,
-    "unresolved": 76,
+    "assessed": 547,
+    "pending": 0,
+    "unresolved": 77,
     "in_progress": 0,
     "total": 624,
     "strong": 74
   },
-  "batch_id": "264ed0c334a5d48fcadf1f7bcf105d71567908e6f04c7a88fc5bd213ba386c9b",
-  "status": "assessing",
+  "batch_id": "1d9ca5d9cf3b621cc7025759963dbd55067214baa28d9560388be4110965fc6d",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "d35c880dcef295f4b77631e064018ad534b15f1e",
-    "fit_scores.json": "ed4c467da805c279a206c258b3fdebc1ff6e9764",
-    "fit_backfill.json": "2eeb62526897efd4265f67f16cefa4b315f9c50f",
+    "fit_scores.json": "d5cc57459f52200ef2938f76df76033cbc334b1f",
+    "fit_backfill.json": "a9936ee9f9e117aecd0d9e6d0eec146f4c9023b9",
     "meta.json": "50a05cd639c03f525f15bf941d03028d5e080c72"
   }
 }
