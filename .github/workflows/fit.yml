@@ -289,6 +289,10 @@ jobs:
                   assert actual in case['allowed_career_fit'], 'Calibration mismatch: ' + case['job_key'] + ' => ' + actual
           PY
 
+      - name: Assess eligible remote program candidates
+        if: success() && inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''
+        run: python -m src.remote_assess --max 6
+
       - name: Update daily completion record
         if: always() && inputs.validate_only != true && inputs.provider_health != true
         run: python -m src.daily_batch
@@ -308,6 +312,9 @@ jobs:
             docs/fit_policy.json
             docs/fit_backfill.json
             docs/fit_benchmark.json
+            docs/remote_jobs.json
+            docs/remote_fit_scores.json
+            docs/remote_fit_state.json
             docs/metrics/
           retention-days: 14
 
@@ -316,6 +323,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -m src.fit_backfill --should-continue; then
+          if python -m src.fit_backfill --should-continue || python -m src.remote_assess --should-continue; then
             gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill=true -f max=${{ vars.JOBSEARCH_BACKFILL_BATCH_SIZE || '6' }}
           fi

@@ -166,6 +166,8 @@ const ROLE_CATEGORIES = [
 
 let backfillIsActive = false;
 let allJobs = [];
+const remoteJobsByKey = {};
+function registerRemoteJobs(rows) { for(const j of rows) for(const k of [jobKey(j),...(j.aliases||[])])remoteJobsByKey[k]=j; Object.assign(jobsByKey,remoteJobsByKey); }
 let jobsByKey = {};          // jobKey -> job, for snapshotting on apply
 let metaData = {};
 let tailoredJobs = {};       // { jobKey: { tailored_at, run_id, ... } } from docs/tailored_jobs.json
@@ -354,7 +356,7 @@ async function loadData() {
       : refreshCount
       ? `${allJobs.length-refreshCount} of ${allJobs.length} roles have current assessments; ${refreshCount} await assessment or reassessment. ${priorStrongCount} previously Strong roles remain visible with reassessment labels; they are not current confirmations. Only a published base maximum below $250K is excluded; undisclosed pay remains unverified.`
       : 'Fit ratings use the current criteria. Posted pay is not a confirmed offer; verify salary and benefits before applying.';
-    jobsByKey = Object.fromEntries(allJobs.map(j => [jobKey(j), j]));
+    jobsByKey = {...(typeof remoteJobsByKey==='undefined'?{}:remoteJobsByKey),...Object.fromEntries(allJobs.map(j => [jobKey(j), j]))};
     // Backfill: jobs marked applied before snapshots existed get one now,
     // while they're still listed. The real apply date is unknown.
     for (const [key, st] of Object.entries(loadStatuses())) {
@@ -385,6 +387,7 @@ async function refreshTailoredJobs() {
 }
 
 function render() {
+  globalThis.RemoteProgramJobs?.render?.();
   renderMeta();
   renderMetrics();
   renderTable();

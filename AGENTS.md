@@ -1,5 +1,7 @@
 # JobSearch publication rules
 
+Remote Jobs is a separate approved lane: responsibilities-based Program Manager / TPM / EPM / PMO roles at all seniorities, fully remote with US work eligibility, and a published applicable annual USD base maximum of at least $100,000. Missing salary/geography/fit stays in Pending verification; Strong or Middle career fit is required for Matches. Do not apply the main Jobs tab's $250K or seniority filters to remote collection. Keep existing main-tab preferences, approved skill, semantic cache and private attempt limits intact. Remote career fit uses the assessment's career_fit field, independently of its main-tab compensation recommendation. Never infer startup stage solely from investor-source provenance.
+
 Before publishing code or job/fit data, compare the proposed shortlist with the last published `origin/main` snapshot using `node src/validate_shortlist.cjs`. Run it again with `--check-only` after rebasing and before pushing. Publish `docs/shortlist_validation.json` with fit/salary updates; poll updates use `--report=docs/shortlist_validation_poll.json` to avoid concurrent writers conflicting on the audit file.
 
 Do not silently remove a previously reviewed Strong role because an assessment provider/model or context changed. Retain its prior verdict with a visible reassessment label only while the same skill, scoring rules and employer job inputs still match. A newer completed assessment takes precedence. A changed skill or posting requires fresh review; never present a stale result as currently validated.

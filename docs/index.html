@@ -20,10 +20,35 @@
 
   <main id="app" class="hidden">
 
+
     <nav class="dashboard-tabs" role="tablist" aria-label="Dashboard views">
       <button id="jobs-tab" type="button" role="tab" aria-controls="jobs-view" aria-selected="true">Jobs</button>
+      <button id="remote-tab" type="button" role="tab" aria-controls="remote-view" aria-selected="false" tabindex="-1">Remote Jobs</button>
       <button id="metrics-tab" type="button" role="tab" aria-controls="metrics-view-panel" aria-selected="false">Metrics</button>
     </nav>
+    <section id="remote-view" class="hidden" role="tabpanel" aria-labelledby="remote-tab">
+      <div class="title-row"><div><h1>Remote program management jobs</h1><p>Roles aligned with your experience, permitting remote work from the US, with a published annual base maximum of at least $100,000.</p></div><button id="remote-refresh" type="button">Refresh results</button></div>
+      <p id="remote-updated" class="muted"></p><p id="remote-summary" role="status"></p>
+      <div class="controls remote-controls">
+        <label>View<select id="remote-view-filter"><option value="matches">Matches</option><option value="pending">Pending verification</option><option value="excluded">Excluded / closed</option></select></label>
+        <label>Search<input id="remote-search" type="search" placeholder="Title or company"></label>
+        <label>Fit<select id="remote-fit"><option value="">Strong + Middle</option><option value="strong">Strong</option><option value="middle">Middle</option></select></label>
+        <label>Level<select id="remote-level"><option value="">All levels</option><option value="individual_contributor">Individual contributor</option><option value="senior">Senior / Lead</option><option value="staff_principal">Staff / Principal</option><option value="manager">Manager</option><option value="director">Director</option><option value="executive">Head / VP</option></select></label>
+        <label>Company stage<select id="remote-stage"><option value="">All companies</option><option value="startup_sourced">Startup / investor sources</option><option value="startup">Confirmed startup</option><option value="growth">Growth-stage</option><option value="established">Established</option><option value="unknown">Stage unknown</option></select></label>
+        <label>Source<select id="remote-source"><option value="">All sources</option></select></label>
+        <label>US state<select id="remote-state"><option value="">Any eligible US state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></label>
+        <label>Posted<select id="remote-days"><option value="">All active dates</option><option value="2">Last 48 hours</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label>
+        <label>Annual base maximum<select id="remote-salary"><option value="100000">$100K+</option><option value="150000">$150K+</option><option value="200000">$200K+</option><option value="250000">$250K+</option></select></label>
+        <label>Employment<select id="remote-employment"><option value="">All employment types</option><option value="full">Full time</option><option value="contract">Contract</option><option value="part">Part time</option><option value="unknown">Unspecified</option></select></label>
+        <label>Status<select id="remote-status"><option value="">All except ignored</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="applied">Applied</option><option value="interviewing">Interviewing</option><option value="ignored">Ignored (restore)</option></select></label>
+      </div>
+      <p id="remote-count" role="status"></p>
+      <div class="remote-table-wrap"><table><thead><tr><th>Role / company</th><th>Remote eligibility</th><th>Annual base pay</th><th>Fit / verification</th><th>Date</th><th>Status</th></tr></thead><tbody id="remote-tbody"></tbody></table></div>
+      <div class="remote-pagination"><button type="button" id="remote-prev">Previous</button><button type="button" id="remote-next">Next</button></div>
+      <details><summary>Coverage and publication checks</summary><p id="remote-coverage"></p><pre id="remote-source-detail"></pre></details>
+    </section>
+
+
     <div id="jobs-view" role="tabpanel" aria-labelledby="jobs-tab">
     <header>
       <div class="title-row">
@@ -306,6 +331,8 @@
   <div id="toasts" class="toasts"></div>
 
   <script src="app.js"></script>
+  <script src="dashboard_tabs.js"></script>
+  <script src="remote_program_jobs.js"></script>
   <script src="metrics.js"></script>
   <script src="email_alerts.js"></script>
 </body>

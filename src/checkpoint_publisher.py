@@ -7,7 +7,7 @@ from __future__ import annotations
 import argparse, json, subprocess, tempfile, time, sys
 from pathlib import Path
 
-FILES=('docs/daily_batch.json','docs/email_alerts.json','docs/fit_scores.json','docs/fit_policy.json','docs/fit_backfill.json','docs/fit_benchmark.json')
+FILES=('docs/remote_jobs.json','docs/remote_fit_scores.json','docs/remote_fit_state.json','docs/daily_batch.json','docs/email_alerts.json','docs/fit_scores.json','docs/fit_policy.json','docs/fit_backfill.json','docs/fit_benchmark.json')
 FINAL={'strong','medium','not'}
 
 def read(path):
@@ -70,7 +70,9 @@ class Publisher:
                         for path,value in changed.items():
                             target=scratch/path; remote=read(target);base=self.baseline[path]
                             if path.endswith('fit_scores.json'):value=merge_scores(base,value,remote)
-                            elif path.endswith('fit_backfill.json'):value=merge_state(base,value,remote)
+                            elif path.endswith(('fit_backfill.json','remote_fit_state.json')):value=merge_state(base,value,remote)
+                            elif path.endswith('remote_jobs.json'):
+                                if remote.get('checked_at','')>value.get('checked_at',''):value=remote
                             elif path.endswith('daily_batch.json'):
                                 if remote.get('checked_at','')>value.get('checked_at',''):value=remote
                             elif remote!=base and remote!=value:
@@ -84,7 +86,8 @@ class Publisher:
                             incoming['events']=sorted(rows.values(),key=lambda e:(e['at'],e['id']))
                             target.parent.mkdir(parents=True,exist_ok=True)
                             target.write_text(json.dumps(incoming,separators=(',',':')),encoding='utf-8')
-                        if 'docs/fit_backfill.json' in changed:
+                        if any(p in changed for p in ('docs/fit_backfill.json','docs/remote_jobs.json','docs/remote_fit_scores.json','docs/remote_fit_state.json')):
+
                             # Counters describe the merged results and latest employer snapshot.
                             subprocess.run([sys.executable,'-m','src.checkpoint_publisher','--reconcile'],cwd=scratch,check=True,capture_output=True,text=True)
                         folder=scratch/'docs/metrics'
@@ -123,6 +126,8 @@ def reconcile():
         b.refresh(state,read(root/'docs/jobs.json'),read(root/'docs/fit_scores.json'),policy['context_hash'],role,datetime.now(timezone.utc))
         if paused and state.get('status')=='running':state.update(status='waiting_for_provider',updated_at=paused_at)
         (root/'docs/fit_backfill.json').write_text(json.dumps(state,indent=2)+'\n',encoding='utf-8')
+    from src.remote_program_jobs import reconcile as reconcile_remote
+    reconcile_remote(root)
     from src.daily_batch import safe_update as update_daily_batch
     update_daily_batch(root=root)
 

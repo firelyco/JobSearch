@@ -90,11 +90,16 @@ def jobs_from_page(html, url, now=None):
         for loc in locations:
             address = loc.get("address", {}) if isinstance(loc, dict) else {}
             if isinstance(address, dict): places.append(", ".join(str(address[k]) for k in ("addressLocality", "addressRegion", "addressCountry") if address.get(k)))
+        remote_kind=str(doc.get('jobLocationType') or '').upper()
+        applicant=doc.get('applicantLocationRequirements') or []
+        if isinstance(applicant,dict):applicant=[applicant]
+        applicant_names=[str(v.get('name') or v.get('addressCountry') or '') for v in applicant if isinstance(v,dict)]
+        if remote_kind=='TELECOMMUTE':places=['Remote']+(applicant_names or places)
         jobs.append({"source": "web_discovery", "company": company, "title": title,
                      "id": hashlib.sha256(canonical_url(url).encode()).hexdigest()[:20],
                      "url": canonical_url(url), "location": " | ".join(places),
                      "posted_at": doc.get("datePosted", ""), "updated_at": "",
-                     "description": doc.get("description", ""), "open_status": "structured_posting",
+                     "description": doc.get("description", ""), "remote_location_type":remote_kind, "employment_type":str(doc.get("employmentType") or ""), "open_status": "structured_posting",
                      "checked_at": now.isoformat()})
     return jobs, [b for link in parser.links if (b := board_from_url(link))]
 

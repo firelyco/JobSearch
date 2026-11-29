@@ -275,6 +275,9 @@ def main() -> int:
         if max_age > 0 and not scorer.is_recent(j.get("posted_at", ""), max_age):
             dropped_age += 1
             continue
+        # Remote-lane description enrichment must not alter legacy job inputs.
+        j=dict(j)
+        j.pop('remote_description',None)
         j["score"] = score
         j["score_reasons"] = reasons
         j["bucket"] = bucket
@@ -302,6 +305,9 @@ def main() -> int:
     coverage_report=audit(all_jobs,scored,watchlist,role,source_health)
     coverage_report["checked_at"]=start.isoformat()
     (DOCS_DIR / "coverage_audit.json").write_text(json.dumps(coverage_report,indent=2),encoding="utf-8")
+    from src.remote_program_jobs import collect as collect_remote
+    collect_remote(all_jobs,cache,saved_scores,saved_policy,root=DOCS_DIR.parent,now=start,health=source_health,email=read_state(DOCS_DIR/'email_alerts.json',{}),limit=int(discovery_config.get('remote_description_checks_per_poll',60)))
+    cache_file.write_text(json.dumps(cache),encoding='utf-8')
     previous_email_report=read_state(DOCS_DIR / 'email_alerts.json',{})
     email_report=email_alerts.report(email_state,email_health,all_jobs,scored,saved_scores,saved_policy,role,
         previous=read_state(DOCS_DIR / "email_alerts.json",{}),now=start)
