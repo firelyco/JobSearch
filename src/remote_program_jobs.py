@@ -197,6 +197,11 @@ def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email
         existing=by_url.get(url) if url else None
         if existing is None:existing=next((by_requisition[(company,x)] for x in requisitions if (company,x) in by_requisition),None)
         if existing is not None:
+            # A discovery-feed alias must not discard a native employer's workplace facts.
+            if j.get('workplace_type') and j.get('workplace_check',{}).get('checked_at','')>=existing.get('workplace_check',{}).get('checked_at',''):
+                for field in ('workplace_type','is_remote','workplace_check'):
+                    if field in j:existing[field]=j[field]
+                existing['remote']=classify(existing,scores,policy,state)
             existing['aliases']=sorted(set(existing.get('aliases',[])+[k]));aliases[k]=existing;continue
         old=prior.get(k,{})
         j['first_seen_at']=old.get('first_seen_at') or j.get('first_seen_at') or stamp

@@ -21,6 +21,12 @@ class RemoteEligibility(unittest.TestCase):
             row=r.classify(j,{key(j):score(j)},POLICY)
             self.assertEqual(row['status'],'excluded',mode)
             self.assertIn(mode,row['remote']['quote'])
+    def test_duplicate_discovery_listing_cannot_drop_native_hybrid_evidence(self):
+        j=job(source='web_discovery');native={**j,'source':'ashby','workplace_type':'Hybrid','is_remote':True}
+        report=r.build([j,native],{},POLICY,now=NOW)
+        self.assertEqual(len(report['jobs']),1)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'excluded')
+        self.assertEqual(report['jobs'][0]['workplace_type'],'Hybrid')
     def test_verified_workplace_metadata_survives_legacy_collection_cache(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);docs=root/'docs';j=job();typed={**j,'workplace_type':'Hybrid','is_remote':True}
