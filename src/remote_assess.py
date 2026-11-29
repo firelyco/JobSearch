@@ -34,7 +34,9 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
     """Bound paid concurrency; reserve only the next wave, checkpoint each result."""
     started=clock();deadline=started+max(0,minutes)*60
     processing.freeze(report,state)
-    workers=max(1,min(6,workers));attempted=set();completed=0;waves=0;last_publish=started
+    worker_cap=max(1,min(6,workers))
+    workers=max(1,min(worker_cap,state.get('throughput',{}).get('workers',worker_cap)))
+    attempted=set();completed=0;waves=0;last_publish=started
     cutoff=assessment_scope.cutoff()
     def classify(jobs=None):
         for job in report['jobs'] if jobs is None else jobs:
@@ -86,6 +88,10 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
                 if a['status']=='processing':a.update(status='failed',reason='No validated result; private retry ledger retained.')
             waves+=1
             elapsed=max(.001,clock()-score_start)
+            successes=sum(state['attempts'][key(j)]['status']=='complete' for j in selected)
+            if successes<len(selected):workers=max(1,workers//2)
+            elif workers<worker_cap:workers+=1
+            os.environ['FIT_WORKERS']=str(workers)
             state['throughput']={'attempted':len(attempted),'completed':completed,'seconds':round(elapsed,2),
                 'completed_per_minute':round(completed*60/elapsed,2),'workers':workers,'waves':waves,
                 'last_wave_seconds':round(clock()-wave_start,2),'verification_checked':fact_count}
