@@ -5,6 +5,7 @@ No auth required. Returns {"apiVersion": "...", "jobs": [...]}.
 """
 from __future__ import annotations
 import logging
+from datetime import datetime,timezone
 import requests
 from . import Job, safe_str
 
@@ -77,6 +78,7 @@ def fetch(tenant: str) -> list[Job]:
             # Keep the existing location identity so this metadata fix does not force paid rescoring.
             workplace_type=safe_str(j.get("workplaceType")),
             is_remote=j.get("isRemote") if isinstance(j.get("isRemote"),bool) else None,
+            workplace_check={"checked_at":datetime.now(timezone.utc).isoformat(),"source_url":url,"workplace_type":safe_str(j.get("workplaceType"))},
             location=_location(j),
             url=safe_str(j.get("jobUrl")),
             posted_at=safe_str(j.get("publishedAt")),

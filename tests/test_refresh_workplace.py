@@ -22,6 +22,13 @@ class WorkplaceRefresh(unittest.TestCase):
             self.assertEqual(report['counts']['excluded'],2)
             self.assertEqual(r.read(docs/'fit_scores.json',{}),scores)
             self.assertEqual({key(j):snapshot_hash(j) for j in report['jobs']},{key(j):snapshot_hash(j) for j in jobs})
+            # An older in-flight assessment can rewrite its legacy snapshot. Reconciliation
+            # must restore independently persisted source facts before publishing it.
+            r.write(docs/'remote_jobs.json',r.build(jobs,scores,POLICY,now=NOW))
+            repaired=r.reconcile(root)
+            self.assertEqual(repaired['counts']['excluded'],2)
+            self.assertEqual(repaired['jobs'][0]['workplace_type'],'Hybrid')
+            self.assertEqual(r.read(docs/'fit_scores.json',{}),scores)
     def test_failed_board_lookup_preserves_known_workplace_data(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);docs=root/'docs'

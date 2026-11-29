@@ -35,6 +35,8 @@ def refresh(root=remote.ROOT,fetcher=None):
                     workplace_check={'checked_at':datetime.now(timezone.utc).isoformat(),'source_url':ashby.BASE+'/'+tenant,'workplace_type':mode})
                 stats['checked']+=1
                 if mode.lower().replace('-','') in {'hybrid','onsite'}:stats['hybrid_or_onsite']+=1
+    checks=remote.remember_workplaces(report.get('jobs',[]),remote.read(docs/'remote_workplace_checks.json',{}))
+    remote.write(docs/'remote_workplace_checks.json',checks)
     remote.write(docs/'remote_jobs.json',report)
     remote.reconcile(root)
     return stats

@@ -33,6 +33,25 @@ def write(path,value):
     Path(path).parent.mkdir(parents=True,exist_ok=True)
     Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
+
+def remember_workplaces(jobs,checks):
+    result=dict(checks)
+    for j in jobs:
+        check=j.get('workplace_check',{})
+        if j.get('workplace_type') and check.get('checked_at') and check['checked_at']>=result.get(key(j),{}).get('workplace_check',{}).get('checked_at',''):
+            result[key(j)]={'snapshot':snapshot_hash(j),'workplace_type':j['workplace_type'],'is_remote':j.get('is_remote'),'workplace_check':check}
+    return result
+
+
+def apply_workplaces(jobs,checks):
+    result=[]
+    for j in jobs:
+        record=checks.get(key(j),{})
+        if record.get('snapshot')==snapshot_hash(j) and record.get('workplace_check',{}).get('checked_at','')>=j.get('workplace_check',{}).get('checked_at',''):
+            j={**j,**{field:record[field] for field in ('workplace_type','is_remote','workplace_check') if field in record}}
+        result.append(j)
+    return result
+
 def plain(text):return jd_fetch.strip_html(html.unescape(str(text or '')))
 
 def posting_text(job):return plain(job.get('remote_jd') or job.get('description') or job.get('remote_description'))
@@ -178,6 +197,11 @@ def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email
         existing=by_url.get(url) if url else None
         if existing is None:existing=next((by_requisition[(company,x)] for x in requisitions if (company,x) in by_requisition),None)
         if existing is not None:
+            # A discovery-feed alias must not discard a native employer's workplace facts.
+            if j.get('workplace_type') and j.get('workplace_check',{}).get('checked_at','')>=existing.get('workplace_check',{}).get('checked_at',''):
+                for field in ('workplace_type','is_remote','workplace_check'):
+                    if field in j:existing[field]=j[field]
+                existing['remote']=classify(existing,scores,policy,state)
             existing['aliases']=sorted(set(existing.get('aliases',[])+[k]));aliases[k]=existing;continue
         old=prior.get(k,{})
         j['first_seen_at']=old.get('first_seen_at') or j.get('first_seen_at') or stamp
@@ -208,6 +232,7 @@ def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email
 def reconcile(root=ROOT):
     docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
     if not previous:return None
+    previous['jobs']=apply_workplaces(previous['jobs'],read(docs/'remote_workplace_checks.json',{}))
     policy=read(docs/'fit_policy.json',{});scores=combined_scores(read(docs/'fit_scores.json',{}),read(docs/'remote_fit_scores.json',{}))
     result=build(previous['jobs'],scores,policy,state=read(docs/'remote_fit_state.json',{}),previous=previous,health=[])
     result['checked_at']=previous['checked_at'];result['coverage']=previous.get('coverage',{})
@@ -220,6 +245,10 @@ def reconcile(root=ROOT):
 def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,limit=60):
     now=now or datetime.now(timezone.utc);docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
     candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j) and not excluded_employer(j)]
+    checks=remember_workplaces(candidates,read(docs/'remote_workplace_checks.json',{}))
+    write(docs/'remote_workplace_checks.json',checks)
+    candidates=apply_workplaces(candidates,checks)
+    previous['jobs']=apply_workplaces(previous.get('jobs',[]),checks)
     prior_jobs={key(j):j for j in previous.get('jobs',[])}
     for j in candidates:
         previous_job=prior_jobs.get(key(j),{})
