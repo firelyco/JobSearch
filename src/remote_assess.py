@@ -197,7 +197,7 @@ def main(argv=None):
     migrate_listing_policy(state)
     if args.resume:
         state.pop('provider_pause',None);state.pop('provider_pause_collection',None)
-        state['source_retry_keys']=[key(j) for j in report['jobs'] if assessment_scope.allowed(j) and not remote.posting_text(j) and processing.checked(j).get('outcome')=='source_unavailable']
+        state['source_retry_keys']=[key(j) for j in report['jobs'] if assessment_scope.allowed(j) and j.get('remote',{}).get('status') not in {'excluded','closed'} and not remote.posting_text(j) and processing.checked(j).get('outcome')=='source_unavailable']
     if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
         print('Remote worker paused for this collection:',state['provider_pause'])
         return 0
@@ -222,7 +222,7 @@ def main(argv=None):
         kwargs['on_scored']=update
         result=fit.run(**kwargs);scores.update(result);return result
     drain(report,state,policy,scores,profile,rules,max_jobs=max(0,args.max),minutes=args.minutes,workers=args.workers,
-          scorer=scorer,persist=persist,publish=publish)
+          scorer=scorer,persist=persist,publish=publish,fetcher=processing.fetch_with_archive)
     remote.reconcile(docs.parent)
     print(json.dumps({'throughput':state.get('throughput',{}),'processing':report.get('processing',{})}))
     return 0

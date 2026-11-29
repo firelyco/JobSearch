@@ -133,6 +133,19 @@ class RemoteProcessing(unittest.TestCase):
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No JD'),fetcher=fetcher)
         self.assertEqual(len(calls),1)
 
+    def test_archive_recovery_requires_exact_role_and_keeps_source_warning(self):
+        j=job(description='',location='Remote - United States')
+        prior={'job':{k:j.get(k) for k in ('title','company','location','url')},'job_text':'Original employer program duties. '*20}
+        with patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value=prior):
+            recovered=p.verify(j,p.fetch_with_archive)
+        self.assertEqual(recovered['remote_jd'],prior['job_text'])
+        self.assertTrue(recovered['remote_source_unverified'])
+        self.assertEqual(recovered['open_status'],'unverified_source_failure')
+        with patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value={**prior,'job':{}}):
+            self.assertEqual(p.verify(j,p.fetch_with_archive)['remote_verification']['outcome'],'source_unavailable')
+        with patch.object(p,'fetch',return_value={'closed':True}),patch('src.private_fit_store.load_private') as load:
+            self.assertEqual(p.fetch_with_archive(j),{'closed':True});load.assert_not_called()
+
     def test_freeze_excludes_new_arrivals_until_batch_finishes(self):
         report=self.report(1);state={};p.freeze(report,state)
         other=job(id='new',url='https://example.com/jobs/new')
