@@ -84,6 +84,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
     processing.freeze(report,state)
     worker_cap=max(1,min(24,workers))
     workers=max(min(6,worker_cap),min(worker_cap,state.get('throughput',{}).get('workers',6)))
+    os.environ['FIT_WORKERS']=str(workers)
     attempted=set();completed=0;waves=0;last_publish=started
     cutoff=assessment_scope.cutoff()
     def classify(jobs=None):

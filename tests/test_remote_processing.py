@@ -53,6 +53,15 @@ class RemoteProcessing(unittest.TestCase):
         self.assertLessEqual(max(sizes),24)
         self.assertEqual(report['processing']['finished'],50)
 
+    def test_continuation_reuses_24_workers_from_its_first_wave(self):
+        import os
+        report=self.report(24);state={'throughput':{'workers':24}}
+        def scorer(**kw):
+            self.assertEqual(os.environ['FIT_WORKERS'],'24')
+            return {key(j):score(j) for j in kw['jobs']}
+        a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
+        self.assertEqual(report['processing']['finished'],24)
+
     def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
         report=self.report();state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])
