@@ -53,6 +53,15 @@ class RemoteProcessing(unittest.TestCase):
         self.assertLessEqual(max(sizes),24)
         self.assertEqual(report['processing']['finished'],50)
 
+    def test_continuation_reuses_24_workers_from_its_first_wave(self):
+        import os
+        report=self.report(24);state={'throughput':{'workers':24}}
+        def scorer(**kw):
+            self.assertEqual(os.environ['FIT_WORKERS'],'24')
+            return {key(j):score(j) for j in kw['jobs']}
+        a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
+        self.assertEqual(report['processing']['finished'],24)
+
     def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
         report=self.report();state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])
@@ -140,7 +149,7 @@ class RemoteProcessing(unittest.TestCase):
     def test_archive_recovery_requires_exact_role_and_keeps_source_warning(self):
         j=job(description='',location='Remote - United States')
         prior={'job':{k:j.get(k) for k in ('title','company','location','url')},'job_text':'Original employer program duties. '*20}
-        with patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value=prior):
+        with patch.dict('os.environ',{'JOBSEARCH_ARCHIVE_JD_EXPORT_APPROVED':'true'}),patch.object(p,'fetch',side_effect=TimeoutError()),patch('src.private_fit_store.load_private',return_value=prior):
             recovered=p.verify(j,p.fetch_with_archive)
         self.assertEqual(recovered['remote_jd'],prior['job_text'])
         self.assertTrue(recovered['remote_source_unverified'])
@@ -149,6 +158,12 @@ class RemoteProcessing(unittest.TestCase):
             self.assertEqual(p.verify(j,p.fetch_with_archive)['remote_verification']['outcome'],'source_unavailable')
         with patch.object(p,'fetch',return_value={'closed':True}),patch('src.private_fit_store.load_private') as load:
             self.assertEqual(p.fetch_with_archive(j),{'closed':True});load.assert_not_called()
+
+    def test_private_archive_export_is_disabled_without_explicit_approval(self):
+        j=job(description='');j['remote_verification']={'identity':p.identity(j),'outcome':'source_unavailable'}
+        with patch.dict('os.environ',{'JOBSEARCH_ARCHIVE_JD_EXPORT_APPROVED':''}),patch('src.private_fit_store.load_private') as load:
+            self.assertEqual(p.verify(j,p.fetch_with_archive)['remote_verification']['outcome'],'source_unavailable')
+            load.assert_not_called()
 
     def test_freeze_excludes_new_arrivals_until_batch_finishes(self):
         report=self.report(1);state={};p.freeze(report,state)
