@@ -584,7 +584,9 @@ td.col-applied input { width: 16px; height: 16px; cursor: pointer; }
 .remote-controls select,.remote-status,#remote-refresh,.remote-pagination button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:8px; padding:10px 12px; font:inherit; min-height:42px; }
 .remote-table-wrap a { color:var(--accent); text-decoration:none; font-weight:500; }
 .remote-table-wrap a:hover { text-decoration:underline; }
-.remote-table-wrap td:nth-child(6) { min-width:90px; white-space:nowrap; }
+.remote-table-wrap .remote-date { min-width:90px; white-space:nowrap; }
+.remote-table-wrap .remote-applied-cell { min-width:65px; text-align:center; }
+.remote-table-wrap .remote-applied { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; }
 .remote-table-wrap .remote-ignore { display:block; margin-top:8px; }
 .dashboard-tabs button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:7px; padding:8px 14px; font:inherit; cursor:pointer; }
 .dashboard-tabs button[aria-selected="true"] { background:var(--accent-bg); color:var(--accent); }

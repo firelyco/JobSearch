@@ -17,4 +17,15 @@ assert(html.includes('id="remote-progress"'));assert(html.includes('value="block
 const noPay=job('no-pay',{remote:{status:'qualified',fit:'strong',salary:{maximum:null},notes:['Pay not published in captured posting']}});
 assert.equal(r.select({jobs:[noPay]},{salary:100000}).length,1);
 assert(fs.readFileSync('docs/remote_program_jobs.js','utf8').includes('Remote work not confirmed'));
+const verified=job('verified',{posted_at:'2026-10-01T00:00:00Z',remote:{...a.remote,remote:{status:'eligible'},salary:{maximum:null}}});
+const unconfirmed=job('unconfirmed',{posted_at:'2026-11-29T00:00:00Z',remote:{...a.remote,remote:{status:'pending'}}});
+const verifiedNew=job('verified-new',{posted_at:'2026-11-28T00:00:00Z',remote:verified.remote});
+assert.equal(r.select({jobs:[unconfirmed,verified,verifiedNew]}).map(j=>j.id).join(','),'verified-new,verified,unconfirmed');
+assert(r.isApplied(a,{'ashby:Startup:1':'applied'}));
+assert(r.isApplied(a,{'ashby:Startup:1':'interviewing'}));
+assert(r.isApplied(a,{'ashby:Startup:1':'rejected'}));
+assert(!r.isApplied(a,{'ashby:Startup:1':'reviewing'}));
+assert(r.isApplied({...a,aliases:['other:key']},{'other:key':'applied'}));
+assert(r.isApplied(a,{}, {'ashby:Startup:1':{applied_at:'2026-11-29'}}));
+assert(html.includes('<th>Applied</th><th>Role</th><th>Company</th>'));
 console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');
