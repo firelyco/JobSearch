@@ -9,6 +9,14 @@ from tests.test_remote_program_jobs import job,score,POLICY,NOW
 
 
 class RemoteProcessing(unittest.TestCase):
+    def test_listing_policy_unblocks_new_queue_without_resetting_paid_attempts(self):
+        state={'provider_pause':'Old queue failed','provider_pause_collection':'old','attempts':{'existing':{'count':2,'status':'failed'}}}
+        a.migrate_listing_policy(state)
+        self.assertNotIn('provider_pause',state)
+        self.assertEqual(state['attempts']['existing']['count'],2)
+        state['provider_pause']='New queue failure'
+        a.migrate_listing_policy(state)
+        self.assertEqual(state['provider_pause'],'New queue failure')
     def report(self,n=25):
         return r.build([job(id=str(i),url='https://example.com/jobs/'+str(i)) for i in range(n)],{},POLICY,now=NOW)
 
@@ -61,19 +69,20 @@ class RemoteProcessing(unittest.TestCase):
         self.assertEqual(report['processing']['blocked'],1)
         self.assertEqual(state['attempts'][key(j)]['count'],2)
 
-    def test_unpublished_salary_is_blocked_not_complete_or_assessed(self):
+    def test_unpublished_salary_is_assessed_and_completes_with_note(self):
         j=job(description=('Lead technical program delivery across teams. '*12))
         report=r.build([j],{},POLICY,now=NOW);state={}
-        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No salary evidence'),fetcher=lambda j:self.fail('Full employer body already saved'))
+        a.drain(report,state,POLICY,{}, {},{},scorer=self.scorer,fetcher=lambda j:self.fail('Full employer body already saved'))
         self.assertEqual(report['processing']['waiting'],0)
-        self.assertEqual(report['processing']['blocked'],1)
-        self.assertEqual(report['processing']['finished'],0)
-        self.assertEqual(report['processing']['status'],'blocked')
-        self.assertEqual(report['jobs'][0]['remote']['status'],'pay_pending')
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['finished'],1)
+        self.assertEqual(report['processing']['status'],'complete')
+        self.assertEqual(report['jobs'][0]['remote']['status'],'qualified')
+        self.assertIn('Pay not published in captured posting',report['jobs'][0]['remote']['notes'])
         self.assertEqual(len(a.facts_pending(report,state)),0)
 
     def test_failed_source_remains_blocked_and_spends_no_ai(self):
-        j=job(description='',location='Remote')
+        j=job(description='',location='Remote - United States')
         report=r.build([j],{},POLICY,now=NOW);state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No employer text'),fetcher=lambda j:(_ for _ in ()).throw(TimeoutError()))
         self.assertEqual(report['processing']['blocked'],1)

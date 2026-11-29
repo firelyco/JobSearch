@@ -3,12 +3,13 @@
 The Remote Jobs tab is independent of the main Jobs shortlist. Matches require:
 
 - Program-management responsibilities, including TPM, EPM, broader PM, PMO and portfolio leadership titles.
-- Fully remote work with affirmative evidence that working from the US is permitted.
-- A published applicable annual USD base maximum of at least $100,000, inclusive.
+- A US-based work location. Foreign-only and unknown-US locations are outside this board.
+- No explicit on-site/hybrid requirement. Missing remote-work wording is listed with a confirmation note.
+- A published applicable annual USD base maximum of at least $100,000, inclusive, or missing pay listed with a note.
 - A current validated Strong or Middle **career_fit** under the approved private skill.
 - A current source listing or an independently verified active employer posting.
 
-Missing salary, geography, assessment or posting evidence stays visible in Pending verification. Confirmed mismatches and closed postings have an explicit audit reason. Unknown company stage does not prevent discovery. Investor portfolio provenance is labelled as a discovery source and does not assert company stage.
+Missing pay or remote-work wording does not hold assessment or completion: Strong/Middle career-fit results appear on the board with explicit notes. Missing job descriptions, failed assessments and unavailable source listings remain honestly unassessed or unresolved. Confirmed mismatches and closed postings have an explicit audit reason. Unknown company stage does not prevent discovery. Investor portfolio provenance is labelled as a discovery source and does not assert company stage.
 
 ## Data flow
 
@@ -22,7 +23,7 @@ The existing assessment cutoff still limits **new paid processing**, not collect
 
 ## Navigation and saved actions
 
-Matches, Pending verification and Excluded/closed have separate views. Results default to all active posting dates and $100K maximum-or-higher, with 25 rows per page. The tab includes level, source, startup provenance, company stage, US-state, employment, date, salary, status and text filters. Application/ignore actions use the existing authenticated private history, including known duplicate aliases.
+Reviewed results, Waiting/processing, Blocked and Excluded/closed have separate views. Results default to all active posting dates and $100K maximum-or-higher or pay not published, with 25 rows per page. The tab includes level, source, startup provenance, company stage, US-state, employment, date, salary, status and text filters. Application/ignore actions use the existing authenticated private history, including known duplicate aliases.
 
 ## Coverage limits
 
@@ -34,7 +35,7 @@ Hourly pay is annualized only with explicit annual paid hours; the UI identifies
 
 The remote worker freezes a cohort at the start and admits new discoveries to a subsequent batch. It verifies public employer facts with up to 16 concurrent checks, then starts with six concurrent approved-skill assessments and ramps toward a remote-only cap of 24 after successful waves, backing off after partial failures for a ten-minute admission budget. The old six-jobs-per-workflow cap is removed. Outstanding work continues through the serialized workflow; no second writer or independent AI agent is needed.
 
-Facts with a saved full employer description are parsed locally; unavailable sources and absent salary/geography stay explicitly blocked, not matches or completed reviews. The dashboard separates waiting/processing from blocked evidence and shows a fixed denominator, progress bar, new arrivals and measured assessments/minute. A batch is complete only when every member is finalized or outside the authorized assessment date scope; blocked items cannot produce 100% completion. A failed assessment wave pauses automatic remote admission instead of spending across the entire backlog. Existing private reservations and the two-attempt ceiling remain unchanged.
+Facts with a saved full employer description are parsed locally. Missing salary or remote wording is informational; once career-fit review completes, suitable US roles are finalized with visible notes. Unavailable job descriptions and failed assessments remain explicitly unassessed. The dashboard separates waiting/processing from genuine blockers and shows a fixed denominator, progress bar, new arrivals and measured assessments/minute. A batch is complete only when every member is finalized or outside the authorized assessment date scope. A failed assessment wave pauses automatic remote admission instead of spending across the entire backlog. Existing private reservations and the two-attempt ceiling remain unchanged.
 
 Each assessment result is saved locally immediately and public checkpoints publish periodically and at exit. Concurrent collection preserves verification facts only when substantive employer inputs are unchanged. The time budget stops new admission; in-flight provider calls finish within existing request limits. Fifteen minutes is a performance target requiring live provider throughput measurement, not a guaranteed completion time.
 
