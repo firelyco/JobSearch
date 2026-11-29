@@ -2585,15 +2585,14 @@
     ],
     "started_at": "2026-11-29T11:58:37.394704+00:00"
   },
-  "updated_at": "2026-11-29T14:19:52.373339+00:00",
+  "updated_at": "2026-11-29T14:21:10.153228+00:00",
   "throughput": {
-    "attempted": 72,
-    "completed": 33,
-    "seconds": 506.46,
-    "completed_per_minute": 3.91,
+    "attempted": 505,
+    "completed": 416,
+    "seconds": 646.3,
+    "completed_per_minute": 38.62,
     "workers": 24,
-    "waves": 4,
-    "last_wave_seconds": 92.61,
+    "scheduling": "rolling",
     "verification_checked": 0
   },
   "attempts": {
@@ -9973,9 +9972,10 @@
       "job_snapshot_hash": "c6dbf7c33278564cfa74902d3c8966e6195e64682bab02af979f002a2372f7aa",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:18:52.901384+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "oracle_cloud:oracle:349271": {
       "snapshot": "2e92b087e3418438f6c35596ca13644c25fa415a3de2036ed6b1b42a50a95ddd",
@@ -10217,7 +10217,7 @@
       "job_snapshot_hash": "bbaf870c76f99c63389b7284f487558af47b0cd413b9f5c0f6ee959182c5bf1c",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:18.470035+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10244,7 +10244,7 @@
       "job_snapshot_hash": "f00d02bb6cf9b23cd1190d75d17376ce9673f347a68acab2834a9fd66a9fd823",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:21.794366+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10289,18 +10289,20 @@
       "job_snapshot_hash": "afeaaad5a86845b61f3154e840eedab068c23e8303a39ca83993f8308f36434a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:25.966131+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:purestorage:8212617": {
       "snapshot": "2447bf1e16d55f79e20aa55f4a0de3b05ec53b9885e194f2d90601089d595d62",
       "job_snapshot_hash": "2447bf1e16d55f79e20aa55f4a0de3b05ec53b9885e194f2d90601089d595d62",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:26.248564+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "workday:nvidia:/job/US-CA-Santa-Clara/Senior-Technical-Program-Manager---LLM-Safety_JR2028686": {
       "snapshot": "eaa79167d7f58380f4c4496c53dc45e325fd4e0c70895ec91d0e567538ff2396",
@@ -10352,7 +10354,7 @@
       "job_snapshot_hash": "67f800e6f3cfb7dd7a955632132e2e54644c31b6e58e65470aec1c77a84acc59",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:31.004599+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10361,7 +10363,7 @@
       "job_snapshot_hash": "e3fb8a061a7e7cbc09839fdeddf903f022c511d9d00044cd81cc45905ca6c80b",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:32.552995+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10379,7 +10381,7 @@
       "job_snapshot_hash": "0f3bb66a346bd578050bef07635693527d98bf17d97f258d709caf8060114e68",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:35.462115+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10388,7 +10390,7 @@
       "job_snapshot_hash": "8d42fcad6d227e97aed6f87c2b2018ed37ae4bc4b4e0fd2b8aeff9c1b826fa80",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:35.728400+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10415,7 +10417,7 @@
       "job_snapshot_hash": "ef4fa303cb7f74e7f7b5937b051f90109d6ef8ddabfd4c010c16ff285fa30f10",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:39.245350+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10424,16 +10426,17 @@
       "job_snapshot_hash": "cc8f04842bc8fb796c44dbdca3adc36290ea2a1eb26e88d178dac7b39b8e8c07",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:41.346570+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "oracle_cloud:oracle:338528": {
       "snapshot": "c450cab28a6be0033108266931a82de0bd903ec8f78119bd8293cce8c33168b4",
       "job_snapshot_hash": "c450cab28a6be0033108266931a82de0bd903ec8f78119bd8293cce8c33168b4",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:42.147250+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10442,7 +10445,7 @@
       "job_snapshot_hash": "30637b8aaf55e9699ddb387c0a1525fb74e42535e7091772c1990f5e81abbb7a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:44.433200+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10451,16 +10454,17 @@
       "job_snapshot_hash": "4d68266670e9b34ab127e5df24bfe398e6ac95b82c529ff7629c00b64006f020",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:45.591631+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "workday:amat:/job/AustinTX/Technical-Project-Program-Management_R2629697": {
       "snapshot": "31099c8a0fc4c18aac2b853179be2c39e59d501046d22d7ee95b2f568b5e474a",
       "job_snapshot_hash": "31099c8a0fc4c18aac2b853179be2c39e59d501046d22d7ee95b2f568b5e474a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:45.807614+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10469,7 +10473,7 @@
       "job_snapshot_hash": "048586f28bea24e45aaa7c82208882f9e609ce237352fb7e1eb3b05c78e2d921",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:46.687227+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10478,16 +10482,17 @@
       "job_snapshot_hash": "018a700eb7efb246dfc9d2159ea0cb413f10beec6bc7f3a2d752d0a292180185",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:47.212569+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:andurilindustries:5239450007": {
       "snapshot": "dd2c8373221f2ff384b07f4a0172783298d5046dbecb9dc9b89bd12a729b08d3",
       "job_snapshot_hash": "dd2c8373221f2ff384b07f4a0172783298d5046dbecb9dc9b89bd12a729b08d3",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:47.449993+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10496,7 +10501,7 @@
       "job_snapshot_hash": "c9e6051e496cf37a4551ed3d5b878f481f1f35133e6a5e1f0d800a66edb8680a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:48.036827+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10505,7 +10510,7 @@
       "job_snapshot_hash": "cad9956483147875628a13cb6401275d2f4e51fbd4fdec32c9affc9a3cc9334f",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:48.585026+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10514,7 +10519,7 @@
       "job_snapshot_hash": "043c58a2ebb6177306645205fe5a0e106e4504e76870cb13265cc0664a074656",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:49.610340+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10523,7 +10528,7 @@
       "job_snapshot_hash": "0d2c905ba80b4e95ce94a7f03acb8a3b290ae6ce6599a536be8d68081b936b93",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:50.863645+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -10532,17 +10537,262 @@
       "job_snapshot_hash": "b28e4ff6f0fd82ac40e3a187d3222adf1415d7e735adc099490c7c7e4d00ee4c",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T14:19:51.218955+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "workday:nvidia:/job/US-CA-Santa-Clara/Technical-Program-Manager---DFX-Productization_JR2027085": {
       "snapshot": "92020014ba54c2274efdde4323627be96c30a6a1aba5d182d9e2c6fbcdc28f18",
       "job_snapshot_hash": "92020014ba54c2274efdde4323627be96c30a6a1aba5d182d9e2c6fbcdc28f18",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T14:19:52.266332+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:jabil:/job/Austin-TX/Sr-Principal-Technical-Program-Manager_J2469395": {
+      "snapshot": "4f90510a0477fddbd589fa15a246c30ce5a53faa6b0f29e9875061fe95cff458",
+      "job_snapshot_hash": "4f90510a0477fddbd589fa15a246c30ce5a53faa6b0f29e9875061fe95cff458",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:53.038989+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "microsoft:microsoft:1970393557026608": {
+      "snapshot": "12654a0040dae20b7e919e4e42338f105c8e2584335d051ea3e6e116e753a63c",
+      "job_snapshot_hash": "12654a0040dae20b7e919e4e42338f105c8e2584335d051ea3e6e116e753a63c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:54.457006+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Staff--Technical-Program-Manager_R-2630216-1": {
+      "snapshot": "7bd9b7427449ba42131d6e624a00e8c6743aa50c6ded523c0e0f3c1c3e67dc0f",
+      "job_snapshot_hash": "7bd9b7427449ba42131d6e624a00e8c6743aa50c6ded523c0e0f3c1c3e67dc0f",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:54.934764+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:jabil:/job/Austin-TX/Technical-Program-Manager---Data-Center-Infrastructure--REMOTE-_J2463579": {
+      "snapshot": "e0ef96fe40263e747b05594b225d037753eafabb133250b9c46c9deb319b234c",
+      "job_snapshot_hash": "e0ef96fe40263e747b05594b225d037753eafabb133250b9c46c9deb319b234c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:55.936723+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:nvidia:/job/US-CA-Santa-Clara/Technical-Program-Manager--Infrastructure-Capacity-and-Deployment_JR2027811": {
+      "snapshot": "e4909077ecf6129dfdaad01e7a5761ae939e1123b73f0e3ed1358b4d967c1247",
+      "job_snapshot_hash": "e4909077ecf6129dfdaad01e7a5761ae939e1123b73f0e3ed1358b4d967c1247",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:56.334388+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:nvidia:/job/US-CA-Santa-Clara/Technical-Program-Manager--Data-Center-CPU-Team_JR2027864": {
+      "snapshot": "8167135899b76cb667ef0937db1e65fc032b8c72abaef9af18e5ebee14f0ca20",
+      "job_snapshot_hash": "8167135899b76cb667ef0937db1e65fc032b8c72abaef9af18e5ebee14f0ca20",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:57.578206+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/Bentonville-AR/XMLNAME--USA--Group-Director--Technical-Program-Management_R-2687048": {
+      "snapshot": "9a2fa9a0d16e350336f6edfa5c320a444f1f788ea412577e82a5d8af949b686e",
+      "job_snapshot_hash": "9a2fa9a0d16e350336f6edfa5c320a444f1f788ea412577e82a5d8af949b686e",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:57.789669+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170": {
+      "snapshot": "b77a1e2a481b84e7a33974be05b4efc63057a81ea580223b1fd17136d2829815",
+      "job_snapshot_hash": "b77a1e2a481b84e7a33974be05b4efc63057a81ea580223b1fd17136d2829815",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:19:58.142250+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/Staff--Technical-Program-Manager_R-2658577": {
+      "snapshot": "dab88a8d94b89dd24e3151e5896fd706725aaa52c815fc3de9e4dc7fc2e52ef1",
+      "job_snapshot_hash": "dab88a8d94b89dd24e3151e5896fd706725aaa52c815fc3de9e4dc7fc2e52ef1",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:01.619212+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-SUNNYVALE-TECH-CORNERS-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2671852-2": {
+      "snapshot": "35af518c266107812402c1f645ba9f12b5e34af2a368dbe9962c0a1e9b5ee5ae",
+      "job_snapshot_hash": "35af518c266107812402c1f645ba9f12b5e34af2a368dbe9962c0a1e9b5ee5ae",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:04.399576+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1": {
+      "snapshot": "cce05c8623961830ac4aa79cdcaa7cc90c585cc705d5431644a4d12c11485f2e",
+      "job_snapshot_hash": "cce05c8623961830ac4aa79cdcaa7cc90c585cc705d5431644a4d12c11485f2e",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:04.439400+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Principal--Technical-Program-Manager_R-2645625": {
+      "snapshot": "99219ef0fe3fa959b0b23d0e105672617674c2d66f4bc19f9259e35e31739e02",
+      "job_snapshot_hash": "99219ef0fe3fa959b0b23d0e105672617674c2d66f4bc19f9259e35e31739e02",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:05.155565+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1": {
+      "snapshot": "bb3fed7be278bae7ed9d9e219992808f0ab0659923877c6bc50ae6fc2dac8843",
+      "job_snapshot_hash": "bb3fed7be278bae7ed9d9e219992808f0ab0659923877c6bc50ae6fc2dac8843",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:05.232655+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-Sams-Home-Office-AR-Bentonville-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2647013-1": {
+      "snapshot": "2384c0f71379983933bb98db9ad6b5168a2bced90b313a34c55e55a5276bc8fd",
+      "job_snapshot_hash": "2384c0f71379983933bb98db9ad6b5168a2bced90b313a34c55e55a5276bc8fd",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:05.749570+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Senior-Director--Technical-Program-Management_R-2625789": {
+      "snapshot": "081417d5afc32efa3a757e20fdd97e9a468472bc2d48d48aba5f453f176b8309",
+      "job_snapshot_hash": "081417d5afc32efa3a757e20fdd97e9a468472bc2d48d48aba5f453f176b8309",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:07.198093+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661": {
+      "snapshot": "8cf8366571366aec16be2c45475b78aaeb3ad0f8b6f3627804a394c89bcba649",
+      "job_snapshot_hash": "8cf8366571366aec16be2c45475b78aaeb3ad0f8b6f3627804a394c89bcba649",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:08.314357+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-TX-DALLAS-11571-HOME-OFFICE/Staff--Technical-Program-Manager_R-2609335": {
+      "snapshot": "0aa24a2b4c4bfd8621d58a012ea2214b970a852170e120ba96c2a8c5273b4e4d",
+      "job_snapshot_hash": "0aa24a2b4c4bfd8621d58a012ea2214b970a852170e120ba96c2a8c5273b4e4d",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:08.672006+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/Distinguished--Technical-Program-Manager_R-2592565": {
+      "snapshot": "b641175d8da541f8a609182ace360b5acb4598a87b4e7afa76ccbf477089ec6f",
+      "job_snapshot_hash": "b641175d8da541f8a609182ace360b5acb4598a87b4e7afa76ccbf477089ec6f",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "failed",
+      "last_attempt_at": "2026-11-29T14:20:09.694603+00:00",
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
+    },
+    "workday:verily:/job/Boston-Massachusetts/PHP-DEP-TPM_REQ-898": {
+      "snapshot": "83a73b61c7c5ba73f98510bd9f88e555cbc533520aad20f9c4267918f4abb213",
+      "job_snapshot_hash": "83a73b61c7c5ba73f98510bd9f88e555cbc533520aad20f9c4267918f4abb213",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:10.536319+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:verily:/job/Boston-Massachusetts/Staff-Technical-Program-Manager_REQ-979": {
+      "snapshot": "e456b9d53621d35e8410b7307c7a3f79494155a5d8523c5380a88fb06eb75426",
+      "job_snapshot_hash": "e456b9d53621d35e8410b7307c7a3f79494155a5d8523c5380a88fb06eb75426",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:11.047498+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:mastercard:/job/Arlington-Virginia/Senior-Technical-Program-Manager_R-282015": {
+      "snapshot": "ff81e0b340f09ae2edb6185ff9f4d9d4e5b611daa10237bd790244ee5b9a37bf",
+      "job_snapshot_hash": "ff81e0b340f09ae2edb6185ff9f4d9d4e5b611daa10237bd790244ee5b9a37bf",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:11.856318+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:mastercard:/job/Salt-Lake-City-Utah-Holladay/Senior--Strategic-Project-Manager--Technical-Program-Manager----Global-Open-Finance_R-293461": {
+      "snapshot": "7d01666686f4dfe774e9c685b0aa6f305a32880be820c87444bddf47280ce422",
+      "job_snapshot_hash": "7d01666686f4dfe774e9c685b0aa6f305a32880be820c87444bddf47280ce422",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:12.079203+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "microsoft:microsoft:1970393557044272": {
+      "snapshot": "c1d3cf296bf75e00e77ecd165c335f0f42515f82450c108228e51eec0c0e5409",
+      "job_snapshot_hash": "c1d3cf296bf75e00e77ecd165c335f0f42515f82450c108228e51eec0c0e5409",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:12.085759+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:hp:/job/Austin-Texas-United-States-of-America/SQA-Integration-TPM_3169528-2": {
+      "snapshot": "43c179599bf6cba5917800b556287f492bb5ac3d68042919cd020d319cb672f5",
+      "job_snapshot_hash": "43c179599bf6cba5917800b556287f492bb5ac3d68042919cd020d319cb672f5",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:15.023141+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:purestorage:8304567": {
+      "snapshot": "5391e1e8d6fe7d7490395d69271a529e909cdc96d8d5dcd9752eed188b6bdd3f",
+      "job_snapshot_hash": "5391e1e8d6fe7d7490395d69271a529e909cdc96d8d5dcd9752eed188b6bdd3f",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:16.387343+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:hp:/job/Spring-Texas-United-States-of-America/Technical-Program-Manager_3169470-2": {
+      "snapshot": "651430d43bf259a9f71c148f7b800b95c4c74f68129e4488ea22b40303c70159",
+      "job_snapshot_hash": "651430d43bf259a9f71c148f7b800b95c4c74f68129e4488ea22b40303c70159",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:16.828595+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "microsoft:microsoft:1970393557040547": {
+      "snapshot": "8efbd1a7d339555e50ad7122a829910cd7900098c43c5157a78e3bc86a96a8ea",
+      "job_snapshot_hash": "8efbd1a7d339555e50ad7122a829910cd7900098c43c5157a78e3bc86a96a8ea",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T14:20:16.831967+00:00",
       "pipeline_version": "remote-v1"
     }
   },
