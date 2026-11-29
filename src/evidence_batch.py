@@ -113,7 +113,10 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
                 metrics.reused(job,'legacy_cache_migrated')
                 return job_key,{**previous,'context_hash':context,'job_snapshot_hash':snapshot_hash(job),'assessment_cache_key':semantic_key,'jd_checked_at':stamp,'cache_status':'reused'}
             verdict=None
-            prior=load_private(job_key) if rules.get('_fitment_skill') and not rescore else None
+            prior=None
+            if rules.get('_fitment_skill') and not rescore:
+                prior=load_private(job_key,input_hash=fingerprint) if rules.get('fit_policy_version')=='remote-skill-three-v1' else None
+                if prior is None:prior=load_private(job_key)
             if prior is not None:
                 if rules.get('fit_policy_version')=='remote-skill-three-v1':
                     from src.remote_fitment import recover_optional_citations
@@ -185,6 +188,11 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
             metrics.finish(metrics_token,'failed',error=category)
             if metrics_token is None:metrics.blocked(job,category)
             log.warning('Assessment pending for %s (%s); no unpersisted verdict published',job_key,category)
+            if rules.get('fit_policy_version')=='remote-skill-three-v1' and isinstance(error,cache.AttemptBudgetExhausted):
+                return job_key,{'recommendation':'review','validated':False,'assessment_status':'unassessed',
+                    'failure_category':'attempt_budget_exhausted','reason':'Private automatic attempt budget exhausted; no new fit verdict. Manual review required.',
+                    'context_hash':context,'job_snapshot_hash':snapshot_hash(job),'scored_at':stamp,
+                    'fitment_skill_hash':rules.get('fitment_skill_hash')}
             return job_key,None
     # Remote drain may opt into a higher bounded cap; main-lane defaults stay unchanged.
     cap=24 if os.environ.get('FIT_REMOTE_PARALLEL')=='true' else 6

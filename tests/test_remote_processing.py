@@ -62,6 +62,19 @@ class RemoteProcessing(unittest.TestCase):
         a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
         self.assertEqual(report['processing']['finished'],24)
 
+    def test_exhausted_private_budgets_finalize_without_pausing_unrelated_jobs(self):
+        report=self.report(7);state={}
+        def scorer(**kw):
+            result=dict(kw['existing'])
+            for j in kw['jobs']:result[key(j)]={'recommendation':'review','validated':False,'failure_category':'attempt_budget_exhausted','reason':'Private attempt limit reached'}
+            kw['on_scored'](result);return result
+        a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
+        self.assertEqual(report['processing']['waiting'],0)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['processing']['unassessed'],7)
+        self.assertNotIn('provider_pause',state)
+        self.assertTrue(all(v['count']==1 and v['status']=='exhausted' for v in state['attempts'].values()))
+
     def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
         report=self.report();state={}
         a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])
