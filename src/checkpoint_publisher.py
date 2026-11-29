@@ -45,6 +45,24 @@ def merge_state(base,local,remote):
         if rows:result[field]=rows
     return result
 
+
+def merge_remote_report(base,local,latest):
+    """A concurrent poll must retain checks on unchanged jobs without replacing fresh employer facts."""
+    from src.remote_processing import identity
+    from src.evidence_batch import key,snapshot_hash
+    if latest.get('checked_at','')<=local.get('checked_at',''):return local
+    originals={key(j):j for j in base.get('jobs',[])}
+    updates={key(j):j for j in local.get('jobs',[])}
+    result={**latest,'jobs':[]}
+    for job in latest.get('jobs',[]):
+        old=originals.get(key(job));update=updates.get(key(job))
+        if old and update and identity(job)==identity(old) and snapshot_hash(job)==snapshot_hash(update):
+            job=dict(job)
+            for field in ('remote_verification','remote_verification_error','remote_jd','open_status','remote_source_unverified'):
+                if field in update:job[field]=update[field]
+        result['jobs'].append(job)
+    return result
+
 class Publisher:
     def __init__(self,root):
         self.root=Path(root)
@@ -72,7 +90,7 @@ class Publisher:
                             if path.endswith('fit_scores.json'):value=merge_scores(base,value,remote)
                             elif path.endswith(('fit_backfill.json','remote_fit_state.json')):value=merge_state(base,value,remote)
                             elif path.endswith('remote_jobs.json'):
-                                if remote.get('checked_at','')>value.get('checked_at',''):value=remote
+                                value=merge_remote_report(base,value,remote)
                             elif path.endswith('daily_batch.json'):
                                 if remote.get('checked_at','')>value.get('checked_at',''):value=remote
                             elif remote!=base and remote!=value:

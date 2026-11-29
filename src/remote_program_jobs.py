@@ -172,7 +172,13 @@ def build(jobs,scores,policy,*,state=None,previous=None,now=None,health=(),email
     before={key(j) for j in previous.get('jobs',[]) if j.get('remote',{}).get('status')=='qualified'}
     after={key(j) for j in rows if j['remote']['status']=='qualified'}
     losses=[{'key':k,'reasons':next((j['remote']['reasons'] for j in rows if key(j)==k),['Posting needs verification.'])} for k in sorted(before-after)]
-    return {'version':1,'checked_at':stamp,'salary_floor_usd':FLOOR,'jobs':rows,'counts':dict(counts),'coverage':{'sources':dict(source_counts),'partial':any(h.get('status') in {'failed','partial','limit_reached','not_configured','deferred'} for h in health),'email_unmatched':(email or {}).get('counts',{}),'note':'Internet-wide completeness is unknown. Pending candidates and partial sources remain visible.'},'publication_changes':{'previous_qualified':len(before),'current_qualified':len(after),'removed':losses}}
+    result={'version':1,'checked_at':stamp,'salary_floor_usd':FLOOR,'jobs':rows,'counts':dict(counts),'coverage':{'sources':dict(source_counts),'partial':any(h.get('status') in {'failed','partial','limit_reached','not_configured','deferred'} for h in health),'email_unmatched':(email or {}).get('counts',{}),'note':'Internet-wide completeness is unknown. Pending candidates and partial sources remain visible.'},'publication_changes':{'previous_qualified':len(before),'current_qualified':len(after),'removed':losses}}
+    from src.remote_processing import summary,stage
+    from src.assessment_scope import cutoff
+    floor=cutoff()
+    for j in rows:j['remote']['processing_stage']=stage(j,floor)
+    result['processing']=summary(result,state or {})
+    return result
 
 def reconcile(root=ROOT):
     docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})

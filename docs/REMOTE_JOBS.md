@@ -1,4 +1,4 @@
-# Remote program management jobs
+﻿# Remote program management jobs
 
 The Remote Jobs tab is independent of the main Jobs shortlist. Matches require:
 
@@ -30,6 +30,15 @@ Internet-wide completeness is unknown. Search-index truncation, failed/partial s
 
 Hourly pay is annualized only with explicit annual paid hours; the UI identifies that calculation. Equity, bonuses, inferred pay and foreign-currency bands never establish the USD base threshold.
 
+## Processing and completion
+
+The remote worker freezes a cohort at the start and admits new discoveries to a subsequent batch. It verifies public employer facts with up to 16 concurrent checks, then starts with six concurrent approved-skill assessments and ramps toward a remote-only cap of 24 after successful waves, backing off after partial failures for a ten-minute admission budget. The old six-jobs-per-workflow cap is removed. Outstanding work continues through the serialized workflow; no second writer or independent AI agent is needed.
+
+Facts with a saved full employer description are parsed locally; unavailable sources and absent salary/geography stay explicitly blocked, not matches or completed reviews. The dashboard separates waiting/processing from blocked evidence and shows a fixed denominator, progress bar, new arrivals and measured assessments/minute. A batch is complete only when every member is finalized or outside the authorized assessment date scope; blocked items cannot produce 100% completion. A failed assessment wave pauses automatic remote admission instead of spending across the entire backlog. Existing private reservations and the two-attempt ceiling remain unchanged.
+
+Each assessment result is saved locally immediately and public checkpoints publish periodically and at exit. Concurrent collection preserves verification facts only when substantive employer inputs are unchanged. The time budget stops new admission; in-flight provider calls finish within existing request limits. Fifteen minutes is a performance target requiring live provider throughput measurement, not a guaranteed completion time.
+
 ## Validation
 
 Python fixtures cover inclusive salary boundaries, semantic reuse without inference, remote geography/state restrictions, hybrid exceptions, total versus base pay, posting failures, retries, deduplication and source-backed stage classification. Browser/Node checks cover all three dashboard tabs, filtering, pagination, safe URLs, shared application status and mobile overflow. Run the existing shortlist guard before publishing as required by AGENTS.md.
+
