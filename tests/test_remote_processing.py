@@ -1,0 +1,136 @@
+import copy
+import unittest
+import threading,time
+from unittest.mock import patch
+from src import remote_processing as p, remote_assess as a, remote_program_jobs as r
+from src.checkpoint_publisher import merge_remote_report
+from src.evidence_batch import key
+from tests.test_remote_program_jobs import job,score,POLICY,NOW
+
+
+class RemoteProcessing(unittest.TestCase):
+    def report(self,n=25):
+        return r.build([job(id=str(i),url='https://example.com/jobs/'+str(i)) for i in range(n)],{},POLICY,now=NOW)
+
+    def scorer(self,**kw):
+        result=dict(kw['existing'])
+        self.assertFalse(kw['rescore'])
+        self.assertLessEqual(len(kw['jobs']),6)
+        for j in kw['jobs']:
+            result[key(j)]=score(j)
+            kw['on_scored'](result)
+        return result
+
+    def test_drains_more_than_twelve_without_restart_and_does_not_rescore(self):
+        report=self.report();state={};scores={}
+        scores=a.drain(report,state,POLICY,scores,{}, {},scorer=self.scorer)
+        self.assertEqual(state['throughput']['completed'],25)
+        self.assertEqual(state['throughput']['waves'],5)
+        self.assertEqual(report['processing']['status'],'complete')
+        self.assertEqual(report['processing']['percent'],100)
+        counts=copy.deepcopy(state['attempts'])
+        with patch('src.llm_client.build_client',side_effect=AssertionError('No new model calls')):
+            a.drain(report,state,POLICY,scores,{}, {},scorer=lambda **kw:self.fail('Completed jobs must be reused'))
+        self.assertEqual(state['attempts'],counts)
+
+    def test_failed_wave_pauses_without_retrying_or_reserving_rest(self):
+        report=self.report();state={}
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:kw['existing'])
+        self.assertEqual(len(state['attempts']),6)
+        self.assertTrue(all(v['count']==1 for v in state['attempts'].values()))
+        self.assertIn('provider_pause',state)
+        self.assertEqual(report['processing']['waiting'],25)
+        self.assertNotEqual(report['processing']['status'],'complete')
+
+    def test_retry_limit_survives_continuation(self):
+        report=self.report(1);j=report['jobs'][0]
+        state={'attempts':{key(j):{'snapshot':r.snapshot_hash(j),'context_hash':POLICY['context_hash'],'count':2,'status':'failed'}}}
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('Exhausted attempts'))
+        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(state['attempts'][key(j)]['count'],2)
+
+    def test_unpublished_salary_is_blocked_not_complete_or_assessed(self):
+        j=job(description=('Lead technical program delivery across teams. '*12))
+        report=r.build([j],{},POLICY,now=NOW);state={}
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No salary evidence'),fetcher=lambda j:self.fail('Full employer body already saved'))
+        self.assertEqual(report['processing']['waiting'],0)
+        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['processing']['finished'],0)
+        self.assertEqual(report['processing']['status'],'blocked')
+        self.assertEqual(report['jobs'][0]['remote']['status'],'pay_pending')
+        self.assertEqual(len(a.facts_pending(report,state)),0)
+
+    def test_failed_source_remains_blocked_and_spends_no_ai(self):
+        j=job(description='',location='Remote')
+        report=r.build([j],{},POLICY,now=NOW);state={}
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('No employer text'),fetcher=lambda j:(_ for _ in ()).throw(TimeoutError()))
+        self.assertEqual(report['processing']['blocked'],1)
+        self.assertEqual(report['jobs'][0]['remote_verification']['outcome'],'source_unavailable')
+
+    def test_freeze_excludes_new_arrivals_until_batch_finishes(self):
+        report=self.report(1);state={};p.freeze(report,state)
+        other=job(id='new',url='https://example.com/jobs/new')
+        other['remote']=r.classify(other,{},POLICY)
+        report['jobs'].append(other)
+        self.assertEqual(len(a.pending(report,state,POLICY)),1)
+        self.assertEqual(p.summary(report,state)['new_arrivals'],1)
+        self.assertEqual(p.summary(report,state)['total'],1)
+
+    def test_old_cutoff_not_queued_or_paid(self):
+        report=r.build([job(posted_at='2026-09-01T00:00:00Z')],{},POLICY,now=NOW);state={}
+        a.drain(report,state,POLICY,{}, {},{},scorer=lambda **kw:self.fail('Before cutoff'))
+        self.assertEqual(report['processing']['outside_scope'],1)
+        self.assertEqual(report['processing']['waiting'],0)
+
+    def test_time_budget_stops_admission_without_reserving_all_jobs(self):
+        report=self.report(25);state={};ticks=[0]
+        def scorer(**kw):
+            result=self.scorer(**kw);ticks[0]+=60;return result
+        a.drain(report,state,POLICY,{}, {},{},minutes=1,scorer=scorer,clock=lambda:ticks[0])
+        self.assertEqual(len(state['attempts']),6)
+        self.assertEqual(report['processing']['waiting'],19)
+
+    def test_verification_budget_stops_new_requests(self):
+        ticks=[0]
+        def fetch(j):ticks[0]+=2;return {'text':'description '*40}
+        result=p.verify_batch([job(source='unknown',description='',id=str(i)) for i in range(20)],workers=1,seconds=1,clock=lambda:ticks[0],fetcher=fetch)
+        self.assertEqual(len(result),1)
+
+    def test_verification_uses_bounded_parallel_requests(self):
+        counts={'active':0,'peak':0};lock=threading.Lock()
+        def fetch(j):
+            with lock:
+                counts['active']+=1;counts['peak']=max(counts['peak'],counts['active'])
+            time.sleep(.01)
+            with lock:counts['active']-=1
+            return {'text':'Full employer posting '*30}
+        result=p.verify_batch([job(source='unknown',description='',id=str(i)) for i in range(12)],workers=4,fetcher=fetch)
+        self.assertEqual(len(result),12)
+        self.assertGreater(counts['peak'],1);self.assertLessEqual(counts['peak'],4)
+
+    def test_new_employer_facts_unlock_assessment_with_same_semantic_identity(self):
+        j=job(description='',salary_text='Annual USD base salary: $80,000 - $120,000.')
+        report=r.build([j],{},POLICY,now=NOW);state={}
+        body='Lead programs. Annual USD base salary: $80,000 - $120,000. '+('Cross-functional technical program leadership. '*10)
+        def scorer(**kw):
+            result=dict(kw['existing'])
+            for item in kw['jobs']:
+                self.assertEqual(kw['jd_text_for'][key(item)],body.strip())
+                result[key(item)]=score(item,assessment_cache_key=r.digest({'context':POLICY['context_hash'],'jd':r.content_hash(body),'job':{k:item.get(k) for k in ('title','company','location','url')}}))
+            kw['on_scored'](result);return result
+        a.drain(report,state,POLICY,{}, {},{},scorer=scorer,fetcher=lambda j:{'text':body})
+        self.assertEqual(report['processing']['status'],'complete')
+        self.assertEqual(report['jobs'][0]['remote']['status'],'qualified')
+
+    def test_poll_publish_preserves_checks_only_for_unchanged_content(self):
+        base=self.report(1);local=copy.deepcopy(base);latest=copy.deepcopy(base)
+        latest['checked_at']='2026-11-30T00:00:00Z'
+        local['jobs'][0]['remote_verification']={'identity':p.identity(local['jobs'][0]),'outcome':'checked'}
+        merged=merge_remote_report(base,local,latest)
+        self.assertIn('remote_verification',merged['jobs'][0])
+        latest['jobs'][0]['remote_jd']='Changed required qualifications'
+        merged=merge_remote_report(base,local,latest)
+        self.assertNotIn('remote_verification',merged['jobs'][0])
+
+
+if __name__=='__main__':unittest.main()

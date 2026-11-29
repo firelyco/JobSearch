@@ -73,6 +73,7 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
     context=context_hash(profile,rules,model)
     def needs(job):
         cached=scores.get(key(job),{})
+        if jd_text_for is not None and key(job) in jd_text_for and cached.get('assessment_cache_key')!=cache.identity(profile,job,jd_text_for[key(job)],rules):return True
         if rescore or cached.get('recommendation') not in cache.FINAL or cached.get('validated') is not True or cached.get('context_hash')!=context or cached.get('job_snapshot_hash')!=snapshot_hash(job):return True
         try:return (datetime.fromisoformat(stamp)-datetime.fromisoformat(cached.get('jd_checked_at',''))).total_seconds()>=6*3600
         except (ValueError,TypeError):return True

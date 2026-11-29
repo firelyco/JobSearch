@@ -1,65 +1,146 @@
-"""Resume remote-lane assessments with the existing private skill/cache/ledger.
-
-Never changes the main shortlist's scoring policy or resets paid attempts.
-"""
-import argparse,json,os
-from datetime import datetime,timezone
-from src import fit,assessment_scope
+"""Continuously drain a frozen remote cohort using the approved private scorer."""
+import argparse, json, os, time
+from datetime import datetime, timezone
+from src import fit, assessment_scope, remote_processing as processing
 from src import remote_program_jobs as remote
-from src.evidence_batch import key,snapshot_hash,context_hash
+from src.evidence_batch import key, snapshot_hash, context_hash
 from src.evidence_fit import scorer_revision
+
 
 def pending(report,state,policy):
     selected=[]
+    members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
     for job in report.get('jobs',[]):
         row=remote.classify(job,{},policy,state) if not job.get('remote') else job['remote']
-        if row.get('status') not in {'assessment_pending','processing'} or not assessment_scope.allowed(job):continue
+        if key(job) not in members or row.get('status') not in {'assessment_pending','processing'} or not assessment_scope.allowed(job) or not remote.posting_text(job):continue
         attempt=state.get('attempts',{}).get(key(job),{})
         same=attempt.get('snapshot')==snapshot_hash(job) and attempt.get('context_hash')==policy.get('context_hash')
         if same and attempt.get('count',0)>=2:continue
         selected.append(job)
-    selected.sort(key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
+    selected.sort(key=lambda j:(j.get('remote',{}).get('fit')=='strong',j.get('first_seen_at') or j.get('posted_at') or ''),reverse=True)
     return selected
 
+
+def facts_pending(report,state):
+    members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
+    return sorted([j for j in report.get('jobs',[]) if key(j) in members and assessment_scope.allowed(j)
+        and (j.get('remote',{}).get('status') in {'pay_pending','location_pending','posting_pending'} or
+             (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and not processing.checked(j)],
+        key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
+
+
+def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,workers=6,verify_seconds=90,
+          scorer=fit.run,fetcher=processing.fetch,persist=lambda:None,publish=lambda:None,clock=time.monotonic):
+    """Bound paid concurrency; reserve only the next wave, checkpoint each result."""
+    started=clock();deadline=started+max(0,minutes)*60
+    processing.freeze(report,state)
+    workers=max(1,min(6,workers));attempted=set();completed=0;waves=0;last_publish=started
+    cutoff=assessment_scope.cutoff()
+    def classify(jobs=None):
+        for job in report['jobs'] if jobs is None else jobs:
+            job['remote']=remote.classify(job,scores,policy,state)
+            job['remote']['processing_stage']=processing.stage(job,cutoff)
+        report['processing']=processing.summary(report,state)
+    classify()
+    by_key={key(j):i for i,j in enumerate(report['jobs'])};fact_count=0
+    def fact_saved(job):
+        nonlocal fact_count
+        report['jobs'][by_key[key(job)]]=job
+        job['remote']=remote.classify(job,scores,policy,state)
+        job['remote']['processing_stage']=processing.stage(job,cutoff)
+        fact_count+=1
+        if fact_count%20==0:
+            report['processing']=processing.summary(report,state);persist()
+    processing.verify_batch(facts_pending(report,state),workers=16,seconds=min(verify_seconds,max(0,deadline-clock())),fetcher=fetcher,on_saved=fact_saved,clock=clock)
+    classify();persist();publish();last_publish=clock()
+    score_start=clock()
+    while clock()<deadline and len(attempted)<max_jobs:
+        available=[j for j in pending(report,state,policy) if key(j) not in attempted]
+        selected=available[:min(workers,max_jobs-len(attempted))]
+        if not selected:break
+        # Stop admission early enough for the observed average wave to finish.
+        if waves and clock()+(clock()-score_start)/waves>deadline:break
+        stamp=datetime.now(timezone.utc).isoformat()
+        for job in selected:
+            k=key(job);a=state.setdefault('attempts',{}).get(k,{})
+            same=a.get('snapshot')==snapshot_hash(job) and a.get('context_hash')==policy['context_hash']
+            state['attempts'][k]={'snapshot':snapshot_hash(job),'job_snapshot_hash':snapshot_hash(job),'context_hash':policy['context_hash'],
+                'count':(a.get('count',0) if same else 0)+1,'status':'processing','last_attempt_at':stamp,'pipeline_version':'remote-v1'}
+            attempted.add(k)
+        classify();persist()
+        wave_start=clock()
+        def save(updated):
+            nonlocal scores,completed,last_publish
+            scores=updated
+            for job in selected:
+                a=state['attempts'][key(job)]
+                if a['status']!='complete' and remote.current_score(job,scores,policy):a['status']='complete';completed+=1
+            classify(selected);persist()
+            if clock()-last_publish>=60:publish();last_publish=clock()
+        try:
+            scores=scorer(jobs=selected,profile=profile,rules=rules,existing=scores,max_jobs=len(selected),rescore=False,on_scored=save,
+                job_keys=[key(j) for j in selected],jd_text_for={key(j):remote.posting_text(j) for j in selected})
+        finally:
+            for job in selected:
+                a=state['attempts'][key(job)]
+                if a['status']=='processing':a.update(status='failed',reason='No validated result; private retry ledger retained.')
+            waves+=1
+            elapsed=max(.001,clock()-score_start)
+            state['throughput']={'attempted':len(attempted),'completed':completed,'seconds':round(elapsed,2),
+                'completed_per_minute':round(completed*60/elapsed,2),'workers':workers,'waves':waves,
+                'last_wave_seconds':round(clock()-wave_start,2),'verification_checked':fact_count}
+            save(scores)
+        # Stop a failed wave before provider/validation trouble consumes the backlog.
+        if all(state['attempts'][key(j)]['status']!='complete' for j in selected):
+            state['provider_pause']='No completed results in the last wave; inspect provider/validation before continuing.'
+            break
+        state.pop('provider_pause',None)
+    classify();persist();publish()
+    return scores
+
+
 def main(argv=None):
-    parser=argparse.ArgumentParser();parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=12);args=parser.parse_args(argv)
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=2000)
+    parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=6)
+    args=parser.parse_args(argv)
     docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});state=remote.read(docs/'remote_fit_state.json',{'attempts':{}});policy=remote.read(docs/'fit_policy.json',{})
+    if not report:return 1 if args.should_continue else 0
     if args.should_continue:
         report=remote.reconcile(docs.parent) or report
-        return 0 if pending(report,state,policy) else 1
-    if not report:return 0
+        processing.freeze(report,state)
+        if state.get('provider_pause'):return 1
+        return 0 if pending(report,state,policy) or facts_pending(report,state) else 1
     from src.fitment_skill import attach
     rules=attach(fit.load_json(fit.FIT_RULES_FILE,{}));profile=fit.load_json(fit.PROFILE_FILE,{})
     if not profile or not rules.get('evidence_required'):raise RuntimeError('Approved private evidence and skill are required.')
     actual={'context_hash':context_hash(profile,rules,fit._fit_model()),'fitment_skill_hash':rules['fitment_skill_hash'],'scorer_revision':scorer_revision()}
     if any(policy.get(k)!=v for k,v in actual.items()):raise RuntimeError('Main assessment policy changed; remote assessments await policy reconciliation.')
     scores=remote.combined_scores(fit.load_json(fit.FIT_FILE,{}),remote.read(docs/'remote_fit_scores.json',{}))
-    # Re-evaluate availability with the latest main scores before reserving work.
-    for job in report['jobs']:job['remote']=remote.classify(job,scores,policy,state)
-    selected=pending(report,state,policy)[:min(max(0,args.max),12)]
-    stamp=datetime.now(timezone.utc).isoformat()
-    for job in selected:
-        k=key(job);a=state.setdefault('attempts',{}).get(k,{})
-        same=a.get('snapshot')==snapshot_hash(job) and a.get('context_hash')==policy['context_hash']
-        state['attempts'][k]={'snapshot':snapshot_hash(job),'job_snapshot_hash':snapshot_hash(job),'context_hash':policy['context_hash'],'count':(a.get('count',0) if same else 0)+1,'status':'processing','last_attempt_at':stamp,'pipeline_version':'remote-v1'}
-    keys={key(j) for j in report['jobs']}
-    def save(updated):
-        nonlocal scores
-        scores=updated
-        for j in selected:
-            if remote.current_score(j,updated,policy):state['attempts'][key(j)]['status']='complete'
-        remote.write(docs/'remote_fit_scores.json',{k:v for k,v in updated.items() if k in keys})
-        state['updated_at']=datetime.now(timezone.utc).isoformat();remote.write(docs/'remote_fit_state.json',state)
-        remote.reconcile(docs.parent)
-    save(scores)
-    if selected:
-        try:scores=fit.run(jobs=selected,profile=profile,rules=rules,existing=scores,max_jobs=len(selected),rescore=False,on_scored=save,job_keys=[key(j) for j in selected],jd_text_for={key(j):j.get('remote_jd') or fit.jd_fetch.get_jd_text(j) for j in selected})
-        finally:
-            for j in selected:
-                a=state['attempts'][key(j)]
-                if a['status']=='processing':a.update(status='failed',reason='No validated result returned; source, evidence or private retry ledger needs review.')
-            save(scores)
-    print(json.dumps({'attempted':len(selected),'counts':remote.read(docs/'remote_jobs.json',{}).get('counts',{})}))
+    os.environ['FIT_WORKERS']=str(max(1,min(6,args.workers)))
+    from src.checkpoint_publisher import Publisher
+    publisher=Publisher(docs.parent) if os.environ.get('GITHUB_ACTIONS')=='true' else None
+    def persist():
+        state['updated_at']=datetime.now(timezone.utc).isoformat()
+        keys={key(j) for j in report['jobs']}
+        remote.write(docs/'remote_fit_scores.json',{k:v for k,v in scores.items() if k in keys})
+        remote.write(docs/'remote_fit_state.json',state)
+        remote.write(docs/'remote_jobs.json',report)
+    def publish():
+        if publisher:
+            try:publisher.publish()
+            except Exception as error:print('Checkpoint retained for final publisher:',type(error).__name__)
+    def scorer(**kwargs):
+        original=kwargs['on_scored']
+        def update(value):
+            scores.update(value);original(value)
+        kwargs['on_scored']=update
+        result=fit.run(**kwargs);scores.update(result);return result
+    drain(report,state,policy,scores,profile,rules,max_jobs=max(0,args.max),minutes=args.minutes,workers=args.workers,
+          scorer=scorer,persist=persist,publish=publish)
+    remote.reconcile(docs.parent)
+    print(json.dumps({'throughput':state.get('throughput',{}),'processing':report.get('processing',{})}))
     return 0
+
 
 if __name__=='__main__':raise SystemExit(main())

@@ -10,4 +10,8 @@ assert.equal(r.select({jobs:[{...a,aliases:['web:Startup:same']}]},{},{'web:Star
 assert.equal(r.select(report,{salary:150000}).length,0);assert.equal(r.safeURL('javascript:alert(1)'),'');assert.equal(r.safeURL('https://example.com/job'),'https://example.com/job');
 const html=fs.readFileSync('docs/index.html','utf8');assert(html.includes('id="remote-tab"'));assert(html.includes('value="100000"'));assert(html.includes('All active dates'));assert(html.includes('id="remote-next"'));assert(html.includes('id="remote-prev"'));
 assert.equal(r.select({jobs:Array.from({length:63},(_,i)=>job(String(i)))}).length,63);
+const blocked=job('blocked',{remote:{status:'pay_pending',processing_stage:'blocked',fit:'pending'}});
+assert.equal(r.select({jobs:[blocked,pending]},{view:'pending'}).length,1);
+assert.equal(r.select({jobs:[blocked,pending]},{view:'blocked'}).length,1);
+assert(html.includes('id="remote-progress"'));assert(html.includes('value="blocked"'));
 console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');

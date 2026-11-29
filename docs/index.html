@@ -29,8 +29,13 @@
     <section id="remote-view" class="hidden" role="tabpanel" aria-labelledby="remote-tab">
       <div class="title-row"><div><h1>Remote program management jobs</h1><p>Roles aligned with your experience, permitting remote work from the US, with a published annual base maximum of at least $100,000.</p></div><button id="remote-refresh" type="button">Refresh results</button></div>
       <p id="remote-updated" class="muted"></p><p id="remote-summary" role="status"></p>
+      <div class="remote-progress" aria-label="Remote refresh batch progress">
+        <p id="remote-processing-status" role="status">Processing status is loading.</p>
+        <progress id="remote-progress" max="100" value="0" aria-label="Verified batch completion"></progress>
+        <p id="remote-processing-detail" class="muted"></p>
+      </div>
       <div class="controls remote-controls">
-        <label>View<select id="remote-view-filter"><option value="matches">Matches</option><option value="pending">Pending verification</option><option value="excluded">Excluded / closed</option></select></label>
+        <label>View<select id="remote-view-filter"><option value="matches">Matches</option><option value="pending">Waiting / processing</option><option value="blocked">Blocked / missing evidence</option><option value="excluded">Excluded / closed</option></select></label>
         <label>Search<input id="remote-search" type="search" placeholder="Title or company"></label>
         <label>Fit<select id="remote-fit"><option value="">Strong + Middle</option><option value="strong">Strong</option><option value="middle">Middle</option></select></label>
         <label>Level<select id="remote-level"><option value="">All levels</option><option value="individual_contributor">Individual contributor</option><option value="senior">Senior / Lead</option><option value="staff_principal">Staff / Principal</option><option value="manager">Manager</option><option value="director">Director</option><option value="executive">Head / VP</option></select></label>

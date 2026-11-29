@@ -3,11 +3,15 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const jobKey=j=>[j.source,j.company,j.id].join(':');
   const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:'';}catch{return '';}};
-  const views={matches:['qualified'],pending:['assessment_pending','processing','blocked','location_pending','pay_pending','posting_pending'],excluded:['excluded','closed']};
+  const unfinished=['assessment_pending','processing','blocked','location_pending','pay_pending','posting_pending'];
+  const views={matches:['qualified'],pending:unfinished,blocked:unfinished,excluded:['excluded','closed']};
   function select(report,filters={},statuses={}){
     const now=Date.now();return (report.jobs||[]).filter(j=>{
       const r=j.remote||{},aliases=[jobKey(j),...(j.aliases||[])],status=aliases.map(k=>statuses[k]).find(s=>s&&s!=='new')||'new';
       if(!views[filters.view||'matches'].includes(r.status))return false;
+      const blocked=r.processing_stage==='blocked'||r.status==='blocked';
+      if(filters.view==='pending'&&(blocked||r.processing_stage==='outside_scope'))return false;
+      if(filters.view==='blocked'&&!blocked)return false;
       if(filters.status==='ignored'?status!=='not-interested':status==='not-interested')return false;
       if(filters.status&&filters.status!=='ignored'&&status!==filters.status)return false;
       if(filters.fit&&r.fit!==filters.fit)return false;
@@ -39,11 +43,18 @@
     if(!$('remote-tbody'))return;
     if(pendingAction&&typeof getHistorySession==='function'&&getHistorySession()){const action=pendingAction;pendingAction=null;setJobStatus(action.j,action.value);return;}
     const f=filters(),rows=select(report,f,statuses()),pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages);
-    $('remote-count').textContent=error||`${rows.length} ${f.view==='pending'?'candidates awaiting assessment or verification':f.view==='excluded'?'excluded / closed jobs':'matching remote jobs'} · Page ${page} of ${pages}`;
+    $('remote-count').textContent=error||`${rows.length} ${f.view==='pending'?'candidates awaiting assessment or verification':f.view==='blocked'?'candidates blocked by missing evidence':f.view==='excluded'?'excluded / closed jobs':'matching remote jobs'} · Page ${page} of ${pages}`;
     $('remote-updated').textContent=report.checked_at?`Collected ${new Date(report.checked_at).toLocaleString()} · US-eligible remote · published annual base maximum $100K+ · bonus, equity and benefits additional.`:'Remote collection has not published yet.';
     const c=report.counts||{};
     const anyFit=$('remote-fit').querySelector('option[value=""]');if(anyFit)anyFit.textContent=f.view==='matches'?'Strong + Middle':'Any assessment';
-    $('remote-summary').textContent=`${c.qualified||0} matches · ${Object.entries(c).filter(([k])=>views.pending.includes(k)).reduce((n,[,v])=>n+v,0)} pending · ${c.excluded||0} excluded · ${c.closed||0} closed`;
+    const p=report.processing;
+    $('remote-summary').textContent=`${c.qualified||0} matches · ${p?(p.waiting||0)+(p.processing||0):Object.entries(c).filter(([k])=>views.pending.includes(k)).reduce((n,[,v])=>n+v,0)} queued / processing · ${p?.blocked||0} blocked · ${c.excluded||0} excluded · ${c.closed||0} closed`;
+    if($('remote-processing-status')){
+      $('remote-processing-status').textContent=p?`${p.status==='complete'?'Batch complete':p.status==='blocked'?'Batch blocked — unresolved evidence':'Refresh incomplete'}: ${p.finished} / ${p.total} jobs finalized · ${p.waiting} waiting · ${p.processing} processing · ${p.blocked} blocked`:'Refresh incomplete: batch processing has not published yet.';
+      $('remote-progress').value=p?.percent||0;
+      const rate=p?.assessment?.completed_per_minute;
+      $('remote-processing-detail').textContent=p?`${p.new_arrivals||0} new arrivals outside this fixed batch. ${rate?rate+' assessments/min in the latest worker run. ':''}${p.pause_reason||''} Blocked jobs are unresolved and do not count as complete. Missing salary or US-remote evidence never qualifies a match.`:'';
+    }
     $('remote-coverage').textContent=(report.coverage?.partial?'Some sources are incomplete. ':'')+(report.coverage?.note||'Coverage is not yet available.');
     $('remote-source-detail').textContent=JSON.stringify({sources:report.coverage?.sources||{},description_checked:report.coverage?.description_checked,description_deferred:report.coverage?.description_deferred,email_unmatched:report.coverage?.email_unmatched,publication_changes:report.publication_changes},null,2);
     $('remote-prev').disabled=page<=1;$('remote-next').disabled=page>=pages;

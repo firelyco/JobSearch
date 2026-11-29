@@ -291,7 +291,7 @@ jobs:
 
       - name: Assess eligible remote program candidates
         if: success() && inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''
-        run: python -m src.remote_assess --max 6
+        run: python -m src.remote_assess --max 2000 --minutes 10 --workers 6
 
       - name: Update daily completion record
         if: always() && inputs.validate_only != true && inputs.provider_health != true
