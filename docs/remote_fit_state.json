@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T10:19:15.449478+00:00",
+  "updated_at": "2026-11-29T10:20:37.092757+00:00",
   "attempts": {
     "ashby:openai:1f1ea997-283b-4d49-b25b-e8dbe2491938": {
       "snapshot": "61474ed6062b38b84734f083f28c1df634cc99b8a8e7886d84e94e9d7f9df2ee",
@@ -1681,18 +1681,20 @@
       "job_snapshot_hash": "e085c9c3ba46ddb34e764152d8b1f85655a232b352697e1439ecda356e600120",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T10:18:11.598236+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:altentechnologyusa:5298156007": {
       "snapshot": "5b61f8ff16a4cb618a658b87ba2472e6d7eee5cd96e4e46abd1e78d0f4059383",
       "job_snapshot_hash": "5b61f8ff16a4cb618a658b87ba2472e6d7eee5cd96e4e46abd1e78d0f4059383",
       "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T10:18:11.598236+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:altentechnologyusa:5298154007": {
       "snapshot": "8896545a31fbbfb6ddba61fb13573cbb4220249323d86476ce96c253733b7f1e",
@@ -1764,6 +1766,51 @@
       "count": 1,
       "status": "complete",
       "last_attempt_at": "2026-11-29T10:18:11.598236+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "apple:apple:200692635": {
+      "snapshot": "dfbbac458e505e03f3c042745c768f2799d82eeec554d3696e8e17a28e7ca245",
+      "job_snapshot_hash": "dfbbac458e505e03f3c042745c768f2799d82eeec554d3696e8e17a28e7ca245",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T10:19:35.765110+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:openai:4444d839-3f58-4369-a241-985acbbbf2f9": {
+      "snapshot": "eb7d1a934f13f4ff30b08b66d4780fafeecd279378e1e462e24b470e8dd9c583",
+      "job_snapshot_hash": "eb7d1a934f13f4ff30b08b66d4780fafeecd279378e1e462e24b470e8dd9c583",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T10:19:35.765110+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:andurilindustries:5295047007": {
+      "snapshot": "1d29410843e885aed07fc8402f7a3aace2f34df8f105adf714e8396c6447eef5",
+      "job_snapshot_hash": "1d29410843e885aed07fc8402f7a3aace2f34df8f105adf714e8396c6447eef5",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T10:19:35.765110+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:purestorage:8375787": {
+      "snapshot": "85ca004a1627cf42dcbae33bdfa245b3844acd7d2428b127b39695342cdf5b1c",
+      "job_snapshot_hash": "85ca004a1627cf42dcbae33bdfa245b3844acd7d2428b127b39695342cdf5b1c",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T10:19:35.765110+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:mongodb:8335237": {
+      "snapshot": "84d4ef6dcda6c805fdcb40c785e5fff509485951f6b848380da5724430f39f39",
+      "job_snapshot_hash": "84d4ef6dcda6c805fdcb40c785e5fff509485951f6b848380da5724430f39f39",
+      "context_hash": "44962c439e7cfa62136272aa6a627b713e53d693e955de7ca38cc634c40fd2da",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T10:19:35.765110+00:00",
       "pipeline_version": "remote-v1"
     }
   },
@@ -4353,13 +4400,13 @@
     "started_at": "2026-11-29T09:20:56.026841+00:00"
   },
   "throughput": {
-    "attempted": 36,
-    "completed": 30,
-    "seconds": 406.6,
-    "completed_per_minute": 4.43,
-    "workers": 11,
-    "waves": 7,
-    "last_wave_seconds": 47.84,
+    "attempted": 52,
+    "completed": 44,
+    "seconds": 544.01,
+    "completed_per_minute": 4.85,
+    "workers": 9,
+    "waves": 9,
+    "last_wave_seconds": 43.62,
     "verification_checked": 0
   },
   "listing_policy": "us-only-missing-details-notes-v2"
