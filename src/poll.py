@@ -225,7 +225,8 @@ def main() -> int:
     from src.portfolio_discovery import tag_jobs as tag_portfolio_jobs
     tag_portfolio_jobs(all_jobs, cache)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps(cache), encoding="utf-8")
+    from src.discovery_cache import save as save_discovery_cache
+    save_discovery_cache(cache_file,cache)
     registry_file.write_text(json.dumps(registry, indent=2), encoding="utf-8")
     log.info("fetched %d raw jobs across all sources", len(all_jobs))
 
@@ -256,7 +257,8 @@ def main() -> int:
     if len(candidates) > detail_limit:
         discovery_health.append({"source":"description_check","status":"limit_reached","deferred":len(candidates)-detail_limit})
     cache["description_cursor"]=detail_cursor+enriched
-    cache_file.write_text(json.dumps(cache), encoding="utf-8")
+    from src.discovery_cache import save as save_discovery_cache
+    save_discovery_cache(cache_file,cache)
     scored: list[dict] = []
     seen_keys: set[str] = set()
     dropped_age = 0
@@ -307,7 +309,7 @@ def main() -> int:
     (DOCS_DIR / "coverage_audit.json").write_text(json.dumps(coverage_report,indent=2),encoding="utf-8")
     from src.remote_program_jobs import collect as collect_remote
     collect_remote(all_jobs,cache,saved_scores,saved_policy,root=DOCS_DIR.parent,now=start,health=source_health,email=read_state(DOCS_DIR/'email_alerts.json',{}),limit=int(discovery_config.get('remote_description_checks_per_poll',60)))
-    cache_file.write_text(json.dumps(cache),encoding='utf-8')
+    save_discovery_cache(cache_file,cache)
     previous_email_report=read_state(DOCS_DIR / 'email_alerts.json',{})
     email_report=email_alerts.report(email_state,email_health,all_jobs,scored,saved_scores,saved_policy,role,
         previous=read_state(DOCS_DIR / "email_alerts.json",{}),now=start)
