@@ -32,6 +32,10 @@ def merge_state(base,local,remote):
     result=dict(remote)
     for name,value in local.items():
         if value!=base.get(name) and name not in ('attempts','recovery_checks'):result[name]=value
+    # Clearing a resolved pause is a real state change, not an omitted update.
+    # Retain a concurrent newer failure; never alter the reservation/attempt ledger.
+    for name in ('provider_pause','provider_pause_collection'):
+        if name in base and name not in local and remote.get(name)==base[name]:result.pop(name,None)
     for field in ('attempts','recovery_checks'):
         rows=dict(remote.get(field,{}))
         for key,value in local.get(field,{}).items():
