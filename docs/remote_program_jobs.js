@@ -48,7 +48,7 @@
     const savedStatuses=statuses(),history=typeof loadApplied==='function'?loadApplied():{};
     const f=filters(),rows=select(report,f,savedStatuses),pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages);
     $('remote-count').textContent=error||`${rows.length} ${f.view==='pending'?'candidates awaiting assessment or verification':f.view==='blocked'?'candidates blocked by missing evidence':f.view==='excluded'?'excluded / closed jobs':'reviewed US roles'} · Page ${page} of ${pages}`;
-    $('remote-updated').textContent=report.checked_at?`Collected ${new Date(report.checked_at).toLocaleString()} · Verified US-remote roles first, then newest within each group · annual base maximum $100K+ or not published.`:'Remote collection has not published yet.';
+    $('remote-updated').textContent=report.checked_at?`Collected ${new Date(report.checked_at).toLocaleString()} · Verified US-remote roles first, then newest within each group · annual base maximum $100K+ or not published.${report.fitment_policy?.source_name?' · Fit rubric: '+report.fitment_policy.source_name:''}`:'Remote collection has not published yet.';
     const c=report.counts||{};
     const anyFit=$('remote-fit').querySelector('option[value=""]');if(anyFit)anyFit.textContent=f.view==='matches'?'Strong + Middle':'Any assessment';
     const p=report.processing;

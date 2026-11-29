@@ -15,6 +15,10 @@ Missing pay or remote-work wording does not hold assessment or completion: Stron
 
 ## Data flow
 
+The private Downloads/job-fitment-check.md applies ONLY to Remote Jobs through JOBSEARCH_REMOTE_FITMENT_SKILL. The source file stays intact. Its effective remote policy incorporates the user's override: annual USD base MAXIMUM at least $100K, inclusive, for both listing and rating; floors/midpoints do not downgrade an otherwise suitable role, and missing pay is informational. The main tab keeps its original skill and $250K rules.
+
+Remote mode `validate` stages readable in-scope sample results without changing active ratings. After review, remote mode `activate` verifies the same skill, candidate evidence and job inputs, then activates `remote_fit_policy.json`. Independent `remote_skill_fit_scores.json` and `remote_skill_fit_state.json` protect new results from older in-flight workers. Changed skill content requires fresh semantic review; unchanged inputs reuse the private cache and retain the paid-attempt ceiling.
+
 Explicit employer workplace metadata (Hybrid/OnSite) overrides an isRemote flag, a generated Remote location prefix, and generic body text. Ashby workplace fields are retained through collection and cached snapshots. `python -m src.refresh_workplace` repairs saved Ashby workplace facts once per employer board without AI or changing assessment identities.
 
 Verified workplace facts are persisted independently in `docs/remote_workplace_checks.json`, bound to the job snapshot and source-check timestamp. Publication reapplies them before classifying any older assessment checkpoint, preventing an in-flight worker from restoring a false remote label. Newer employer workplace checks supersede older facts.
