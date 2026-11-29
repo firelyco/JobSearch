@@ -195,7 +195,7 @@ def classify(job,scores,policy,state=None):
     attempt=(state or {}).get('attempts',{}).get(key(job),{})
     if status=='assessment_pending' and attempt.get('snapshot')==snapshot_hash(job) and attempt.get('context_hash')==policy.get('context_hash'):
         if attempt.get('status')=='processing':status='processing'
-        elif attempt.get('count',0)>=2:status='unassessed';reasons.append(attempt.get('reason') or 'Automatic assessment attempts exhausted; review required.')
+        elif attempt.get('count',0)>=2 or attempt.get('status')=='exhausted':status='unassessed';reasons.append(attempt.get('reason') or 'Automatic assessment attempts exhausted; review required.')
     from src.remote_processing import checked
     recovery_pending=key(job) in (state or {}).get('source_retry_keys',[])
     if status in {'assessment_pending','posting_pending'} and not posting_text(job) and checked(job).get('outcome')=='source_unavailable' and not recovery_pending:

@@ -130,6 +130,8 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
             for job in changed:
                 last_results[key(job)]=scores.get(key(job))
                 a=state['attempts'][key(job)]
+                if scores.get(key(job),{}).get('failure_category')=='attempt_budget_exhausted':
+                    a.update(status='exhausted',reason=scores[key(job)]['reason'])
                 if a['status']!='complete' and remote.current_score(job,scores,policy):a['status']='complete';completed+=1
             classify(changed);persist()
             if clock()-last_publish>=60:publish();last_publish=clock()
@@ -139,6 +141,8 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
         finally:
             for job in selected:
                 a=state['attempts'][key(job)]
+                if scores.get(key(job),{}).get('failure_category')=='attempt_budget_exhausted':
+                    a.update(status='exhausted',reason=scores[key(job)]['reason'])
                 if a['status']=='processing':a.update(status='failed',reason='No validated result; private retry ledger retained.')
             waves+=1
             elapsed=max(.001,clock()-score_start)

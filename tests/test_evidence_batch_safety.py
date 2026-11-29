@@ -73,3 +73,14 @@ class RemoteSalaryThreshold(unittest.TestCase):
                     fake_client=object(),jd_text_for={KEY:'job description'},stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None)
             self.assertEqual(scores[KEY]['recommendation'],expected)
             self.assertEqual(fetch.call_args.kwargs['floor'],rules.get('comp_floor_usd',250000))
+
+
+class ExhaustedRemoteBudget(unittest.TestCase):
+    def test_remote_limit_has_explicit_failure_state_and_spends_no_model_calls(self):
+        from src import assessment_cache as cache
+        rules={'_fitment_skill':'Strong Middle Pass','fitment_skill_hash':'skill','fit_policy_version':'remote-skill-three-v1','comp_floor_usd':100000}
+        with patch('src.evidence_batch.load_private',return_value=None),patch('src.evidence_batch.cache.reserve',side_effect=cache.AttemptBudgetExhausted()),patch('src.evidence_batch.llm_client.build_client') as client:
+            scores=run(jobs=[JOB],profile={},existing={},rules=rules,max_jobs=1,rescore=False,
+                fake_client=None,jd_text_for={KEY:'Employer program management duties.'},stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None)
+        self.assertEqual(scores[KEY]['failure_category'],'attempt_budget_exhausted')
+        self.assertFalse(scores[KEY]['validated']);client.assert_not_called()
