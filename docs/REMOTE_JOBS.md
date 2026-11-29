@@ -2,6 +2,8 @@
 
 The Remote Jobs tab is independent of the main Jobs shortlist. Matches require:
 
+User preference excludes Amazon/AWS from this tab and its processing. Historical scores/application records and the main Jobs tab remain intact.
+
 - Program-management responsibilities, including TPM, EPM, broader PM, PMO and portfolio leadership titles.
 - A US-based work location. Foreign-only and unknown-US locations are outside this board.
 - No explicit on-site/hybrid requirement. Missing remote-work wording is listed with a confirmation note.

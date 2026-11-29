@@ -120,12 +120,20 @@ def us_based(job, arrangement=None):
     arrangement=arrangement or remote_evidence(job)
     return arrangement.get('status')=='eligible' and bool(US.search(arrangement.get('quote','')))
 
+
+def excluded_employer(job):
+    company=str(job.get('company') or '').strip()
+    host=(urlparse(str(job.get('url') or '')).hostname or '').lower()
+    return (job.get('source')=='amazon_jobs' or bool(re.match(r'^amazon(?:\.com)?(?:\b|_)',company,re.I))
+        or company.lower()=='aws' or host=='amazon.jobs' or host.endswith('.amazon.jobs'))
+
 def classify(job,scores,policy,state=None):
     score=current_score(job,scores,policy);remote=remote_evidence(job);salary=salary_evidence(job,score)
     verdict={'medium':'middle','not':'pass','reach':'middle'}.get(score.get('career_fit'),score.get('career_fit'))
     if not verdict and score:verdict={'medium':'middle','not':'pass'}.get(score.get('recommendation'),score.get('recommendation'))
     reasons=[];status='qualified'
     if job.get('open_status') in {'closed','expired','removed'}:status='closed';reasons.append('Employer posting confirmed closed.')
+    elif excluded_employer(job):status='excluded';reasons.append('User preference: Amazon jobs are excluded from the Remote Jobs tab.')
     elif not us_based(job,remote) or remote['status']=='excluded' or salary['status']=='excluded' or verdict=='pass':
         status='excluded'
         if not us_based(job,remote):reasons.append('Outside this US-only board: a US-based work location is not established.')
@@ -211,7 +219,7 @@ def reconcile(root=ROOT):
 
 def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,limit=60):
     now=now or datetime.now(timezone.utc);docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
-    candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j)]
+    candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j) and not excluded_employer(j)]
     prior_jobs={key(j):j for j in previous.get('jobs',[])}
     for j in candidates:
         previous_job=prior_jobs.get(key(j),{})
@@ -247,7 +255,7 @@ def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,l
         if stored and not j.get('remote_jd'):j['remote_jd']=stored
     cache['remote_description_cursor']=cursor+max(1,len(selected)-len(remote))
     present={key(j) for j in candidates};open_checks=[]
-    absent=[dict(j) for j in previous.get('jobs',[]) if key(j) not in present and us_based(j) and j.get('remote',{}).get('status') not in {'closed','excluded'}]
+    absent=[dict(j) for j in previous.get('jobs',[]) if key(j) not in present and us_based(j) and not excluded_employer(j) and j.get('remote',{}).get('status') not in {'closed','excluded'}]
     absent.sort(key=lambda j:cache.get('remote-open:'+j.get('url',''),{}).get('checked_at',''))
     def check_open(j):
         try:
