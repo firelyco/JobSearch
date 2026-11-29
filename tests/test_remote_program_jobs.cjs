@@ -14,4 +14,7 @@ const blocked=job('blocked',{remote:{status:'pay_pending',processing_stage:'bloc
 assert.equal(r.select({jobs:[blocked,pending]},{view:'pending'}).length,1);
 assert.equal(r.select({jobs:[blocked,pending]},{view:'blocked'}).length,1);
 assert(html.includes('id="remote-progress"'));assert(html.includes('value="blocked"'));
+const noPay=job('no-pay',{remote:{status:'qualified',fit:'strong',salary:{maximum:null},notes:['Pay not published in captured posting']}});
+assert.equal(r.select({jobs:[noPay]},{salary:100000}).length,1);
+assert(fs.readFileSync('docs/remote_program_jobs.js','utf8').includes('Remote work not confirmed'));
 console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');

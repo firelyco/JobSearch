@@ -17,6 +17,7 @@ from src.assessment_cache import content_hash
 
 ROOT=Path(__file__).resolve().parents[1]
 FLOOR=100000
+LISTING_POLICY='us-only-missing-details-notes-v2'
 PORTFOLIOS={'harmonic','a16z','sequoia','greylock','yc','techstars'}
 ROLE=re.compile(r'\btpm\b|\b(?:technical|engineering)\s+program|\bprogram\s+manag|\b(?:portfolio|project|program)\s+management\s+office\b|\bpmo\b|\b(?:head|director|vp|vice president)\b.*\bportfolio\b',re.I)
 US_STATES={'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California','CO':'Colorado','CT':'Connecticut','DE':'Delaware','DC':'District of Columbia','FL':'Florida','GA':'Georgia','HI':'Hawaii','ID':'Idaho','IL':'Illinois','IN':'Indiana','IA':'Iowa','KS':'Kansas','KY':'Kentucky','LA':'Louisiana','ME':'Maine','MD':'Maryland','MA':'Massachusetts','MI':'Michigan','MN':'Minnesota','MS':'Mississippi','MO':'Missouri','MT':'Montana','NE':'Nebraska','NV':'Nevada','NH':'New Hampshire','NJ':'New Jersey','NM':'New Mexico','NY':'New York','NC':'North Carolina','ND':'North Dakota','OH':'Ohio','OK':'Oklahoma','OR':'Oregon','PA':'Pennsylvania','RI':'Rhode Island','SC':'South Carolina','SD':'South Dakota','TN':'Tennessee','TX':'Texas','UT':'Utah','VT':'Vermont','VA':'Virginia','WA':'Washington','WV':'West Virginia','WI':'Wisconsin','WY':'Wyoming'}
@@ -107,22 +108,35 @@ def current_score(job,scores,policy):
         current=score.get('assessment_cache_key')==semantic
     return score if current else {}
 
+
+def us_based(job, arrangement=None):
+    """Require a US work location; 'remote' or a US employer alone is insufficient."""
+    location=str(job.get('resolved_locations') or job.get('location') or '')
+    if US.search(location):return True
+    foreign=re.search(r'\b(?:china|shenzhen|beijing|shanghai|india|bengaluru|bangalore|hyderabad|pune|canada|toronto|vancouver|united kingdom|UK|london|germany|france|australia|singapore|japan|brazil|mexico|costa rica|ireland|netherlands|poland|spain|EMEA|APAC)\b',location,re.I)
+    if foreign:return False
+    cities=r'san francisco|bay area|boston|waltham|seattle|austin|chicago|denver|atlanta|los angeles|portland|miami|dallas|houston|raleigh|charlotte|philadelphia|san jose|san diego|phoenix|minneapolis|pittsburgh|detroit|nashville|sunnyvale|mountain view|santa clara|bellevue|redmond|palo alto|menlo park|cupertino|bentonville'
+    if re.search(r'\b(?:'+cities+r')\b',location,re.I):return True
+    arrangement=arrangement or remote_evidence(job)
+    return arrangement.get('status')=='eligible' and bool(US.search(arrangement.get('quote','')))
+
 def classify(job,scores,policy,state=None):
     score=current_score(job,scores,policy);remote=remote_evidence(job);salary=salary_evidence(job,score)
     verdict={'medium':'middle','not':'pass','reach':'middle'}.get(score.get('career_fit'),score.get('career_fit'))
     if not verdict and score:verdict={'medium':'middle','not':'pass'}.get(score.get('recommendation'),score.get('recommendation'))
     reasons=[];status='qualified'
     if job.get('open_status') in {'closed','expired','removed'}:status='closed';reasons.append('Employer posting confirmed closed.')
-    elif remote['status']=='excluded' or salary['status']=='excluded' or verdict=='pass':
+    elif not us_based(job,remote) or remote['status']=='excluded' or salary['status']=='excluded' or verdict=='pass':
         status='excluded'
+        if not us_based(job,remote):reasons.append('Outside this US-only board: a US-based work location is not established.')
         if remote['status']=='excluded':reasons.append(remote['reason'])
         if salary['status']=='excluded':reasons.append(salary['reason'])
         if verdict=='pass':reasons.append(score.get('reason') or 'Approved fitment skill found a central mismatch.')
     else:
         if job.get('remote_source_unverified') or job.get('open_status')=='unverified_source_failure':reasons.append('Posting is absent from the current collection or its source is unavailable; open status needs verification.');status='posting_pending'
         if str(job.get('company','')).lower() in {'jobgether','ladders'}:reasons.append('Aggregator posting: the original employer and employment terms need verification.');status='posting_pending'
-        if remote['status']=='pending':reasons.append(remote['reason']);status='location_pending'
-        if salary['status']=='pending':reasons.append(salary['reason']);status='pay_pending'
+        if remote['status']=='pending':reasons.append('Remote work not confirmed; confirm with the employer.')
+        if salary['status']=='pending':reasons.append('Pay not published in the captured posting; confirm with the employer.')
         if verdict not in {'strong','middle'}:
             reasons.append('Awaiting the current approved career-fit assessment.')
             if status=='qualified':status='assessment_pending'
@@ -133,7 +147,10 @@ def classify(job,scores,policy,state=None):
     stage=str(job.get('company_stage') or 'unknown').lower()
     if stage not in {'startup','growth','established'}:stage='unknown'
     fit_reason=score.get('reason','').split(' Posted base salary is below')[0]
-    return {'status':status,'reasons':reasons,'remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
+    notes=[]
+    if salary['status']=='pending':notes.append('Pay not published in captured posting')
+    if remote['status']=='pending':notes.append('Remote work not confirmed')
+    return {'status':status,'reasons':reasons,'notes':notes,'details_verified':remote['status']=='eligible' and salary['status']=='eligible','remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
 
 def combined_scores(main,remote):
     result=dict(main)
@@ -194,7 +211,7 @@ def reconcile(root=ROOT):
 
 def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,limit=60):
     now=now or datetime.now(timezone.utc);docs=Path(root)/'docs';previous=read(docs/'remote_jobs.json',{})
-    candidates=[dict(j) for j in jobs if role_candidate(j)]
+    candidates=[dict(j) for j in jobs if role_candidate(j) and us_based(j)]
     prior_jobs={key(j):j for j in previous.get('jobs',[])}
     for j in candidates:
         previous_job=prior_jobs.get(key(j),{})
@@ -230,7 +247,7 @@ def collect(jobs,cache,scores,policy,*,root=ROOT,now=None,health=(),email=None,l
         if stored and not j.get('remote_jd'):j['remote_jd']=stored
     cache['remote_description_cursor']=cursor+max(1,len(selected)-len(remote))
     present={key(j) for j in candidates};open_checks=[]
-    absent=[dict(j) for j in previous.get('jobs',[]) if key(j) not in present and j.get('remote',{}).get('status')!='closed']
+    absent=[dict(j) for j in previous.get('jobs',[]) if key(j) not in present and us_based(j) and j.get('remote',{}).get('status') not in {'closed','excluded'}]
     absent.sort(key=lambda j:cache.get('remote-open:'+j.get('url',''),{}).get('checked_at',''))
     def check_open(j):
         try:

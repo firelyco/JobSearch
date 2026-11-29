@@ -7,6 +7,15 @@ from src.evidence_batch import key, snapshot_hash, context_hash
 from src.evidence_fit import scorer_revision
 
 
+def migrate_listing_policy(state):
+    # Newly eligible roles must not inherit a pause from the previous queue's failed wave.
+    # This changes neither assessment identity nor paid-attempt history.
+    if state.get('listing_policy')!=remote.LISTING_POLICY:
+        state['listing_policy']=remote.LISTING_POLICY
+        state.pop('provider_pause',None)
+        state.pop('provider_pause_collection',None)
+
+
 def pending(report,state,policy):
     selected=[]
     members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
@@ -24,7 +33,7 @@ def pending(report,state,policy):
 def facts_pending(report,state):
     members=set(state.get('batch',{}).get('keys',[key(j) for j in report.get('jobs',[])]))
     return sorted([j for j in report.get('jobs',[]) if key(j) in members and assessment_scope.allowed(j)
-        and (j.get('remote',{}).get('status') in {'pay_pending','location_pending','posting_pending'} or
+        and (j.get('remote',{}).get('status')=='posting_pending' or
              (j.get('remote',{}).get('status')=='assessment_pending' and not remote.posting_text(j))) and not processing.checked(j)],
         key=lambda j:j.get('first_seen_at') or j.get('posted_at') or '',reverse=True)
 
@@ -113,6 +122,7 @@ def main(argv=None):
     parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=24)
     args=parser.parse_args(argv)
     docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});state=remote.read(docs/'remote_fit_state.json',{'attempts':{}});policy=remote.read(docs/'fit_policy.json',{})
+    migrate_listing_policy(state)
     if not report:return 1 if args.should_continue else 0
     if args.should_continue:
         report=remote.reconcile(docs.parent) or report

@@ -27,9 +27,23 @@ class RemoteEligibility(unittest.TestCase):
         for high,status in [(100000,'qualified'),(99999,'excluded')]:
             j=job(description=f'Annual USD base salary: $80,000 - ${high:,}.')
             self.assertEqual(r.classify(j,{key(j):score(j)},POLICY)['status'],status)
-    def test_missing_pay_is_pending_not_invented(self):
+    def test_missing_pay_is_informational_not_invented(self):
         j=job(description='Deliver programs. Competitive pay plus equity and benefits.')
-        self.assertEqual(r.classify(j,{key(j):score(j)},POLICY)['status'],'pay_pending')
+        row=r.classify(j,{key(j):score(j)},POLICY)
+        self.assertEqual(row['status'],'qualified');self.assertIsNone(row['salary']['maximum'])
+        self.assertIn('Pay not published in captured posting',row['notes'])
+        self.assertEqual(r.classify(j,{},POLICY)['status'],'assessment_pending')
+    def test_us_missing_remote_wording_is_listed_with_note_after_review(self):
+        j=job(location='Cupertino, United States')
+        row=r.classify(j,{key(j):score(j)},POLICY)
+        self.assertEqual(row['status'],'qualified')
+        self.assertIn('Remote work not confirmed',row['notes'])
+        self.assertFalse(row['details_verified'])
+    def test_foreign_locations_do_not_enter_us_lane_or_spend_inference(self):
+        for location in ['China, Shenzhen','IN KA BANGALORE Home Office PTPP1','Remote - Canada','London, UK','Singapore','Worldwide Remote','Remote','San Jose, Costa Rica']:
+            j=job(location=location)
+            self.assertEqual(r.classify(j,{},POLICY)['status'],'excluded',location)
+            self.assertEqual(remote_assess.pending(r.build([j],{},POLICY,now=NOW),{},POLICY),[],location)
     def test_total_compensation_does_not_qualify(self):
         j=job(description='Total compensation: USD $100,000 - $200,000 including equity and bonus.')
         self.assertEqual(r.salary_evidence(j)['status'],'pending')
