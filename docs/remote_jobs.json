@@ -20442,10 +20442,11 @@
         "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351024"
       },
       "remote": {
-        "status": "processing",
+        "status": "blocked",
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -20480,7 +20481,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "blocked"
       }
     },
     {
@@ -155241,8 +155242,7 @@
     "assessment_pending": 1213,
     "qualified": 20,
     "posting_pending": 186,
-    "blocked": 1,
-    "processing": 1,
+    "blocked": 2,
     "closed": 8
   },
   "coverage": {
@@ -155307,8 +155307,8 @@
   "processing": {
     "complete": 1178,
     "waiting": 819,
-    "processing": 1,
-    "blocked": 219,
+    "processing": 0,
+    "blocked": 220,
     "outside_scope": 362,
     "total": 2579,
     "finished": 1540,
@@ -155317,18 +155317,18 @@
     "started_at": "2026-11-29T11:58:37.394704+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 3,
+      "attempted": 4,
       "completed": 2,
-      "seconds": 56.43,
-      "completed_per_minute": 2.13,
+      "seconds": 107.01,
+      "completed_per_minute": 1.12,
       "workers": 1,
-      "waves": 1,
-      "last_wave_seconds": 47.35,
+      "waves": 2,
+      "last_wave_seconds": 40.51,
       "verification_checked": 0
     },
-    "pause_reason": null
+    "pause_reason": "No completed results in the last wave; inspect provider/validation before continuing."
   },
-  "assessment_updated_at": "2026-11-29T12:12:58.020599+00:00",
+  "assessment_updated_at": "2026-11-29T12:13:26.691934+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
