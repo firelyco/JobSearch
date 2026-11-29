@@ -99,8 +99,10 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
         # Stop a failed wave before provider/validation trouble consumes the backlog.
         if all(state['attempts'][key(j)]['status']!='complete' for j in selected):
             state['provider_pause']='No completed results in the last wave; inspect provider/validation before continuing.'
+            state['provider_pause_collection']=report.get('checked_at')
             break
         state.pop('provider_pause',None)
+        state.pop('provider_pause_collection',None)
     classify();persist();publish()
     return scores
 
@@ -117,6 +119,9 @@ def main(argv=None):
         processing.freeze(report,state)
         if state.get('provider_pause'):return 1
         return 0 if pending(report,state,policy) or facts_pending(report,state) else 1
+    if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
+        print('Remote worker paused for this collection:',state['provider_pause'])
+        return 0
     from src.fitment_skill import attach
     rules=attach(fit.load_json(fit.FIT_RULES_FILE,{}));profile=fit.load_json(fit.PROFILE_FILE,{})
     if not profile or not rules.get('evidence_required'):raise RuntimeError('Approved private evidence and skill are required.')
