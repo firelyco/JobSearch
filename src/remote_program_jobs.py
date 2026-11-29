@@ -204,6 +204,7 @@ def classify(job,scores,policy,state=None):
     if stage not in {'startup','growth','established'}:stage='unknown'
     fit_reason=score.get('reason','').split(' Posted base salary is below')[0]
     notes=[]
+    if job.get('remote_jd_provenance'):notes.append(job['remote_jd_provenance'])
     if salary['status']=='pending':notes.append('Pay not published in captured posting')
     if remote['status']=='pending':notes.append('Remote work not confirmed')
     return {'status':status,'recovery_pending':recovery_pending,'reasons':reasons,'notes':notes,'details_verified':remote['status']=='eligible' and salary['status']=='eligible','remote':remote,'salary':salary,'fit':verdict if verdict in {'strong','middle','pass'} else 'pending','fit_reason':fit_reason,'assessment_date':score.get('scored_at'),'company_stage':stage,'startup_sources':sorted(PORTFOLIOS.intersection(job.get('discovery_sources',[]))),'seniority':seniority(job.get('title',''))}
