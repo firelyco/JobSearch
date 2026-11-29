@@ -36,6 +36,9 @@ def fetch(job):
 def fetch_with_archive(job):
     """Recover a saved public employer JD; never call an archived page current."""
     def archived():
+        import os
+        if os.environ.get('JOBSEARCH_ARCHIVE_JD_EXPORT_APPROVED')!='true':
+            raise RuntimeError('Private archive-to-public JD export requires explicit approval')
         from src.private_fit_store import load_private
         prior=load_private(key(job)) or {}
         facts={k:job.get(k) for k in ('title','company','location','url')}
