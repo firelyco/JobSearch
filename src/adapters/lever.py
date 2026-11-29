@@ -48,11 +48,22 @@ def fetch(tenant: str) -> list[Job]:
             except (ValueError, OSError):
                 posted_at = ""
         location = safe_str((j.get("categories") or {}).get("location"))
+        body=[safe_str(j.get("descriptionPlain") or j.get("description"))]
+        for section in j.get('lists') or []:
+            if isinstance(section,dict):body.extend([safe_str(section.get('text')),safe_str(section.get('content'))])
+        body.append(safe_str(j.get('additionalPlain') or j.get('additional')))
+        salary=j.get('salaryRange') or {}
+        if salary.get('currency')=='USD' and salary.get('interval') in {'per-year','year','yearly'} and salary.get('max') is not None:
+            body.append(f"Annual USD base salary: ${salary.get('min',salary['max'])} - ${salary['max']}.")
+        body.append(safe_str(j.get('salaryDescriptionPlain') or j.get('salaryDescription')))
+
         results.append(Job(
             id=job_id,
             source="lever",
             company=tenant,
             title=safe_str(j.get("text")),
+            remote_description="\n".join(body),
+            employment_type=safe_str((j.get("categories") or {}).get("commitment")),
             location=location,
             workplace_type=safe_str(j.get("workplaceType")),
             url=safe_str(j.get("hostedUrl")),

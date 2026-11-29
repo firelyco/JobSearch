@@ -1,0 +1,35 @@
+# Remote program management jobs
+
+The Remote Jobs tab is independent of the main Jobs shortlist. Matches require:
+
+- Program-management responsibilities, including TPM, EPM, broader PM, PMO and portfolio leadership titles.
+- Fully remote work with affirmative evidence that working from the US is permitted.
+- A published applicable annual USD base maximum of at least $100,000, inclusive.
+- A current validated Strong or Middle **career_fit** under the approved private skill.
+- A current source listing or an independently verified active employer posting.
+
+Missing salary, geography, assessment or posting evidence stays visible in Pending verification. Confirmed mismatches and closed postings have an explicit audit reason. Unknown company stage does not prevent discovery. Investor portfolio provenance is labelled as a discovery source and does not assert company stage.
+
+## Data flow
+
+1. `src.poll` collects the raw employer/public-feed/discovery results before the main seniority/title screen. Broad remote role queries live in `config/discovery.yml`; learned ATS boards use the existing persistent registry and source rotation.
+2. `src.remote_program_jobs.collect` builds `docs/remote_jobs.json`. ATS descriptions are stored as remote-specific metadata so existing main assessment snapshots do not change. Description checks are bounded, cached by posting input and fairly shared between visibly remote roles and roles whose work arrangement is only in the description. Failed sources and deferred work are reported.
+3. The existing serialized `fit.yml` worker runs `src.remote_assess` after the main lane. There is no competing assessment workflow. Unfinished remote batches automatically continue through the same worker and watchdog.
+4. `docs/remote_fit_scores.json` and `docs/remote_fit_state.json` retain remote outcomes and public retry state. The existing private semantic assessment cache and reservation ledger remain authoritative. No forced rescoring or attempt reset is used.
+5. The checkpoint publisher merges both lanes and recomputes the remote view against the latest main/remote scores. Publication reports previously qualified rows that changed status and their reasons.
+
+The existing assessment cutoff still limits **new paid processing**, not collection or reuse of valid saved reviews. A lower UI salary threshold does not alter the private fitment skill or invalidate existing assessments. Remote eligibility is derived from career fit separately from the original main salary recommendation.
+
+## Navigation and saved actions
+
+Matches, Pending verification and Excluded/closed have separate views. Results default to all active posting dates and $100K maximum-or-higher, with 25 rows per page. The tab includes level, source, startup provenance, company stage, US-state, employment, date, salary, status and text filters. Application/ignore actions use the existing authenticated private history, including known duplicate aliases.
+
+## Coverage limits
+
+Internet-wide completeness is unknown. Search-index truncation, failed/partial sources, description budget deferrals and unmatched email-alert references remain visible. An unobserved posting is not automatically closed; bounded independent checks confirm 404/410 closure or verify supported employer detail before restoring it.
+
+Hourly pay is annualized only with explicit annual paid hours; the UI identifies that calculation. Equity, bonuses, inferred pay and foreign-currency bands never establish the USD base threshold.
+
+## Validation
+
+Python fixtures cover inclusive salary boundaries, semantic reuse without inference, remote geography/state restrictions, hybrid exceptions, total versus base pay, posting failures, retries, deduplication and source-backed stage classification. Browser/Node checks cover all three dashboard tabs, filtering, pagination, safe URLs, shared application status and mobile overflow. Run the existing shortlist guard before publishing as required by AGENTS.md.

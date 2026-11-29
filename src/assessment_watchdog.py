@@ -21,7 +21,9 @@ def main():
     if not should_dispatch(state,active,runs[0] if runs else None,datetime.now(timezone.utc)):
         print('No restart: assessment worker active, cooldown, or queue disabled.');return
     if b.main(['--should-continue'])!=0:
-        print('No restart: no unfinished eligible assessments or cache recovery.');return
+        from src.remote_assess import main as remote_pending
+        if remote_pending(['--should-continue'])!=0:
+            print('No restart: no unfinished eligible assessments or cache recovery.');return
     subprocess.run(['gh','workflow','run','fit.yml','--repo',repo,'--ref','main','-f','backfill=true'],check=True)
     print('Restarted unfinished assessments; paid budgets and completed results preserved.')
 

@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ctx={URL,Date,Set};vm.createContext(ctx);vm.runInContext(fs.readFileSync('docs/remote_program_jobs.js','utf8'),ctx);const r=ctx.RemoteProgramJobs;
+const job=(id,extra={})=>({source:'ashby',company:'Startup',id,title:'Program Manager',url:'https://jobs.ashbyhq.com/startup/'+id,first_seen_at:'2026-11-29T00:00:00Z',remote:{status:'qualified',fit:'strong',company_stage:'unknown',startup_sources:['yc'],seniority:'individual_contributor',salary:{maximum:120000},remote:{excluded_states:['CA'],allowed_states:[]}},...extra});
+const a=job('1'),pending=job('2',{remote:{status:'pay_pending',fit:'pending',startup_sources:[]}}),pass=job('3',{remote:{status:'excluded',fit:'pass'}}),report={jobs:[a,pending,pass]};
+assert.equal(r.select(report).length,1);assert.equal(r.select(report,{view:'pending'}).length,1);assert.equal(r.select(report,{view:'excluded'}).length,1);
+assert.equal(r.select(report,{stage:'startup_sourced'}).length,1);assert.equal(r.select(report,{stage:'startup'}).length,0);assert.equal(r.select(report,{state:'CA'}).length,0);assert.equal(r.select(report,{state:'MA'}).length,1);
+assert.equal(r.select(report,{}, {'ashby:Startup:1':'not-interested'}).length,0);
+assert.equal(r.select(report,{status:'ignored'}, {'ashby:Startup:1':'not-interested'}).length,1);
+assert.equal(r.select({jobs:[{...a,aliases:['web:Startup:same']}]},{},{'web:Startup:same':'not-interested'}).length,0);
+assert.equal(r.select(report,{salary:150000}).length,0);assert.equal(r.safeURL('javascript:alert(1)'),'');assert.equal(r.safeURL('https://example.com/job'),'https://example.com/job');
+const html=fs.readFileSync('docs/index.html','utf8');assert(html.includes('id="remote-tab"'));assert(html.includes('value="100000"'));assert(html.includes('All active dates'));assert(html.includes('id="remote-next"'));assert(html.includes('id="remote-prev"'));
+assert.equal(r.select({jobs:Array.from({length:63},(_,i)=>job(String(i)))}).length,63);
+console.log('Remote lane: salary boundary, views, startup provenance, state restrictions, cross-source ignore, URL safety and full result accessibility passed.');

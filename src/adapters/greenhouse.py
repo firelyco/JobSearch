@@ -22,7 +22,7 @@ def fetch(tenant: str) -> list[Job]:
     """
     url = f"{BASE}/{tenant}/jobs"
     try:
-        r = requests.get(url, timeout=TIMEOUT)
+        r = requests.get(url, timeout=TIMEOUT, params={"content":"true"})
         if r.status_code != 200:
             log.warning("greenhouse %s returned HTTP %d", tenant, r.status_code)
             return []
@@ -48,6 +48,7 @@ def fetch(tenant: str) -> list[Job]:
             source="greenhouse",
             company=tenant,
             title=safe_str(j.get("title")),
+            remote_description=safe_str(j.get("content")),
             location=location,
             url=safe_str(j.get("absolute_url")),
             posted_at=safe_str(j.get("first_published")),

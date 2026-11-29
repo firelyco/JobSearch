@@ -57,6 +57,7 @@ def fetch(tenant: str) -> list[Job]:
         log.warning("ashby %s returned invalid JSON: %s", tenant, e)
         return []
 
+    from src.compensation import ashby_salary
     raw_jobs = data.get("jobs", []) if isinstance(data, dict) else []
     results: list[Job] = []
     for j in raw_jobs:
@@ -70,6 +71,8 @@ def fetch(tenant: str) -> list[Job]:
             source="ashby",
             company=tenant,
             title=safe_str(j.get("title")),
+            remote_description=safe_str(j.get("descriptionHtml") or j.get("descriptionPlain"))+"\n"+ashby_salary(j),
+            employment_type=safe_str(j.get("employmentType")),
             location=_location(j),
             url=safe_str(j.get("jobUrl")),
             posted_at=safe_str(j.get("publishedAt")),

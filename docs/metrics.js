@@ -237,9 +237,7 @@
   }
   function init(){
     $('metrics-tab').tabIndex=-1;const today=day(new Date());$('metrics-date').value=today;$('metrics-end').value=today;
-    function show(metrics){$('jobs-view').classList.toggle('hidden',metrics);$('metrics-view-panel').classList.toggle('hidden',!metrics);$('jobs-tab').setAttribute('aria-selected',String(!metrics));$('jobs-tab').tabIndex=metrics?-1:0;$('metrics-tab').tabIndex=metrics?0:-1;$('metrics-tab').setAttribute('aria-selected',String(metrics));if(metrics)load();}
-    $('jobs-tab').addEventListener('click',()=>show(false));$('metrics-tab').addEventListener('click',()=>show(true));
-    document.querySelector('.dashboard-tabs').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const metrics=$('metrics-tab').getAttribute('aria-selected')!=='true';show(metrics);$(metrics?'metrics-tab':'jobs-tab').focus();}});
+    document.addEventListener('dashboard-view-changed',event=>{if(event.detail==='metrics')load();});
     $('metrics-refresh').addEventListener('click',load);
     ['metrics-period','metrics-date','metrics-end','metrics-company','metrics-role','metrics-source','metrics-location'].forEach(id=>$(id).addEventListener('input',()=>{page=0;activeMetric='';pivotSelection=null;$('metrics-end-label').classList.toggle('hidden',$('metrics-period').value!=='custom');render();}));
     for(const [id,direction] of [['metrics-previous',-1],['metrics-next',1]])$(id).addEventListener('click',()=>{const mode=$('metrics-period').value;if(mode==='monthly'){const d=new Date($('metrics-date').value.slice(0,7)+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+direction);$('metrics-date').value=d.toISOString().slice(0,10);}else $('metrics-date').value=shift($('metrics-date').value,direction*(mode==='weekly'?7:1));page=0;activeMetric='';pivotSelection=null;render();});

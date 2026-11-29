@@ -75,6 +75,7 @@ jobs:
           node src/validate_shortlist.cjs --report=docs/shortlist_validation_poll.json
           git add docs/shortlist_validation_poll.json
           git add docs/metrics
+          git add docs/remote_jobs.json
           git add docs/daily_batch.json docs/email_alerts.json docs/coverage_audit.json docs/jobs.json docs/meta.json state/seen_jobs.json state/discovery_cache.json state/discovered_boards.json
           if git diff --staged --quiet; then
             echo "no changes"
@@ -84,12 +85,15 @@ jobs:
             # If another poll's output landed first, this run's files are
             # newer: keep them whole (during a rebase, "theirs" is our commit)
             # rather than hunk-merging JSON.
-            OUTPUTS="docs/daily_batch.json docs/email_alerts.json docs/coverage_audit.json docs/shortlist_validation_poll.json docs/jobs.json docs/meta.json state/seen_jobs.json state/discovery_cache.json state/discovered_boards.json"
+            OUTPUTS="docs/remote_jobs.json docs/daily_batch.json docs/email_alerts.json docs/coverage_audit.json docs/shortlist_validation_poll.json docs/jobs.json docs/meta.json state/seen_jobs.json state/discovery_cache.json state/discovered_boards.json"
             if ! git pull --rebase origin main; then
               git checkout --theirs -- $OUTPUTS
               git add $OUTPUTS
               GIT_EDITOR=true git rebase --continue
             fi
+            python -m src.remote_program_jobs --reconcile
+            git add docs/remote_jobs.json
+            git diff --cached --quiet || git commit -m "remote: reconcile current assessments after collection"
             node src/validate_shortlist.cjs --check-only
             git push
           fi

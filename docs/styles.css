@@ -570,3 +570,20 @@ td.col-applied input { width: 16px; height: 16px; cursor: pointer; }
 #metrics-deadline[data-state="configuration_required"],#metrics-deadline[data-state="unavailable"] { color:var(--warn); background:var(--warn-bg); }
 
 #metrics-deadline[data-state="at_risk"] { color:var(--danger); background:var(--danger-bg); }
+
+/* Independent remote lane; readable on small screens without clipping results. */
+.remote-controls label { display:flex; flex-direction:column; gap:5px; font-size:.86rem; }
+.remote-controls input { min-height:42px; padding:8px 12px; background:var(--surface,#242420); color:inherit; border:1px solid #454540; border-radius:8px; }
+.remote-table-wrap { overflow-x:auto; width:100%; }
+.remote-table-wrap table { min-width:900px; }
+.remote-table-wrap td { vertical-align:top; max-width:330px; overflow-wrap:anywhere; }
+.remote-table-wrap details { margin-top:8px; font-size:.85rem; }
+.remote-pagination { display:flex; justify-content:space-between; margin:16px 0; }
+#remote-source-detail { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem; }
+.remote-controls select,.remote-status,#remote-refresh,.remote-pagination button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:8px; padding:10px 12px; font:inherit; min-height:42px; }
+.remote-table-wrap a { color:var(--accent); text-decoration:none; font-weight:500; }
+.remote-table-wrap a:hover { text-decoration:underline; }
+.remote-table-wrap td:nth-child(5) { min-width:90px; white-space:nowrap; }
+.remote-table-wrap .remote-ignore { display:block; margin-top:8px; }
+.dashboard-tabs button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:7px; padding:8px 14px; font:inherit; cursor:pointer; }
+.dashboard-tabs button[aria-selected="true"] { background:var(--accent-bg); color:var(--accent); }
