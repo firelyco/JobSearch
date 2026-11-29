@@ -2585,16 +2585,16 @@
     ],
     "started_at": "2026-11-29T11:58:37.394704+00:00"
   },
-  "updated_at": "2026-11-29T13:27:00.713154+00:00",
+  "updated_at": "2026-11-29T13:28:18.195834+00:00",
   "throughput": {
-    "attempted": 4,
-    "completed": 2,
-    "seconds": 107.01,
-    "completed_per_minute": 1.12,
-    "workers": 1,
+    "attempted": 16,
+    "completed": 12,
+    "seconds": 144.31,
+    "completed_per_minute": 4.99,
+    "workers": 14,
     "waves": 2,
-    "last_wave_seconds": 40.51,
-    "verification_checked": 0
+    "last_wave_seconds": 29.89,
+    "verification_checked": 183
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -3072,9 +3072,10 @@
       "job_snapshot_hash": "a4b2d2f00a799cf2f8b6f812ad4e72c6ed48265f398f0385070cf163250a31ff",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:25:32.980267+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:purestorage:8353214": {
       "snapshot": "3ae8129a63c11f20de2233b5e3c8b922107dd8588c1248d589454b9e240991d7",
@@ -3099,27 +3100,30 @@
       "job_snapshot_hash": "e085c9c3ba46ddb34e764152d8b1f85655a232b352697e1439ecda356e600120",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:25:32.980267+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:altentechnologyusa:5298156007": {
       "snapshot": "5b61f8ff16a4cb618a658b87ba2472e6d7eee5cd96e4e46abd1e78d0f4059383",
       "job_snapshot_hash": "5b61f8ff16a4cb618a658b87ba2472e6d7eee5cd96e4e46abd1e78d0f4059383",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:25:32.980267+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:altentechnologyusa:5298154007": {
       "snapshot": "8896545a31fbbfb6ddba61fb13573cbb4220249323d86476ce96c253733b7f1e",
       "job_snapshot_hash": "8896545a31fbbfb6ddba61fb13573cbb4220249323d86476ce96c253733b7f1e",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-11-29T13:25:32.980267+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "oracle_cloud:oracle:350739": {
       "snapshot": "983ff8d0c076d79a7e76131fb53e27117470369c12331aac70f24b2a5b657e31",
@@ -3153,8 +3157,224 @@
       "job_snapshot_hash": "2700f6b090a2d11c838f07d6598f5ddc832369d7b8b61651911c75474c74547a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-11-29T13:25:32.980267+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:andurilindustries:5295272007": {
+      "snapshot": "039b537e01f8913f42c45470f925502d1486ec2fa8adca2398440399c6f55cd0",
+      "job_snapshot_hash": "039b537e01f8913f42c45470f925502d1486ec2fa8adca2398440399c6f55cd0",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:349439": {
+      "snapshot": "05c03e541d988035d6c88799954d5761804a8041328300e0b840f4255259f317",
+      "job_snapshot_hash": "05c03e541d988035d6c88799954d5761804a8041328300e0b840f4255259f317",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:350058": {
+      "snapshot": "f672060321840fc23d2ee676856e73d1ef4fe3ad8fd4c83907d4f35d84918551",
+      "job_snapshot_hash": "f672060321840fc23d2ee676856e73d1ef4fe3ad8fd4c83907d4f35d84918551",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "apple:apple:200692635": {
+      "snapshot": "dfbbac458e505e03f3c042745c768f2799d82eeec554d3696e8e17a28e7ca245",
+      "job_snapshot_hash": "dfbbac458e505e03f3c042745c768f2799d82eeec554d3696e8e17a28e7ca245",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "lever:lyrahealth:6c499eef-4b2a-474e-b848-abeed767ded2": {
+      "snapshot": "baad58d20de3b195a077d9ebdf98b62a9d9cafe8c315aa7e7583e9072b5e04ba",
+      "job_snapshot_hash": "baad58d20de3b195a077d9ebdf98b62a9d9cafe8c315aa7e7583e9072b5e04ba",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:vultr:290a414b-8a7d-4b9e-b6a2-758f031b0fe3": {
+      "snapshot": "b313638b99ae44fb3819389553244e16c2e9ee60fb7491da7b4c0904038d08ae",
+      "job_snapshot_hash": "b313638b99ae44fb3819389553244e16c2e9ee60fb7491da7b4c0904038d08ae",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:vultr:53d021fa-5aab-432c-84c1-95e97d16dd51": {
+      "snapshot": "c855773300186f036f47f56c37105ea2551bac1fa1713432752aea47aedc06e6",
+      "job_snapshot_hash": "c855773300186f036f47f56c37105ea2551bac1fa1713432752aea47aedc06e6",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:andurilindustries:5295047007": {
+      "snapshot": "1d29410843e885aed07fc8402f7a3aace2f34df8f105adf714e8396c6447eef5",
+      "job_snapshot_hash": "1d29410843e885aed07fc8402f7a3aace2f34df8f105adf714e8396c6447eef5",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:purestorage:8375787": {
+      "snapshot": "85ca004a1627cf42dcbae33bdfa245b3844acd7d2428b127b39695342cdf5b1c",
+      "job_snapshot_hash": "85ca004a1627cf42dcbae33bdfa245b3844acd7d2428b127b39695342cdf5b1c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:chainguard:4726575006": {
+      "snapshot": "ddd4f05fed700ba804fa2f8eeaa9a43fac9c638566d322f460d9d8f681930627",
+      "job_snapshot_hash": "ddd4f05fed700ba804fa2f8eeaa9a43fac9c638566d322f460d9d8f681930627",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:19.803620+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:mongodb:8335237": {
+      "snapshot": "84d4ef6dcda6c805fdcb40c785e5fff509485951f6b848380da5724430f39f39",
+      "job_snapshot_hash": "84d4ef6dcda6c805fdcb40c785e5fff509485951f6b848380da5724430f39f39",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "apple:apple:200693696": {
+      "snapshot": "2b447ef877d7930e72919439230f905427c2957c30b4e1539e2fa4c81be2749e",
+      "job_snapshot_hash": "2b447ef877d7930e72919439230f905427c2957c30b4e1539e2fa4c81be2749e",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:350256": {
+      "snapshot": "e025df3bad238d01e8098002efdd4bc82f71f027a170a429d669e2f3f9a5dd76",
+      "job_snapshot_hash": "e025df3bad238d01e8098002efdd4bc82f71f027a170a429d669e2f3f9a5dd76",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "ashby:vultr:e5b99e22-2dee-44a2-94c7-62f213101bea": {
+      "snapshot": "efba8b4a64680052753a7aaf20b16d92200d0594f63208425f0c1c8a70e31649",
+      "job_snapshot_hash": "efba8b4a64680052753a7aaf20b16d92200d0594f63208425f0c1c8a70e31649",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "google:google:99356863908192966": {
+      "snapshot": "7a61790c4e4b97f248dbb4a7677897d2cad6b47d450dca900b1dc3f81942bb55",
+      "job_snapshot_hash": "7a61790c4e4b97f248dbb4a7677897d2cad6b47d450dca900b1dc3f81942bb55",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:samsara:8327792": {
+      "snapshot": "9cb479d462668f56ca76fba70cb1787b433fac373a512022d47ab76b6a8c0a82",
+      "job_snapshot_hash": "9cb479d462668f56ca76fba70cb1787b433fac373a512022d47ab76b6a8c0a82",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:purestorage:8369242": {
+      "snapshot": "14a195f63b2eee45c17f2f037d401d1e1cba30fcc552a596eab58c32b74a25ce",
+      "job_snapshot_hash": "14a195f63b2eee45c17f2f037d401d1e1cba30fcc552a596eab58c32b74a25ce",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:stripe:8354560": {
+      "snapshot": "50a2dc206715db28dd483f1e99d7282dbb2eaa3c64468a30a6d007b11f18ddc8",
+      "job_snapshot_hash": "50a2dc206715db28dd483f1e99d7282dbb2eaa3c64468a30a6d007b11f18ddc8",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:airbnb:8356141": {
+      "snapshot": "25f2a6d08ee1186dfd37ff136d9d6f2d69652e74ccd272d6d94acd79e1d9057e",
+      "job_snapshot_hash": "25f2a6d08ee1186dfd37ff136d9d6f2d69652e74ccd272d6d94acd79e1d9057e",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:airbnb:8355483": {
+      "snapshot": "c64552e93b8dc0b32ac24d77145a65a0dddcb2e63c79e32050b99f05ad6dde5d",
+      "job_snapshot_hash": "c64552e93b8dc0b32ac24d77145a65a0dddcb2e63c79e32050b99f05ad6dde5d",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "oracle_cloud:oracle:350268": {
+      "snapshot": "85d8c919e8a86498f223d2938a8ea585d42cbf1f70a0301b7a5b0707636ac333",
+      "job_snapshot_hash": "85d8c919e8a86498f223d2938a8ea585d42cbf1f70a0301b7a5b0707636ac333",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "apple:apple:200689893": {
+      "snapshot": "c1ce44ab75c1eb46212a31721e544817f05f3445bd1f1b9301c2584362e565c5",
+      "job_snapshot_hash": "c1ce44ab75c1eb46212a31721e544817f05f3445bd1f1b9301c2584362e565c5",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:doordashusa:8375008": {
+      "snapshot": "867ac49ef686e3cd4f621d162cfdc5fe84521f36cabba67db0bb0f0a9104175c",
+      "job_snapshot_hash": "867ac49ef686e3cd4f621d162cfdc5fe84521f36cabba67db0bb0f0a9104175c",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "greenhouse:databricks:8922718002": {
+      "snapshot": "63913b572a718b6cf5e11e0c0baed4ab35f2008f643f54fb7ea4181406e89192",
+      "job_snapshot_hash": "63913b572a718b6cf5e11e0c0baed4ab35f2008f643f54fb7ea4181406e89192",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "processing",
+      "last_attempt_at": "2026-11-29T13:27:58.028473+00:00",
       "pipeline_version": "remote-v1"
     }
   },
