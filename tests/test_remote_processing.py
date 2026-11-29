@@ -62,6 +62,41 @@ class RemoteProcessing(unittest.TestCase):
         self.assertEqual(report['processing']['waiting'],25)
         self.assertNotEqual(report['processing']['status'],'complete')
 
+    def test_content_validation_failure_does_not_pause_other_jobs_or_collapse_pool(self):
+        report=self.report(15);state={'throughput':{'workers':1}};sizes=[]
+        def scorer(**kw):
+            sizes.append(len(kw['jobs']));result=dict(kw['existing'])
+            for j in kw['jobs']:
+                result[key(j)]={'recommendation':'review','validated':False}
+            kw['on_scored'](result);return result
+        a.drain(report,state,POLICY,{}, {},{},workers=24,scorer=scorer)
+        self.assertEqual(len(state['attempts']),15)
+        self.assertNotIn('provider_pause',state)
+        self.assertEqual(sizes,[6,9])
+        self.assertEqual(report['processing']['waiting'],15)
+
+    def test_readable_stale_source_is_assessed_with_unverified_open_status_note(self):
+        j=job(remote_source_unverified=True,description=job()['description']*5)
+        report=r.build([j],{},POLICY,now=NOW);state={}
+        self.assertEqual(report['jobs'][0]['remote']['status'],'assessment_pending')
+        a.drain(report,state,POLICY,{}, {},{},scorer=self.scorer)
+        self.assertEqual(report['processing']['waiting'],0)
+        self.assertEqual(report['processing']['blocked'],0)
+        self.assertEqual(report['jobs'][0]['remote']['status'],'qualified')
+        self.assertIn('open status needs verification',' '.join(report['jobs'][0]['remote']['reasons']))
+
+    def test_exhausted_recovery_is_cache_only_and_preserves_attempt_count(self):
+        report=self.report(1);j=report['jobs'][0]
+        state={'attempts':{key(j):{'snapshot':r.snapshot_hash(j),'context_hash':POLICY['context_hash'],'count':2,'status':'failed'}}}
+        def scorer(**kw):
+            import os
+            self.assertEqual(os.environ['FIT_CACHE_ONLY'],'true');self.assertFalse(kw['rescore'])
+            return {key(j):score(j)}
+        result=a.recover_exhausted(report,state,POLICY,{}, {},{},scorer=scorer)
+        self.assertEqual(state['attempts'][key(j)]['count'],2)
+        self.assertEqual(state['attempts'][key(j)]['status'],'complete')
+        self.assertIn(key(j),result)
+
     def test_retry_limit_survives_continuation(self):
         report=self.report(1);j=report['jobs'][0]
         state={'attempts':{key(j):{'snapshot':r.snapshot_hash(j),'context_hash':POLICY['context_hash'],'count':2,'status':'failed'}}}

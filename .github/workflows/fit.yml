@@ -9,7 +9,7 @@ on:
       remote_mode:
         description: "Remote rubric validation or reviewed activation; main ratings stay unchanged"
         type: choice
-        options: [default, validate, activate]
+        options: [default, validate, activate, drain, resume]
         default: default
       cache_only:
         description: "Verify cache reuse with all paid AI calls disabled"
@@ -229,7 +229,7 @@ jobs:
         run: python -m src.fit_backfill --provider-error
 
       - name: Score fit for new jobs
-        if: inputs.remote_mode != 'validate' && inputs.remote_mode != 'activate'
+        if: inputs.remote_mode != 'validate' && inputs.remote_mode != 'activate' && inputs.remote_mode != 'drain' && inputs.remote_mode != 'resume'
         env:
           FIT_DRAIN_BACKLOG: ${{ inputs.drain_backlog }}
           FIT_BACKFILL: ${{ inputs.backfill }}
@@ -311,13 +311,15 @@ jobs:
           PY
 
       - name: Assess eligible remote program candidates
-        if: success() && (inputs.remote_mode == 'validate' || inputs.remote_mode == 'activate' || (inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''))
+        if: success() && (inputs.remote_mode == 'validate' || inputs.remote_mode == 'activate' || inputs.remote_mode == 'drain' || inputs.remote_mode == 'resume' || (inputs.cache_only != true && inputs.validate_only != true && inputs.provider_health != true && inputs.benchmark != true && inputs.inventory_only != true && inputs.publish_benchmark != true && inputs.job_keys == ''))
         env:
           REMOTE_MODE: ${{ inputs.remote_mode }}
           REMOTE_VALIDATION_JOB_KEYS: ${{ inputs.job_keys }}
         run: |
           if [ "$REMOTE_MODE" = "validate" ]; then
             python -m src.remote_assess --validate-only --max 3
+          elif [ "$REMOTE_MODE" = "resume" ]; then
+            python -m src.remote_assess --resume --max 2000 --minutes 10 --workers 24
           elif [ "$REMOTE_MODE" = "activate" ]; then
             python -m src.remote_assess --activate-policy --max 2000 --minutes 10 --workers 24
           else
@@ -359,5 +361,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if python -m src.fit_backfill --should-continue || python -m src.remote_assess --should-continue; then
-            gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill=true -f max=${{ vars.JOBSEARCH_BACKFILL_BATCH_SIZE || '6' }}
+            gh workflow run fit.yml --repo "$GITHUB_REPOSITORY" --ref main -f remote_mode=${{ inputs.remote_mode == 'default' && 'default' || 'drain' }} -f backfill=true -f max=${{ vars.JOBSEARCH_BACKFILL_BATCH_SIZE || '6' }}
           fi

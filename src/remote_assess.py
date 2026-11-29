@@ -56,13 +56,34 @@ def validate_sample(report,requested,rules,profile,*,keys=None,max_jobs=3,scorer
     return result
 
 
+def recover_exhausted(report,state,policy,scores,profile,rules,scorer=fit.run):
+    """Try saved-review repair once without spending or resetting paid attempts."""
+    selected=[];checks=state.setdefault('recovery_checks',{})
+    for job in report['jobs']:
+        k=key(job);attempt=state.get('attempts',{}).get(k,{})
+        identity=policy.get('context_hash','')+snapshot_hash(job)+'optional-citations-v1'
+        if attempt.get('count',0)>=2 and attempt.get('context_hash')==policy.get('context_hash') and attempt.get('snapshot')==snapshot_hash(job) and remote.posting_text(job) and not remote.current_score(job,scores,policy) and checks.get(k,{}).get('identity')!=identity:
+            selected.append(job);checks[k]={'identity':identity,'checked_at':datetime.now(timezone.utc).isoformat()}
+    if not selected:return scores
+    previous=os.environ.get('FIT_CACHE_ONLY');os.environ['FIT_CACHE_ONLY']='true'
+    try:
+        scores=scorer(jobs=selected,profile=profile,rules=rules,existing=scores,max_jobs=len(selected),rescore=False,
+            job_keys=[key(j) for j in selected],jd_text_for={key(j):remote.posting_text(j) for j in selected})
+        for job in selected:
+            if remote.current_score(job,scores,policy):state['attempts'][key(job)]['status']='complete'
+        return scores
+    finally:
+        if previous is None:os.environ.pop('FIT_CACHE_ONLY',None)
+        else:os.environ['FIT_CACHE_ONLY']=previous
+
+
 def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,workers=6,verify_seconds=90,
           scorer=fit.run,fetcher=processing.fetch,persist=lambda:None,publish=lambda:None,clock=time.monotonic):
     """Bound paid concurrency; reserve only the next wave, checkpoint each result."""
     started=clock();deadline=started+max(0,minutes)*60
     processing.freeze(report,state)
     worker_cap=max(1,min(24,workers))
-    workers=max(1,min(worker_cap,state.get('throughput',{}).get('workers',6)))
+    workers=max(min(6,worker_cap),min(worker_cap,state.get('throughput',{}).get('workers',6)))
     attempted=set();completed=0;waves=0;last_publish=started
     cutoff=assessment_scope.cutoff()
     def classify(jobs=None):
@@ -98,6 +119,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
             attempted.add(k)
         classify();persist()
         wave_start=clock()
+        before_wave={key(j):scores.get(key(j)) for j in selected}
         def save(updated):
             nonlocal scores,completed,last_publish
             scores=updated
@@ -116,7 +138,8 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
             waves+=1
             elapsed=max(.001,clock()-score_start)
             successes=sum(state['attempts'][key(j)]['status']=='complete' for j in selected)
-            if successes<len(selected):workers=max(1,workers//2)
+            transport_failures=sum(scores.get(key(j))==before_wave[key(j)] for j in selected)
+            if transport_failures:workers=max(6,workers//2)
             elif workers<worker_cap:workers=min(worker_cap,workers+4)
             os.environ['FIT_WORKERS']=str(workers)
             state['throughput']={'attempted':len(attempted),'completed':completed,'seconds':round(elapsed,2),
@@ -124,7 +147,7 @@ def drain(report,state,policy,scores,profile,rules,*,max_jobs=2000,minutes=10,wo
                 'last_wave_seconds':round(clock()-wave_start,2),'verification_checked':fact_count}
             save(scores)
         # Stop a failed wave before provider/validation trouble consumes the backlog.
-        if all(state['attempts'][key(j)]['status']!='complete' for j in selected):
+        if all(scores.get(key(j))==before_wave[key(j)] for j in selected):
             state['provider_pause']='No completed results in the last wave; inspect provider/validation before continuing.'
             state['provider_pause_collection']=report.get('checked_at')
             break
@@ -138,7 +161,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--should-continue',action='store_true');parser.add_argument('--max',type=int,default=2000)
     parser.add_argument('--minutes',type=float,default=10);parser.add_argument('--workers',type=int,default=24)
-    parser.add_argument('--validate-only',action='store_true');parser.add_argument('--activate-policy',action='store_true')
+    parser.add_argument('--validate-only',action='store_true');parser.add_argument('--activate-policy',action='store_true');parser.add_argument('--resume',action='store_true')
     args=parser.parse_args(argv)
     docs=fit.DOCS_DIR;report=remote.read(docs/'remote_jobs.json',{});policy=remote.active_policy(docs)
     state=remote.read(docs/remote.state_file(policy),{'attempts':{}})
@@ -171,10 +194,13 @@ def main(argv=None):
         print('Remote rubric is awaiting reviewed sample validation and activation. Existing published ratings are unchanged.')
         return 0
     migrate_listing_policy(state)
+    if args.resume:
+        state.pop('provider_pause',None);state.pop('provider_pause_collection',None)
     if state.get('provider_pause') and state.get('provider_pause_collection')==report.get('checked_at'):
         print('Remote worker paused for this collection:',state['provider_pause'])
         return 0
     scores=remote.saved_scores(docs,policy)
+    scores=recover_exhausted(report,state,policy,scores,profile,rules)
     os.environ['FIT_REMOTE_PARALLEL']='true'
     os.environ['FIT_WORKERS']=str(max(1,min(6,args.workers)))
     def persist():

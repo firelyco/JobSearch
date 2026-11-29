@@ -53,3 +53,5 @@ Each assessment result is saved locally immediately and public checkpoints publi
 
 Python fixtures cover inclusive salary boundaries, semantic reuse without inference, remote geography/state restrictions, hybrid exceptions, total versus base pay, posting failures, retries, deduplication and source-backed stage classification. Browser/Node checks cover all three dashboard tabs, filtering, pagination, safe URLs, shared application status and mobile overflow. Run the existing shortlist guard before publishing as required by AGENTS.md.
 
+
+Remote drain continuations use remote_mode=drain and skip main-tab scoring. An explicit remote_mode=resume clears only the provider pause, never attempt history. Content-review failures remain job-specific and cannot collapse the worker pool or stop unrelated jobs. Transport failures still back off and pause an entirely failed wave. Readable saved postings proceed with an open-status warning; missing descriptions and exhausted unrecoverable reviews remain visibly unassessed. Exhausted reviews get one cache-only repair check, without paid inference.

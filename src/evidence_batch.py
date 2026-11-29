@@ -115,6 +115,9 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
             verdict=None
             prior=load_private(job_key) if rules.get('_fitment_skill') and not rescore else None
             if prior is not None:
+                if rules.get('fit_policy_version')=='remote-skill-three-v1':
+                    from src.remote_fitment import recover_optional_citations
+                    prior=recover_optional_citations(prior,jd)
                 if not prior.get('extraction') or not prior.get('independent_review'):
                     previous=load_private('checkpoint:'+job_key)
                     if previous and previous.get('input_hash')==prior.get('input_hash') and previous.get('inventory')==prior.get('inventory'):
@@ -122,6 +125,8 @@ def run(*,jobs,profile,existing,rules,max_jobs,rescore,fake_client,jd_text_for,s
                         if previous.get('extraction'):prior['extraction']=previous['extraction']
                         if previous.get('review'):prior['independent_review']=previous['review']
                 verdict=replay_same_skill(prior,profile,job,jd,rules,model,fingerprint)
+                if verdict is not None and prior.get('remote_optional_citation_audit'):
+                    verdict.private['remote_optional_citation_audit']=prior['remote_optional_citation_audit']
             if verdict is None:
                 if os.environ.get('FIT_CACHE_ONLY')=='true':
                     raise RuntimeError('Cache-only validation: paid inference is disabled')
