@@ -58,3 +58,18 @@ class NewShortlistSalarySafety(unittest.TestCase):
         self.assertEqual(scores[KEY]['career_fit'],'strong')
         self.assertEqual(scores[KEY]['comp_status'],'below_floor')
         self.assertEqual(save.call_args.args[0]['public']['comp_status'],'below_floor')
+
+
+class RemoteSalaryThreshold(unittest.TestCase):
+    def test_remote_shortlist_verification_receives_100k_while_main_retains_default(self):
+        from src.compensation import parse_salary
+        for rules,expected in [({'fit_policy_version':'remote-skill-three-v1','comp_floor_usd':100000},'strong'),
+                               ({'fit_policy_version':'test'},'medium')]:
+            v=EvidenceVerdict('strong','Reviewed','none',{'career_fit':'strong','validated':True,'location_status':'eligible'},{})
+            def retrieve(job, floor=250000):
+                return parse_salary('Annual USD base salary: $90000 - $168750.',job,floor)
+            with patch('src.evidence_batch.fit_scorer.score_fit',return_value=v),patch('src.refresh_salaries.retrieve',side_effect=retrieve) as fetch,patch('src.evidence_batch.save_private'):
+                scores=run(jobs=[JOB],profile={},existing={},rules=rules,max_jobs=1,rescore=True,
+                    fake_client=object(),jd_text_for={KEY:'job description'},stamp='2026-11-29T00:00:00+00:00',model='test',on_scored=None,job_keys=None)
+            self.assertEqual(scores[KEY]['recommendation'],expected)
+            self.assertEqual(fetch.call_args.kwargs['floor'],rules.get('comp_floor_usd',250000))

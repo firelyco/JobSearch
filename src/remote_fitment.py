@@ -80,3 +80,28 @@ def activate(validation,requested,jobs,scores):
         or not current_score(by_key[k],validation.get('scores',{}),requested) for k in selected):
         raise RuntimeError('Validated sample inputs changed or lack completed verdicts.')
     return {**scores,**validation['scores']}
+
+
+def enforce_required_guardrails(verdict,jd,rules):
+    """Enforce the source skill's explicit deep-hardware exclusion on required work.
+
+    Program-level NPI, product context and preferred experience do not qualify.
+    Keep literal source and job quotes in the private audit record.
+    """
+    from src.fit_scorer import salary_text
+    text=salary_text(jd)
+    guard=next((line for line in rules.get('_fitment_skill','').splitlines()
+        if re.search(r'^- Deep hardware bring-up / EVT-DVT-PVT ownership',line)),None)
+    if not guard:return verdict
+    section=re.search(r'(?is)(?:minimum requirements|minimum qualifications|required qualifications|what you (?:bring|need))[^:]*:\s*(.*?)(?=an ideal candidate|preferred qualifications|nice to have|$)',text)
+    if not section:return verdict
+    requirement=re.search(r'(?i)Deep (?:expertise|experience|ownership)[^.]{0,220}\bEVT\b[^.]{0,100}\bDVT\b[^.]{0,100}\bPVT\b[^.]{0,180}',section[1])
+    if not requirement:return verdict
+    verdict.recommendation='not';verdict.step='domain'
+    verdict.reason='Confirmed exclusion in a central required qualification.'
+    verdict.public.update(career_fit='not',tier='pass',verdict='pass',eligible=False,
+        validated=True,evidence_complete=True,assessment_status='complete')
+    verdict.private.update(remote_guardrail_audit={'policy_quote':guard,'job_quote':requirement[0],
+        'finding':'excluded','reason':'Required deep EVT/DVT/PVT expertise exceeds the program-level hardware experience permitted by the source skill.'},
+        public=dict(verdict.public))
+    return verdict
