@@ -1,13 +1,13 @@
 {
   "scope": "Configured employer queries and observed listings; internet-wide completeness is unknown.",
   "internet_coverage_verified": false,
-  "raw_unique": 34917,
-  "published_unique": 1516,
+  "raw_unique": 38095,
+  "published_unique": 1462,
   "watchlist_counts": {
     "discovery_gap": 6,
     "collected": 2,
-    "candidate_match_needs_exact_link": 3,
-    "retained_source_unverified": 5
+    "candidate_match_needs_exact_link": 2,
+    "retained_source_unverified": 6
   },
   "watchlist": [
     {
@@ -114,17 +114,8 @@
     },
     {
       "label": "Microsoft Principal TPM, Redmond",
-      "status": "candidate_match_needs_exact_link",
+      "status": "retained_source_unverified",
       "matches": [
-        {
-          "key": "microsoft:microsoft:1970393557076180",
-          "title": "Principal Technical Program Manager - AI-Enabled Incident Response & Eviction",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557076180",
-          "location": "United States, Washington, Redmond | United States, California, Mountain View",
-          "published": true,
-          "open_status": "listed_in_feed",
-          "assessment_date_eligible": true
-        },
         {
           "key": "microsoft:microsoft:1970393557026561",
           "title": "Principal Technical Program Manager, Responsible AI",
@@ -250,6 +241,15 @@
           "published": true,
           "open_status": "unverified_source_failure",
           "assessment_date_eligible": true
+        },
+        {
+          "key": "microsoft:microsoft:1970393557076180",
+          "title": "Principal Technical Program Manager - AI-Enabled Incident Response & Eviction",
+          "url": "https://apply.careers.microsoft.com/careers/job/1970393557076180",
+          "location": "United States, Washington, Redmond | United States, California, Mountain View",
+          "published": true,
+          "open_status": "unverified_source_failure",
+          "assessment_date_eligible": true
         }
       ]
     },
@@ -366,17 +366,6 @@
       "score": 0
     },
     {
-      "key": "greenhouse:stripe:8007738",
-      "title": "Senior Manager, Technical Program Management",
-      "location": "Dublin",
-      "reasons": [
-        "title match (+25)",
-        "sr manager (+30)",
-        "excluded location: Dublin (-60)"
-      ],
-      "score": 0
-    },
-    {
       "key": "greenhouse:pinterest:8016646",
       "title": "Sr. Technical Program Manager",
       "location": "Singapore, SG",
@@ -384,6 +373,17 @@
         "title match (+25)",
         "senior tpm (+20)",
         "excluded location: Singapore, SG (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:tenstorrent:5251842007",
+      "title": "Technical Program Manager SOC & Digital Design",
+      "location": "Tokyo, Japan",
+      "reasons": [
+        "level not in title; needs profile assessment",
+        "title match (+25)",
+        "excluded location: Tokyo, Japan (-60)"
       ],
       "score": 0
     },
@@ -410,47 +410,20 @@
       "score": 0
     },
     {
+      "key": "greenhouse:stripe:8007738",
+      "title": "Senior Manager, Technical Program Management",
+      "location": "Dublin",
+      "reasons": [
+        "title match (+25)",
+        "sr manager (+30)",
+        "excluded location: Dublin (-60)"
+      ],
+      "score": 0
+    },
+    {
       "key": "greenhouse:samsara:8358633",
       "title": "Manager, Operations Program Management",
       "location": "Remote - US",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:tenstorrent:5251842007",
-      "title": "Technical Program Manager SOC & Digital Design",
-      "location": "Tokyo, Japan",
-      "reasons": [
-        "level not in title; needs profile assessment",
-        "title match (+25)",
-        "excluded location: Tokyo, Japan (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:anthropic:5460837008",
-      "title": "International Finance Program Management",
-      "location": "Dublin, IE",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:anthropic:5445366008",
-      "title": "Manager, Product Program Management",
-      "location": "San Francisco, CA | New York City, NY",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:coreweave:4730432006",
-      "title": "Engineering Program Coordinator",
-      "location": "Livingston, NJ / New York, NY / San Francisco, CA / Bellevue, WA",
       "reasons": [
         "no title match"
       ],
@@ -477,6 +450,33 @@
       "score": 0
     },
     {
+      "key": "greenhouse:coreweave:4730432006",
+      "title": "Engineering Program Coordinator",
+      "location": "Livingston, NJ / New York, NY / San Francisco, CA / Bellevue, WA",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:anthropic:5460837008",
+      "title": "International Finance Program Management",
+      "location": "Dublin, IE",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:anthropic:5445366008",
+      "title": "Manager, Product Program Management",
+      "location": "San Francisco, CA | New York City, NY",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
       "key": "ashby:fluidstack:95281a44-f8d5-43c2-92c2-e5f311634bd6",
       "title": "NPI TPM, Product Engineering",
       "location": "New York, NY, United States; San Francisco, CA, California, US; Austin, TX, Texas, United States; Seattle, WA, Washington, United States",
@@ -486,9 +486,9 @@
       "score": 0
     },
     {
-      "key": "workday:capitalone:/job/McLean-VA/Manager--CRA-Strategy---Program-Management_R1004592-1",
-      "title": "Manager, CRA Strategy & Program Management",
-      "location": "3 Locations",
+      "key": "google:google:142095039793636038",
+      "title": "Senior Program Manager, Learning Design and Content Management",
+      "location": "New York, NY, USA; San Francisco, CA, USA; San Jose, CA, USA",
       "reasons": [
         "no title match"
       ],
@@ -701,15 +701,6 @@
       "score": 0
     },
     {
-      "key": "google:google:142095039793636038",
-      "title": "Senior Program Manager, Learning Design and Content Management",
-      "location": "New York, NY, USA; San Francisco, CA, USA; San Jose, CA, USA",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
       "key": "amazon_jobs:amazon:10610093",
       "title": "Sr. Security TPM, Amazon Foundational Security Services",
       "location": "Seattle, Washington, USA",
@@ -905,17 +896,6 @@
       "score": 0
     },
     {
-      "key": "oracle_cloud:oracle:340013",
-      "title": "Senior Technical Program Manager- Data Center Infrastructure Delivery",
-      "location": "BENGALURU, KARNATAKA, India",
-      "reasons": [
-        "title match (+25)",
-        "senior tpm (+20)",
-        "excluded location: BENGALURU, KARNATAKA, India (-60)"
-      ],
-      "score": 0
-    },
-    {
       "key": "oracle_cloud:oracle:347660",
       "title": "Senior Technical Program Manager- DC Infra. delivery",
       "location": "Singapore",
@@ -927,35 +907,13 @@
       "score": 0
     },
     {
-      "key": "microsoft:microsoft:1970393557075911",
-      "title": "Senior Technical Program Manager",
-      "location": "Japan, Tokyo-to, Tokyo",
+      "key": "oracle_cloud:oracle:340013",
+      "title": "Senior Technical Program Manager- Data Center Infrastructure Delivery",
+      "location": "BENGALURU, KARNATAKA, India",
       "reasons": [
         "title match (+25)",
         "senior tpm (+20)",
-        "excluded location: Japan, Tokyo-to, Tokyo (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "microsoft:microsoft:1970393557050860",
-      "title": "Principal Technical Program Manager",
-      "location": "Ireland, Dublin, Dublin",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: Ireland, Dublin, Dublin (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "microsoft:microsoft:1970393557070354",
-      "title": "Principal Technical Program Manager - Microsoft Frontier Company",
-      "location": "United Kingdom, London, London | United Kingdom, London, London | Netherlands, Noord-Holland, Amsterdam",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: United Kingdom, London, London | United Kingdom, London, London | Netherlands, Noord-Holland, Amsterdam (-60)"
+        "excluded location: BENGALURU, KARNATAKA, India (-60)"
       ],
       "score": 0
     },
@@ -967,6 +925,68 @@
         "title match (+25)",
         "senior tpm (+20)",
         "excluded location: Amsterdam (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:rithum:8215063",
+      "title": "PMO & Portfolio Analyst",
+      "location": "United States - Remote",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:tekion:ce23cd0f-fbb5-40ab-b26e-e0c2d0bb8c37",
+      "title": "Senior TPM for Infra Initiatives",
+      "location": "Bangalore HQ, Karn\u0101taka, India",
+      "reasons": [
+        "broader responsibility match; needs profile assessment",
+        "title match (+25)",
+        "excluded location: Bangalore HQ, Karn\u0101taka, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:tekion:56d7a7df-def5-449c-9250-fd8b3f024feb",
+      "title": "Senior Technical Program Manager for Ecosystem and Integrations",
+      "location": "Bangalore HQ, Karn\u0101taka, India",
+      "reasons": [
+        "title match (+25)",
+        "senior tpm (+20)",
+        "excluded location: Bangalore HQ, Karn\u0101taka, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:tekion:6ad000d8-d786-4f92-842e-3d23ed44a3f2",
+      "title": "Technical Program Manager",
+      "location": "Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India",
+      "reasons": [
+        "level not in title; needs profile assessment",
+        "title match (+25)",
+        "excluded location: Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:tekion:9f40a740-8929-42ba-9449-4d36a5d304f4",
+      "title": "Senior Technical Program Manager",
+      "location": "Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India",
+      "reasons": [
+        "title match (+25)",
+        "senior tpm (+20)",
+        "excluded location: Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:umt:8535992002",
+      "title": "Program Management",
+      "location": "Brooklyn, New York",
+      "reasons": [
+        "no title match"
       ],
       "score": 0
     },
@@ -1020,11 +1040,20 @@
       "score": 0
     },
     {
-      "key": "workday:statestreet:/job/Bangalore-India/India-Program-Office--Vice-President---State-Street-Investment-Management_R-799966",
-      "title": "India Program Office, Vice President - State Street Investment Management",
-      "location": "Bangalore, India",
+      "key": "greenhouse:amca:4253815009",
+      "title": "Program Management Internship, Business Operations (Summer 2027)",
+      "location": "El Segundo, CA",
       "reasons": [
-        "no title match"
+        "excluded: title matches junior/intern/etc."
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:base-power:c6228333-5f84-4363-9a3a-fd1dfb8ad1a2",
+      "title": "Hardware Technical Program Management Intern",
+      "location": "Austin, TX, Texas, United States",
+      "reasons": [
+        "excluded: title matches junior/intern/etc."
       ],
       "score": 0
     },
@@ -1040,9 +1069,49 @@
       "score": 0
     },
     {
-      "key": "greenhouse:amca:4253815009",
-      "title": "Program Management Internship, Business Operations (Summer 2027)",
-      "location": "El Segundo, CA",
+      "key": "greenhouse:atoms:8767720002",
+      "title": "Senior Program Manager - Hardware Issue Management",
+      "location": "San Francisco, CA",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:ethoslife:8294196002",
+      "title": "Staff Technical Program Manager",
+      "location": "Bangalore, India",
+      "reasons": [
+        "title match (+25)",
+        "staff or principal (+25)",
+        "excluded location: Bangalore, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "greenhouse:ethoslife:8820242002",
+      "title": "Technical Program Manager",
+      "location": "Bangalore, India",
+      "reasons": [
+        "level not in title; needs profile assessment",
+        "title match (+25)",
+        "excluded location: Bangalore, India (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:skydio:14f9203f-99ac-4049-a11c-b062806bd85c",
+      "title": "Head of Material Program Management & Procurement",
+      "location": "Hayward, California, United States",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "workday:comcast:/job/PA---Philadelphia-1701-John-F-Kennedy-Blvd/Sr-Director--Program-Management---Early-Career---Rotational-Programming_R446718-1",
+      "title": "Sr Director, Program Management - Early Career & Rotational Programming",
+      "location": "PA - Philadelphia, 1701 John F Kennedy Blvd",
       "reasons": [
         "excluded: title matches junior/intern/etc."
       ],
@@ -1166,55 +1235,6 @@
       "score": 0
     },
     {
-      "key": "ashby:base-power:c6228333-5f84-4363-9a3a-fd1dfb8ad1a2",
-      "title": "Hardware Technical Program Management Intern",
-      "location": "Austin, TX, Texas, United States",
-      "reasons": [
-        "excluded: title matches junior/intern/etc."
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:ethoslife:8294196002",
-      "title": "Staff Technical Program Manager",
-      "location": "Bangalore, India",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: Bangalore, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:ethoslife:8820242002",
-      "title": "Technical Program Manager",
-      "location": "Bangalore, India",
-      "reasons": [
-        "level not in title; needs profile assessment",
-        "title match (+25)",
-        "excluded location: Bangalore, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:atoms:8767720002",
-      "title": "Senior Program Manager - Hardware Issue Management",
-      "location": "San Francisco, CA",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:skydio:14f9203f-99ac-4049-a11c-b062806bd85c",
-      "title": "Head of Material Program Management & Procurement",
-      "location": "Hayward, California, United States",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
       "key": "ashby:clera:626960e1-f71e-41a1-95f7-2ba8ff73fc30",
       "title": "Technical Program Manager",
       "location": "Singapore",
@@ -1222,15 +1242,6 @@
         "level not in title; needs profile assessment",
         "title match (+25)",
         "excluded location: Singapore (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:osmo:64356bd6-0598-40d0-b068-7e7f5b3143f0",
-      "title": "Software, TPM",
-      "location": "Remote; Elizabeth, NJ, New Jersey, United States",
-      "reasons": [
-        "no title match"
       ],
       "score": 0
     },
@@ -1267,6 +1278,59 @@
       "key": "greenhouse:andurilindustries:5236571007",
       "title": "Winter 2027 Technical Program Management Co-op",
       "location": "Washington, District of Columbia, United States",
+      "reasons": [
+        "no title match"
+      ],
+      "score": 0
+    },
+    {
+      "key": "workday:jiostar:/job/Bengaluru--We-Work/Director---Technical-Program-Management_JR11960-1",
+      "title": "Director - Technical Program Management",
+      "location": "Bengaluru- We Work",
+      "reasons": [
+        "title match (+25)",
+        "director (+35)",
+        "excluded location: Bengaluru- We Work (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "workday:jiostar:/job/Bengaluru--We-Work/Staff-Technical-Program-Manager_JR12013",
+      "title": "Staff Technical Program Manager",
+      "location": "Bengaluru- We Work",
+      "reasons": [
+        "title match (+25)",
+        "staff or principal (+25)",
+        "excluded location: Bengaluru- We Work (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "workday:jiostar:/job/Bengaluru--We-Work/Senior-Staff-Technical-Program-Manager--Video-Engineering-_JR10043",
+      "title": "Senior Staff Technical Program Manager",
+      "location": "Bengaluru- We Work",
+      "reasons": [
+        "title match (+25)",
+        "staff or principal (+25)",
+        "excluded location: Bengaluru- We Work (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "workday:jiostar:/job/Bengaluru--We-Work/Staff-Technical-Program-Manager_JR12015",
+      "title": "Senior Staff Technical Program Manager",
+      "location": "Bengaluru- We Work",
+      "reasons": [
+        "title match (+25)",
+        "staff or principal (+25)",
+        "excluded location: Bengaluru- We Work (-60)"
+      ],
+      "score": 0
+    },
+    {
+      "key": "ashby:osmo:64356bd6-0598-40d0-b068-7e7f5b3143f0",
+      "title": "Software, TPM",
+      "location": "Remote; Elizabeth, NJ, New Jersey, United States",
       "reasons": [
         "no title match"
       ],
@@ -1334,124 +1398,48 @@
         "no title match"
       ],
       "score": 0
-    },
-    {
-      "key": "workday:jiostar:/job/Bengaluru--We-Work/Director---Technical-Program-Management_JR11960-1",
-      "title": "Director - Technical Program Management",
-      "location": "Bengaluru- We Work",
-      "reasons": [
-        "title match (+25)",
-        "director (+35)",
-        "excluded location: Bengaluru- We Work (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "workday:jiostar:/job/Bengaluru--We-Work/Staff-Technical-Program-Manager_JR12013",
-      "title": "Staff Technical Program Manager",
-      "location": "Bengaluru- We Work",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: Bengaluru- We Work (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "workday:jiostar:/job/Bengaluru--We-Work/Senior-Staff-Technical-Program-Manager--Video-Engineering-_JR10043",
-      "title": "Senior Staff Technical Program Manager",
-      "location": "Bengaluru- We Work",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: Bengaluru- We Work (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "workday:jiostar:/job/Bengaluru--We-Work/Staff-Technical-Program-Manager_JR12015",
-      "title": "Senior Staff Technical Program Manager",
-      "location": "Bengaluru- We Work",
-      "reasons": [
-        "title match (+25)",
-        "staff or principal (+25)",
-        "excluded location: Bengaluru- We Work (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "workday:comcast:/job/PA---Philadelphia-1701-John-F-Kennedy-Blvd/Sr-Director--Program-Management---Early-Career---Rotational-Programming_R446718-1",
-      "title": "Sr Director, Program Management - Early Career & Rotational Programming",
-      "location": "PA - Philadelphia, 1701 John F Kennedy Blvd",
-      "reasons": [
-        "excluded: title matches junior/intern/etc."
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:rithum:8215063",
-      "title": "PMO & Portfolio Analyst",
-      "location": "United States - Remote",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:tekion:ce23cd0f-fbb5-40ab-b26e-e0c2d0bb8c37",
-      "title": "Senior TPM for Infra Initiatives",
-      "location": "Bangalore HQ, Karn\u0101taka, India",
-      "reasons": [
-        "broader responsibility match; needs profile assessment",
-        "title match (+25)",
-        "excluded location: Bangalore HQ, Karn\u0101taka, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:tekion:56d7a7df-def5-449c-9250-fd8b3f024feb",
-      "title": "Senior Technical Program Manager for Ecosystem and Integrations",
-      "location": "Bangalore HQ, Karn\u0101taka, India",
-      "reasons": [
-        "title match (+25)",
-        "senior tpm (+20)",
-        "excluded location: Bangalore HQ, Karn\u0101taka, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:tekion:6ad000d8-d786-4f92-842e-3d23ed44a3f2",
-      "title": "Technical Program Manager",
-      "location": "Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India",
-      "reasons": [
-        "level not in title; needs profile assessment",
-        "title match (+25)",
-        "excluded location: Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "ashby:tekion:9f40a740-8929-42ba-9449-4d36a5d304f4",
-      "title": "Senior Technical Program Manager",
-      "location": "Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India",
-      "reasons": [
-        "title match (+25)",
-        "senior tpm (+20)",
-        "excluded location: Bangalore HQ, Karn\u0101taka, India; Chennai Regional Office, Tamil N\u0101du, India (-60)"
-      ],
-      "score": 0
-    },
-    {
-      "key": "greenhouse:umt:8535992002",
-      "title": "Program Management",
-      "location": "Brooklyn, New York",
-      "reasons": [
-        "no title match"
-      ],
-      "score": 0
     }
   ],
   "incomplete_sources": [
+    {
+      "source": "lever",
+      "label": "spotify",
+      "status": "failed",
+      "jobs": 0
+    },
+    {
+      "source": "workday",
+      "label": "intel",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program manager"
+    },
+    {
+      "source": "workday",
+      "label": "capitalone",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program manager"
+    },
+    {
+      "source": "workday",
+      "label": "cisco",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "technical program manager"
+    },
     {
       "source": "workday",
       "label": "adobe",
@@ -1476,7 +1464,7 @@
     },
     {
       "source": "workday",
-      "label": "cisco",
+      "label": "salesforce",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -1497,41 +1485,8 @@
       "query": "program management leader"
     },
     {
-      "source": "workday",
-      "label": "intel",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program manager"
-    },
-    {
-      "source": "workday",
-      "label": "salesforce",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 275,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
-      "query": "technical program manager"
-    },
-    {
-      "source": "workday",
-      "label": "capitalone",
-      "status": "partial",
-      "jobs": 120,
-      "reported_total": 936,
-      "collected": 120,
-      "pages": 6,
-      "enumeration_complete": false,
-      "query": "program manager"
-    },
-    {
-      "source": "netflix",
-      "label": "program manager",
+      "source": "apple",
+      "label": "\"engineering program manager\"",
       "status": "failed",
       "jobs": 0
     },
@@ -1539,332 +1494,12 @@
       "source": "microsoft",
       "label": "{'query': '', 'filters': {'career_discipline': ['Technical Program Management']}}",
       "status": "partial",
-      "jobs": 30,
-      "reported_total": 87,
-      "collected": 30,
-      "pages": 3,
+      "jobs": 10,
+      "reported_total": 86,
+      "collected": 10,
+      "pages": 1,
       "enumeration_complete": false,
       "query": ""
-    },
-    {
-      "source": "web_search",
-      "query": "\"Jobs similar to Technical Program Manager - Embedded Software\" \"at EnCharge AI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Technical Program Manager, AI Labs\" \"Ladders\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal Technical Program Manager, Hardware\" \"Hayden AI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Staff Software Technical Program Manager - Autonomy & Robotics\" \"DoorDash\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal Program Manager: Customer Success\" \"Intuit\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager- Core Ads Growth\" \"Meta\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Project Portfolio Mgmt.\" \"Pacific Life\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Head of Strategic Programs Operations\" \"Swooped\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Vice President, Transformation Program Delivery\" \"Swooped\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Platform Operations Program Manager\" \"OpenAI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager, Central Products\" \"Meta\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Strategy & Planning Manager (Remote)\" \"Cisco\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Chief of Staff\" \"HillStar\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager, Quantum Technology\" \"Applied Materials\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal Program Manager\" \"Odyssey\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Director\" \"Bounteous\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Aladdin Product Management Whole Portfolio technology Team, Director\" \"BlackRock\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Staff Program Manager\" \"Sony Interactive Entertainment\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"AI Delivery Lead\" \"Swooped\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"4494281259\" job careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Manager, Project/Program (Info Systems) Management\" \"TalentHop\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager\" \"Valon\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Lead Principal Program Manager\" \"Oracle\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Health and Welfare\" \"Sunlife\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager, Model Deployment & Capacity\" \"OpenAI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior/Staff Technical Program Manager - Process and Tools\" \"Zoox\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Technical Program Manager\" \"Akamai Technologies\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, AI Product Delivery Owner\" \"Vertex Pharmaceuticals\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Director Business Program Management Leader\" \"Oracle\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Vice President, Enterprise Portfolio Management Office (PMO)\" \"Western Union\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Staff Technical Program Manager\" \"Verily Health\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Program Manager\" \"Haystack\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal Technical Program Manager\" \"Archer\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Director, Global Supply Chain Transformation & Execution\" \"Entegris\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Associate Director, Integration Project Management\" \"Boston Dynamics\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Project Management, Warehouse Automation\" \"Symbotic\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager \u2013 Applied AI & Agents - Senior Vice President\" \"Citi\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Director, Technical Program Management\" \"Archer\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"PMO Leader\" \"NELSON Worldwide\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"4470490638\" job careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"4470496252\" job careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Senior Principal, Program Management\" \"Pearson\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"ACES Operations Director (Hybrid)\" \"BAE Systems, Inc.\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Operations Lead\" \"River AI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal Customer Success Specialist - Business Outcomes, Customer Success Center of Excellence, AWS Specialist and Partner Organization\" \"Amazon Web Services (AWS)\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Program Execution & Governance Lead\" \"NetApp\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Project Management & Strategic Operations (Disease Strategy Team)\" \"Vertex Pharmaceuticals\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Program Management\" \"Alpha-9 Oncology\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Sr. Director, IT M&A Integration\" \"Thermo Fisher Scientific\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Patient Support Services, Hemophilia\" \"Sanofi\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Carline Program Management - Autonomous Vehicles\" \"NVIDIA\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager \u2014 Developer Productivity\" \"Meta\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Engineering Director, Advanced Product Development\" \"Intuitive\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Principal, Program Manager | Hybrid (Flexible location)\" \"Pacific Gas and Electric Company\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Manager, Applied AI Engineering (Enterprise)\" \"OpenAI\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Technical Program Manager - New Product Introductions\" \"Microsoft\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Enterprise Program Manager\" \"Meta\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Sr. Director, Engineering Operations\" \"Insulet Corporation\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"4442238427\" job careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Remote Director Of Project Management Office\" \"Actalent\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Vice President, Program Management & PMO\" \"BioSpace\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Director, Services Innovation & Special Projects\" \"Ciena\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"AI Transformation Program Manager\" \"Microsoft\" careers",
-      "status": "failed"
-    },
-    {
-      "source": "web_search",
-      "query": "\"Digital Transformation Program Manager\" \"Microsoft\" careers",
-      "status": "failed"
     },
     {
       "source": "harmonic_employer",
@@ -1920,11 +1555,11 @@
       "label": "a16z startup discovery",
       "url": "https://jobs.a16z.com/jobs",
       "status": "partial",
-      "leads": 27,
+      "leads": 26,
       "employers_found": 21,
       "employers_checked": 8,
       "deferred": 13,
-      "unresolved": 5,
+      "unresolved": 8,
       "listing_failures": 0
     },
     {
@@ -1932,7 +1567,7 @@
       "label": "Sequoia startup discovery",
       "url": "https://jobs.sequoiacap.com/jobs",
       "status": "partial",
-      "leads": 20,
+      "leads": 18,
       "employers_found": 25,
       "employers_checked": 8,
       "deferred": 17,
@@ -1944,10 +1579,10 @@
       "label": "Greylock startup discovery",
       "url": "https://greylock.com/jobs/portfolio-jobs/",
       "status": "partial",
-      "leads": 21,
-      "employers_found": 39,
+      "leads": 23,
+      "employers_found": 55,
       "employers_checked": 8,
-      "deferred": 31,
+      "deferred": 47,
       "unresolved": 8,
       "listing_failures": 0
     },
@@ -1956,11 +1591,11 @@
       "label": "Y Combinator startup discovery",
       "url": "https://www.ycombinator.com/jobs/role/operations",
       "status": "partial",
-      "leads": 2,
+      "leads": 3,
       "employers_found": 57,
       "employers_checked": 8,
       "deferred": 49,
-      "unresolved": 6,
+      "unresolved": 5,
       "listing_failures": 0
     },
     {
@@ -2125,21 +1760,137 @@
       "label": "LinkedIn job-alert emails",
       "status": "partial",
       "jobs": 1442,
-      "messages_checked": 10,
-      "alerts_with_jobs": 10,
-      "job_references_found": 65,
+      "messages_checked": 0,
+      "alerts_with_jobs": 0,
+      "job_references_found": 0,
       "failed_messages": 0,
       "alerts_without_job_links": 0,
       "messages_deferred": 0,
       "unresolved_alert_messages": 26,
       "lookback_days": 14,
       "mode": "incremental",
-      "search_since": "2026-11-28T08:39:44.917933+00:00",
+      "search_since": "2026-11-29T06:00:58.104560+00:00",
       "last_success_at": null
     },
     {
       "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"External\", \"tenant\": \"geico\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"dana-farbernonrecruit\", \"tenant\": \"danafarber\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"dana-farber\", \"tenant\": \"danafarber\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"philo\", \"source\": \"greenhouse\"}",
+      "status": "failed",
+      "jobs": 0
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"annarbor\", \"tenant\": \"kla\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"zillow_group_external\", \"tenant\": \"zillow\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"careers\", \"tenant\": \"ouryahoo\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"panwexternalcareers\", \"tenant\": \"paloaltonetworks\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Zillow_Group_External\", \"tenant\": \"zillow\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"SearchJobs\", \"tenant\": \"msd\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"Jabil_Careers\", \"tenant\": \"jabil\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Netflix\", \"tenant\": \"netflix\", \"wd_server\": \"wd108\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2183,29 +1934,7 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"SearchJobs\", \"tenant\": \"msd\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"panwexternalcareers\", \"tenant\": \"paloaltonetworks\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"zillow_group_external\", \"tenant\": \"zillow\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"External\", \"tenant\": \"cw\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2217,17 +1946,6 @@
     {
       "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"f5jobs\", \"tenant\": \"ffive\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"External\", \"tenant\": \"cw\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2288,6 +2006,17 @@
     },
     {
       "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Global\", \"tenant\": \"statestreet\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"Careers\", \"tenant\": \"flextronics\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
@@ -2300,6 +2029,17 @@
     {
       "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"Novartis_Careers\", \"tenant\": \"novartis\", \"wd_server\": \"wd3\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"broadbean_external\", \"tenant\": \"astrazeneca\", \"wd_server\": \"wd3\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2332,7 +2072,18 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"broadbean_external\", \"tenant\": \"astrazeneca\", \"wd_server\": \"wd3\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"search\", \"tenant\": \"expedia\", \"wd_server\": \"wd108\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"csi_careers\", \"tenant\": \"csiweb\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2365,7 +2116,7 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"csi_careers\", \"tenant\": \"csiweb\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Search\", \"tenant\": \"kla\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2376,7 +2127,7 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Search\", \"tenant\": \"kla\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"external\", \"tenant\": \"wgu\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2409,40 +2160,7 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"CorporateCareers\", \"tenant\": \"mastercard\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"External\", \"tenant\": \"wgu\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"jabil_careers\", \"tenant\": \"jabil\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"GLOBAL\", \"tenant\": \"kimberlyclark\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2464,17 +2182,6 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"careers\", \"tenant\": \"gogo\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
       "label": "{\"config\": {\"search\": \"program\", \"site\": \"shicareers\", \"tenant\": \"shi\", \"wd_server\": \"wd12\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
@@ -2486,7 +2193,40 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Careers\", \"tenant\": \"motorolasolutions\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"jabil_careers\", \"tenant\": \"jabil\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"CorporateCareers\", \"tenant\": \"mastercard\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"GLOBAL\", \"tenant\": \"kimberlyclark\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"careers\", \"tenant\": \"gogo\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2508,12 +2248,12 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"external\", \"tenant\": \"wgu\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 50,
-      "collected": 20,
-      "pages": 1,
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Careers\", \"tenant\": \"motorolasolutions\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
       "enumeration_complete": false,
       "query": "program"
     },
@@ -2522,17 +2262,6 @@
       "label": "{\"config\": \"whatnot\", \"source\": \"ashby\"}",
       "status": "failed",
       "jobs": 0
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Global\", \"tenant\": \"statestreet\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 710,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
-      "query": "program"
     },
     {
       "source": "workday",
@@ -2558,12 +2287,12 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"search\", \"tenant\": \"expedia\", \"wd_server\": \"wd108\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Comcast_Careers\", \"tenant\": \"comcast\", \"wd_server\": \"wd115\"}, \"source\": \"workday\"}",
       "status": "partial",
-      "jobs": 80,
-      "reported_total": 82,
-      "collected": 80,
-      "pages": 4,
+      "jobs": 120,
+      "reported_total": 323,
+      "collected": 120,
+      "pages": 6,
       "enumeration_complete": false,
       "query": "program"
     },
@@ -2575,7 +2304,18 @@
     },
     {
       "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Careers_at_Quantiphi\", \"tenant\": \"quantiphi\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"SynechronCareers\", \"tenant\": \"synechron\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
+      "status": "failed",
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
+    },
+    {
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Altera\", \"tenant\": \"altera\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
       "jobs": 0,
       "reported_total": null,
@@ -2596,10 +2336,15 @@
       "query": "program"
     },
     {
-      "source": "ashby",
-      "label": "{\"config\": \"lime\", \"source\": \"ashby\"}",
+      "source": "workday",
+      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Careers_at_Quantiphi\", \"tenant\": \"quantiphi\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
       "status": "failed",
-      "jobs": 0
+      "jobs": 0,
+      "reported_total": null,
+      "collected": 0,
+      "pages": 0,
+      "enumeration_complete": false,
+      "query": "program"
     },
     {
       "source": "workday",
@@ -2613,10 +2358,226 @@
       "query": "program"
     },
     {
+      "source": "lever",
+      "label": "{\"config\": \"payjoy\", \"source\": \"lever\"}",
+      "status": "failed",
+      "jobs": 0
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"etched\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 117,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"lime\", \"source\": \"ashby\"}",
+      "status": "failed",
+      "jobs": 0,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"osmo\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 56,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"firststreet\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 4,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"bestow\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 1,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"orkes\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 19,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"systemstechnologyresearch\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 160,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"itd\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 36,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"assetwatch\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 18,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"lightmatter\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 89,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"method\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 12,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"gofundme\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 25,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"spsnorthamerica\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 148,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"anterior\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 5,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"wisetack\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 2,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"medium\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 2,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"oneapp\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 31,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"hims-and-hers\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 140,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"stratolaunch\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 87,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"gotion\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 128,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"myriad360\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 53,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"altentechnologyusa\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 231,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
       "source": "ashby",
       "label": "{\"config\": \"truss\", \"source\": \"ashby\"}",
       "status": "failed",
-      "jobs": 0
+      "jobs": 0,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"Lambda\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 101,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"edmentum\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 38,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"dave\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 9,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"kailera\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 27,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
     },
     {
       "source": "workday",
@@ -2627,18 +2588,49 @@
       "collected": 0,
       "pages": 0,
       "enumeration_complete": false,
-      "query": "program"
+      "query": "program",
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
     },
     {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Altera\", \"tenant\": \"altera\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "partial",
+      "source": "ashby",
+      "label": "{\"config\": \"atlys\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 32,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "ashby",
+      "label": "{\"config\": \"cobot\", \"source\": \"ashby\"}",
+      "status": "deferred",
+      "jobs": 12,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"illumiallc\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
       "jobs": 20,
-      "reported_total": 113,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
-      "query": "program"
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"extend\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 13,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
+    },
+    {
+      "source": "greenhouse",
+      "label": "{\"config\": \"ujet\", \"source\": \"greenhouse\"}",
+      "status": "deferred",
+      "jobs": 8,
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
     },
     {
       "source": "workday",
@@ -2649,7 +2641,9 @@
       "collected": 0,
       "pages": 0,
       "enumeration_complete": false,
-      "query": "program"
+      "query": "program",
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
+      "cached_results_retained": true
     },
     {
       "source": "workday",
@@ -2660,366 +2654,9 @@
       "collected": 0,
       "pages": 0,
       "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"SynechronCareers\", \"tenant\": \"synechron\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 119,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Comcast_Careers\", \"tenant\": \"comcast\", \"wd_server\": \"wd115\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 180,
-      "reported_total": 323,
-      "collected": 180,
-      "pages": 9,
-      "enumeration_complete": false,
-      "query": "program"
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"jobgether\", \"source\": \"lever\"}",
-      "status": "failed",
-      "jobs": 0
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"includedhealth\", \"source\": \"lever\"}",
-      "status": "failed",
-      "jobs": 0
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"headway\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 87,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"teleo\", \"source\": \"lever\"}",
-      "status": "deferred",
-      "jobs": 0,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"darkwolfsolutions\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 41,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"katch\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 1,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"securityscorecard\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 13,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"frec\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"rithum\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 13,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"External\", \"tenant\": \"geico\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 202,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
       "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
+      "checked_at": "2026-11-30T06:00:58.104560+00:00",
       "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"lance\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 8,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"novacredit\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"artosai\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 3,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"Kastle\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 18,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"Zensors\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"Preference-Model\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"dana-farber\", \"tenant\": \"danafarber\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"dana-farbernonrecruit\", \"tenant\": \"danafarber\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"tekion\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 86,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"Cape\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 24,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"the-global-talent-co\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 18,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "ashby",
-      "label": "{\"config\": \"kraken-kinetics\", \"source\": \"ashby\"}",
-      "status": "deferred",
-      "jobs": 16,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"filevine\", \"source\": \"lever\"}",
-      "status": "deferred",
-      "jobs": 125,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"agtonomy\", \"source\": \"lever\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"pointclickcare\", \"source\": \"lever\"}",
-      "status": "deferred",
-      "jobs": 81,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "lever",
-      "label": "{\"config\": \"kraken123\", \"source\": \"lever\"}",
-      "status": "failed",
-      "jobs": 0,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"atek\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 8,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"comptechcomputertechnologies\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 6,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"alltrna\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 2,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"philo\", \"source\": \"greenhouse\"}",
-      "status": "failed",
-      "jobs": 0,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"dept\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 204,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"quanata\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 1,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"stratainformationgroup\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 9,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "greenhouse",
-      "label": "{\"config\": \"umt\", \"source\": \"greenhouse\"}",
-      "status": "deferred",
-      "jobs": 50,
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"annarbor\", \"tenant\": \"kla\", \"wd_server\": \"wd1\"}, \"source\": \"workday\"}",
-      "status": "partial",
-      "jobs": 20,
-      "reported_total": 61,
-      "collected": 20,
-      "pages": 1,
-      "enumeration_complete": false,
-      "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"careers\", \"tenant\": \"ouryahoo\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "workday",
-      "label": "{\"config\": {\"search\": \"program\", \"site\": \"Zillow_Group_External\", \"tenant\": \"zillow\", \"wd_server\": \"wd5\"}, \"source\": \"workday\"}",
-      "status": "failed",
-      "jobs": 0,
-      "reported_total": null,
-      "collected": 0,
-      "pages": 0,
-      "enumeration_complete": false,
-      "query": "program",
-      "checked_at": "2026-11-29T08:39:44.917933+00:00",
-      "cached_results_retained": true
-    },
-    {
-      "source": "location_check",
-      "url": "https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One/job/Riverwoods-IL/Senior-Manager--Technical-Program-Management_R1001895-1",
-      "status": "failed"
-    },
-    {
-      "source": "location_check",
-      "url": "https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One/job/McLean-VA/Director--Technical-Program-Management_R1006300-1",
-      "status": "failed"
-    },
-    {
-      "source": "location_check",
-      "url": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/Boston-Massachusetts/Head-of-Technology-Governance---Program-Management--Senior-Vice-President_R-799678-1",
-      "status": "failed"
     },
     {
       "source": "description_check",
@@ -3035,7 +2672,12 @@
       "source": "description_check",
       "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/PRINCIPAL--TECHNICAL-PROGRAM-MANAGER_R-2706446",
       "status": "failed"
+    },
+    {
+      "source": "description_check",
+      "url": "https://www.arbeitnow.ch/jobs/companies/prosearch-ag/leitung-immobilien-portfolio-management-basel-186088",
+      "status": "failed"
     }
   ],
-  "checked_at": "2026-11-30T06:00:58.104560+00:00"
+  "checked_at": "2026-11-30T06:20:50.988858+00:00"
 }
