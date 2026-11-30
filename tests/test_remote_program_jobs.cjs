@@ -8,7 +8,9 @@ assert.equal(r.select(report,{}, {'ashby:Startup:1':'not-interested'}).length,0)
 assert.equal(r.select(report,{status:'ignored'}, {'ashby:Startup:1':'not-interested'}).length,1);
 assert.equal(r.select({jobs:[{...a,aliases:['web:Startup:same']}]},{},{'web:Startup:same':'not-interested'}).length,0);
 assert.equal(r.select(report,{salary:150000}).length,0);assert.equal(r.safeURL('javascript:alert(1)'),'');assert.equal(r.safeURL('https://example.com/job'),'https://example.com/job');
-const html=fs.readFileSync('docs/index.html','utf8');assert(html.includes('id="remote-tab"'));assert(html.includes('value="100000"'));assert(html.includes('All active dates'));assert(html.includes('id="remote-next"'));assert(html.includes('id="remote-prev"'));
+const html=fs.readFileSync('docs/index.html','utf8');assert(html.includes('id="remote-tab"'));assert(html.includes('value="100000"'));assert(html.includes('<option value="2" selected>Last 48 hours</option>'));
+const dateOptions=html.match(/id="remote-days"[^>]*>(.*?)<\/select>/s)[1];
+assert.deepEqual([...dateOptions.matchAll(/value="([^"]*)"/g)].map(m=>m[1]),['2','14','30']);assert(html.includes('id="remote-next"'));assert(html.includes('id="remote-prev"'));
 assert.equal(r.select({jobs:Array.from({length:63},(_,i)=>job(String(i)))}).length,63);
 const blocked=job('blocked',{remote:{status:'pay_pending',processing_stage:'blocked',fit:'pending'}});
 assert.equal(r.select({jobs:[blocked,pending]},{view:'pending'}).length,1);
@@ -48,3 +50,17 @@ if(fs.existsSync('docs/remote_jobs_view.json')){
  for(const f of filters)assert.deepEqual(keys(r.select(view,f)),keys(r.select(full,f)),JSON.stringify(f));
  console.log('Compact browser view preserves every tested live-snapshot filter and result order.');
 }
+
+// Fixed clock: date windows are exact rolling durations, independent of timezone/DST.
+const clock=Date.parse('2026-11-30T12:00:00Z');
+class FixedDate extends Date { static now(){ return clock; } }
+const dateCtx={URL,Date:FixedDate,Set};vm.createContext(dateCtx);
+vm.runInContext(fs.readFileSync('docs/remote_program_jobs.js','utf8'),dateCtx);
+const dated=(id,age,extra={})=>job(id,{posted_at:new Date(clock-age).toISOString(),...extra});
+const day=86400000;
+const dates={jobs:[dated('recent',day),dated('48h-boundary',2*day),dated('over48h',2*day+1),dated('2week-boundary',14*day),dated('over2week',14*day+1),dated('month-boundary',30*day),dated('old',30*day+1),dated('future',-day),job('missing',{first_seen_at:null}),job('fallback',{posted_at:'invalid',first_seen_at:new Date(clock-day).toISOString()}),dated('old-post-new-discovery',40*day,{first_seen_at:new Date(clock-day).toISOString()})]};
+const selected=days=>Array.from(dateCtx.RemoteProgramJobs.select(dates,{days:String(days)}),j=>j.id).sort();
+assert.deepEqual(selected(2),['48h-boundary','fallback','recent'].sort());
+assert.deepEqual(selected(14),['recent','48h-boundary','over48h','2week-boundary','fallback'].sort());
+assert.deepEqual(selected(30),['recent','48h-boundary','over48h','2week-boundary','over2week','month-boundary','fallback'].sort());
+console.log('Remote date windows: default/options, exact boundaries, old/future/missing dates and discovery fallback passed.');
