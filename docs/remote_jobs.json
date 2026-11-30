@@ -43942,10 +43942,11 @@
       "last_seen_at": "2026-11-30T06:00:58.104560+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [],
         "details_verified": true,
@@ -43982,7 +43983,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -153715,9 +153716,9 @@
   "counts": {
     "excluded": 1534,
     "qualified": 536,
-    "unassessed": 155,
-    "assessment_pending": 360,
+    "unassessed": 156,
     "closed": 8,
+    "assessment_pending": 359,
     "posting_pending": 3
   },
   "coverage": {
@@ -153781,29 +153782,29 @@
   },
   "processing": {
     "complete": 2078,
-    "waiting": 1,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 362,
-    "unassessed": 155,
+    "unassessed": 156,
     "total": 2596,
-    "finished": 2595,
+    "finished": 2596,
     "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-11-30T06:25:13.297354+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 10,
-      "completed": 9,
-      "seconds": 77.32,
-      "completed_per_minute": 6.98,
+      "attempted": 1,
+      "completed": 0,
+      "seconds": 49.33,
+      "completed_per_minute": 0.0,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 4
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-11-30T06:28:39.210596+00:00",
+  "assessment_updated_at": "2026-11-30T06:29:21.982583+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
