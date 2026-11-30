@@ -52,9 +52,9 @@
     const c=report.counts||{};
     const anyFit=$('remote-fit').querySelector('option[value=""]');if(anyFit)anyFit.textContent=f.view==='matches'?'Strong + Middle':'Any assessment';
     const p=report.processing;
-    $('remote-summary').textContent=`${c.qualified||0} matches · ${p?(p.waiting||0)+(p.processing||0):Object.entries(c).filter(([k])=>views.pending.includes(k)).reduce((n,[,v])=>n+v,0)} queued / processing · ${p?.blocked||0} blocked ? ${p?.unassessed||0} unassessed / manual review · ${c.excluded||0} excluded · ${c.closed||0} closed`;
+    $('remote-summary').textContent=`${c.qualified||0} matches · ${p?(p.waiting||0)+(p.processing||0):Object.entries(c).filter(([k])=>views.pending.includes(k)).reduce((n,[,v])=>n+v,0)} queued / processing · ${p?.blocked||0} blocked | ${p?.unassessed||0} unassessed / manual review · ${c.excluded||0} excluded · ${c.closed||0} closed`;
     if($('remote-processing-status')){
-      $('remote-processing-status').textContent=p?`${p.status==='complete'?'Processing finished':p.status==='blocked'?'Batch blocked — unresolved evidence':'Refresh incomplete'}: ${p.finished} / ${p.total} jobs finalized · ${p.waiting} waiting · ${p.processing} processing · ${p.blocked} blocked ? ${p.unassessed||0} unassessed / manual review`:'Refresh incomplete: batch processing has not published yet.';
+      $('remote-processing-status').textContent=p?`${p.status==='complete'?'Processing finished':p.status==='blocked'?'Batch blocked — unresolved evidence':'Refresh incomplete'}: ${p.finished} / ${p.total} jobs finalized · ${p.waiting} waiting · ${p.processing} processing · ${p.blocked} blocked | ${p.unassessed||0} unassessed / manual review`:'Refresh incomplete: batch processing has not published yet.';
       $('remote-progress').value=p?.percent||0;
       const rate=p?.assessment?.completed_per_minute;
       $('remote-processing-detail').textContent=p?`${p.new_arrivals||0} new arrivals outside this fixed batch. ${rate?rate+' assessments/min in the latest worker run. ':''}${p.pause_reason||''} Missing pay or remote-work wording is a note, not a processing hold. Career fit requires a completed review. Unassessed/manual-review cases have no fit verdict and remain accessible in their own view.`:'';
@@ -75,7 +75,7 @@
   }
   async function load(){
     if(loading)return;loading=true;error='';draw();
-    try{const response=await fetch('remote_jobs.json?t='+Date.now());if(!response.ok)throw Error('Remote data HTTP '+response.status);report=await response.json();loaded=true;
+    try{let response=await fetch('remote_jobs_view.json',{cache:'no-cache'});if(response.status===404)response=await fetch('remote_jobs.json',{cache:'no-cache'});if(!response.ok)throw Error('Remote data HTTP '+response.status);report=await response.json();loaded=true;
       if(typeof registerRemoteJobs==='function')registerRemoteJobs(report.jobs);
       const options=[...new Set(report.jobs.flatMap(j=>[j.source,...(j.remote?.startup_sources||[])]))].sort(),previous=$('remote-source').value;
       $('remote-source').innerHTML='<option value="">All sources</option>'+options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('remote-source').value=previous;

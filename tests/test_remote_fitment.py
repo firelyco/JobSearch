@@ -121,3 +121,23 @@ class CanonicalRemoteJDIdentity(unittest.TestCase):
         self.assertEqual(r.classify(j,{key(j):result},POLICY)['status'],'qualified')
         changed={**j,'remote_jd':j['remote_jd']+' New required specialist capabilities.'}
         self.assertFalse(r.current_score(changed,{key(j):result},POLICY))
+
+
+class BrowserPayload(unittest.TestCase):
+    def test_projection_preserves_table_history_filters_and_all_processing_outcomes(self):
+        import json
+        j=job(description='Large employer description. '*3000,remote_jd='Duplicate full employer description. '*3000,
+            aliases=['web:employer:123'],employment_type='Full time',updated_at='2026-11-30T00:00:00Z')
+        report=r.build([j],{key(j):score(j)},POLICY,now=NOW);original=copy.deepcopy(report)
+        view=r.browser_report(report)
+        self.assertEqual(view['counts'],report['counts']);self.assertEqual(view['processing'],report['processing'])
+        self.assertEqual(view['jobs'][0]['remote'],report['jobs'][0]['remote'])
+        for field in ['source','company','id','title','url','location','aliases','employment_type','updated_at']:
+            self.assertEqual(view['jobs'][0][field],report['jobs'][0][field])
+        self.assertNotIn('description',view['jobs'][0]);self.assertNotIn('remote_jd',view['jobs'][0])
+        self.assertLess(len(json.dumps(view)),len(json.dumps(report))/10)
+        self.assertEqual(report,original)
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'remote_jobs.json';r.write(path,report)
+            self.assertEqual(r.read(path,{}),report)
+            self.assertEqual(r.read(path.with_name('remote_jobs_view.json'),{}),view)

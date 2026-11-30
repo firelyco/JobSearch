@@ -39,3 +39,12 @@ const unavailable=job("unassessed",{remote:{status:"unassessed",processing_stage
 assert.equal(r.select({jobs:[unavailable]},{view:"matches"}).length,0);
 assert.equal(r.select({jobs:[unavailable]},{view:"unassessed"}).length,1);
 assert.equal(r.select({jobs:[unavailable]},{view:"pending"}).length,0);
+
+if(fs.existsSync('docs/remote_jobs_view.json')){
+ const full=JSON.parse(fs.readFileSync('docs/remote_jobs.json','utf8')),view=JSON.parse(fs.readFileSync('docs/remote_jobs_view.json','utf8'));
+ const keys=rows=>rows.map(j=>[j.source,j.company,j.id].join(':'));
+ const filters=[{},...['pending','blocked','unassessed','excluded'].map(view=>({view})),{fit:'strong'},{fit:'middle'},
+   {salary:150000},{state:'MA'},{level:'senior'},{stage:'startup_sourced'},{source:'ashby'},{search:'program'},{days:'7'}];
+ for(const f of filters)assert.deepEqual(keys(r.select(view,f)),keys(r.select(full,f)),JSON.stringify(f));
+ console.log('Compact browser view preserves every tested live-snapshot filter and result order.');
+}

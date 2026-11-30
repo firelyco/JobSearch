@@ -32,6 +32,16 @@ def read(path,default):
 def write(path,value):
     Path(path).parent.mkdir(parents=True,exist_ok=True)
     Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if Path(path).name=='remote_jobs.json' and isinstance(value,dict) and isinstance(value.get('jobs'),list):
+        Path(path).with_name('remote_jobs_view.json').write_text(json.dumps(browser_report(value),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+
+
+def browser_report(report):
+    """Table/filter/history metadata only; full JDs remain in the backend report."""
+    fields={'id','source','company','title','location','resolved_locations','url','posted_at','first_seen_at',
+        'last_seen_at','updated_at','employment_type','aliases','remote','open_status','discovery_sources',
+        'is_remote','workplace_type','company_stage'}
+    return {**report,'view_schema':1,'jobs':[{k:v for k,v in j.items() if k in fields} for j in report.get('jobs',[])]}
 
 
 def remember_workplaces(jobs,checks):
