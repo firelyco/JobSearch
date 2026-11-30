@@ -23,7 +23,10 @@
       if(filters.stage==='startup_sourced'?!r.startup_sources?.length:filters.stage&&r.company_stage!==filters.stage)return false;
       if(filters.state&&((r.remote?.excluded_states||[]).includes(filters.state)||((r.remote?.allowed_states||[]).length&& !r.remote.allowed_states.includes(filters.state))))return false;
       if(filters.employment&&!String(j.employment_type||'unknown').toLowerCase().includes(filters.employment))return false;
-      if(filters.days&&now-Date.parse(j.posted_at||j.first_seen_at)>Number(filters.days)*86400000)return false;
+      if(filters.days){
+        const posted=Date.parse(j.posted_at),date=Number.isFinite(posted)?posted:Date.parse(j.first_seen_at);
+        if(!Number.isFinite(date)||date>now||now-date>Number(filters.days)*86400000)return false;
+      }
       if(filters.salary&&r.status==='qualified'&&r.salary?.maximum!=null&&r.salary.maximum<Number(filters.salary))return false;
       if(filters.search&&!`${j.title} ${j.company} ${j.location||''}`.toLowerCase().includes(filters.search.toLowerCase()))return false;
       return true;
@@ -48,7 +51,7 @@
     const savedStatuses=statuses(),history=typeof loadApplied==='function'?loadApplied():{};
     const f=filters(),rows=select(report,f,savedStatuses),pages=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,pages);
     $('remote-count').textContent=error||`${rows.length} ${f.view==='pending'?'candidates awaiting assessment or verification':f.view==='unassessed'?'unassessed jobs requiring manual review':f.view==='blocked'?'candidates blocked by missing evidence':f.view==='excluded'?'excluded / closed jobs':'reviewed US roles'} · Page ${page} of ${pages}`;
-    $('remote-updated').textContent=report.checked_at?`Collected ${new Date(report.checked_at).toLocaleString()} · Verified US-remote roles first, then newest within each group · annual base maximum $100K+ or not published.${report.fitment_policy?.source_name?' · Fit rubric: '+report.fitment_policy.source_name:''}`:'Remote collection has not published yet.';
+    $('remote-updated').textContent=report.checked_at?`Collected ${new Date(report.checked_at).toLocaleString()} · Showing the selected posting window (first found when posting date is unavailable). Verified US-remote roles first, then newest within each group · annual base maximum $100K+ or not published.${report.fitment_policy?.source_name?' · Fit rubric: '+report.fitment_policy.source_name:''}`:'Remote collection has not published yet.';
     const c=report.counts||{};
     const anyFit=$('remote-fit').querySelector('option[value=""]');if(anyFit)anyFit.textContent=f.view==='matches'?'Strong + Middle':'Any assessment';
     const p=report.processing;
