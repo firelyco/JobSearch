@@ -8,12 +8,12 @@
   "counts": {
     "found": 53,
     "eligible": 2,
-    "completed": 0,
+    "completed": 2,
     "strong": 0,
     "middle": 0,
-    "pass": 0,
+    "pass": 2,
     "waiting": 0,
-    "processing": 2,
+    "processing": 0,
     "blocked": 0,
     "excluded": 51,
     "unverified_links": 24
@@ -389,9 +389,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "fac7e7ba2e625498766ce8309951ce31d487cabb5a07c96a8d8da73a778818a1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Hiya:technical-program-manager-emea-london-327693",
@@ -565,9 +565,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "b64d8024dedff94750407d42f51610cefb4f607654a8749e68832753fd96f86a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:intercom:senior-av-engineer-london-292793",
@@ -1547,21 +1547,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-11-30T06:15:06.925422+00:00",
+  "checked_at": "2026-11-30T06:16:21.722092+00:00",
   "legacy_backlog": {
-    "assessed": 537,
+    "assessed": 539,
     "pending": 0,
     "unresolved": 74,
-    "in_progress": 2,
+    "in_progress": 0,
     "total": 613,
     "strong": 73
   },
-  "batch_id": "10fad5759a87afc7a271276f78c0e4bd56253666b265a8205c87c64ab9188557",
-  "status": "assessing",
+  "batch_id": "013da0d15e1299cc514888487f191a922e6ab9bcf1c14be0319ccee9fb0a539c",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "3fd8526b8d22fa785a8862c76577e1ed5ac98378",
-    "fit_scores.json": "f90856389014d3305ee2e84ee5ab457551071162",
-    "fit_backfill.json": "0af8628aaa7ba91ec8f7df017012963d8828f5fe",
+    "fit_scores.json": "e67652de25fa2df7c3efda1bb49a9bc2ead3c4ae",
+    "fit_backfill.json": "2fb80ca0acf477daa105c412b4ff34f31d3fa58f",
     "meta.json": "c99cb6d754c32e5db954cfbd68cbc2de0f328364"
   }
 }
