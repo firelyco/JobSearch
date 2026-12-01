@@ -7,15 +7,15 @@
   "collection_at": "2026-12-01T06:01:00.421281+00:00",
   "counts": {
     "found": 108,
-    "eligible": 56,
-    "completed": 10,
-    "strong": 1,
-    "middle": 6,
-    "pass": 3,
+    "eligible": 53,
+    "completed": 16,
+    "strong": 2,
+    "middle": 10,
+    "pass": 4,
     "waiting": 35,
-    "processing": 11,
+    "processing": 2,
     "blocked": 0,
-    "excluded": 52,
+    "excluded": 55,
     "unverified_links": 28
   },
   "members": [
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10612061/sr-technical-program-manager-ads-creative-experiences-creativex",
       "source": "amazon_jobs",
       "job_snapshot_hash": "eb40cdec6198b334786e589a65cfb16a5b5439b0a0e16b571837439a778ee121",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -58,9 +58,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10615066/principal-technical-program-manager-data-intelligence-and-applied-ai-products",
       "source": "amazon_jobs",
       "job_snapshot_hash": "bdcdc3c69365da77520172bd45051ecfebb36736f18db49a51f552b8cdfb4e7e",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -70,9 +70,9 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "713804d6b5c37ed8fbdbd12516077840112645f70994fe4640a3c24a583ad362",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "amazon_jobs:amazon:10616722",
@@ -80,9 +80,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10616722/sr-technical-program-manager",
       "source": "amazon_jobs",
       "job_snapshot_hash": "05a70f0705ac77e90a6633021e2d298084d1276d26bd11029c836079247acc00",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -664,9 +664,9 @@
       "source": "ashby",
       "job_snapshot_hash": "2fcefe0df24188354b486d853a9dc706a7b63d7a9250dc01edb9e6974e314685",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "ashby:wayve:002821a8-dd53-4737-be19-dc3270f4d39b",
@@ -1016,9 +1016,9 @@
       "source": "lever",
       "job_snapshot_hash": "6c9b82e1bc47c397a1cb29504f71ea31494e5503d83566470704b181a62f7e1c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "lever:jobgether:fb34ff0b-3661-4099-9738-3cc6cecd7253",
@@ -1027,9 +1027,9 @@
       "source": "lever",
       "job_snapshot_hash": "5435153fd9d44f3177fdb3ff56d6ad0a2409f593de7c02d8b94871541b91d851",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "lever:omnidesigntech:4d0d6b51-bbae-451f-b45b-1576d4c174f4",
@@ -1082,9 +1082,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "ece77f101a42c1ec42cbbb1907f8eeeb1dfccc324a86aafddfeeb05d3225e60a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:dell:299973",
@@ -1203,9 +1203,9 @@
       "source": "workday",
       "job_snapshot_hash": "81467c80f50c7f17fcc9348f4e5b65571dc7442449863dbb9e0ba71ef2b7bbd6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     }
   ],
   "link_ids": [
@@ -2116,21 +2116,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T06:23:43.489803+00:00",
+  "checked_at": "2026-12-01T06:24:45.586635+00:00",
   "legacy_backlog": {
-    "assessed": 519,
+    "assessed": 525,
     "pending": 60,
     "unresolved": 67,
-    "in_progress": 11,
-    "total": 657,
-    "strong": 69
+    "in_progress": 2,
+    "total": 654,
+    "strong": 70
   },
-  "batch_id": "46f4195b431098340976b617d06f11c7a4f6a5ae08a7760e2f90bf74362b7d1c",
+  "batch_id": "3d0659e8b4042737dd1b3ede29333fdcd4a7268ee5844a06c877b0e870b475b8",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "6cb1d8aa6325e23fb2aea21954fde2c0d3a0e2f6",
-    "fit_scores.json": "73282b8f72c0adcba030eecd3713e940a9e101d3",
-    "fit_backfill.json": "c7c03baa3395c806fb7ee2bf9ab829ef9ef78932",
+    "fit_scores.json": "f9f48e71f5fcce40c8d5a65aaf1e3e0f792a913c",
+    "fit_backfill.json": "2de8d193ec03472a2e6f29a52e0deb1b298aeae2",
     "meta.json": "8f9fc309be5b1fc013e719171869f3bae5b7414f"
   }
 }
