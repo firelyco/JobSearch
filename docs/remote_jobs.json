@@ -91,7 +91,6 @@
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
           "Awaiting the current approved career-fit assessment."
         ],
         "notes": [
@@ -907,12 +906,10 @@
       "last_seen_at": "2026-12-01T07:00:59.389275+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -941,13 +938,13 @@
           "source_url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5312365007",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-01T07:31:18.982110+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -1558,11 +1555,10 @@
       "last_seen_at": "2026-12-01T07:00:59.389275+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1591,13 +1587,13 @@
           "source_url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5311946007",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-01T07:31:18.982110+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -2664,13 +2660,11 @@
       "last_seen_at": "2026-12-01T07:00:59.389275+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -2691,13 +2685,13 @@
           "source_url": "https://symbotic.wd504.myworkdayjobs.com/en-US/Symbotic/job/USA-Wilmington--MA---HQ/Technical-Program-Manager_R8121",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "strong",
+        "fit_reason": "The current fitment skill supports this role; the private assessment records evidence and caveats. Base salary remains unverified from the captured employer posting.",
+        "assessment_date": "2026-12-01T07:31:18.982110+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -41635,13 +41629,11 @@
       "last_seen_at": "2026-12-01T07:00:59.389275+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -41662,13 +41654,13 @@
           "source_url": "https://symbotic.wd504.myworkdayjobs.com/en-US/Symbotic/job/USA-Wilmington--MA---HQ/Senior-Technical-Program-Manager_R8484",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "strong",
+        "fit_reason": "The current fitment skill supports this role; the private assessment records evidence and caveats. Base salary remains unverified from the captured employer posting.",
+        "assessment_date": "2026-12-01T07:31:18.982110+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -164742,10 +164734,10 @@
     }
   ],
   "counts": {
-    "excluded": 1660,
-    "assessment_pending": 377,
+    "excluded": 1661,
+    "assessment_pending": 373,
     "unassessed": 165,
-    "qualified": 566,
+    "qualified": 569,
     "closed": 12
   },
   "coverage": {
@@ -164804,20 +164796,20 @@
     "posting_checks_deferred": 83
   },
   "publication_changes": {
-    "previous_qualified": 566,
-    "current_qualified": 566,
+    "previous_qualified": 569,
+    "current_qualified": 569,
     "removed": []
   },
   "processing": {
-    "complete": 2238,
-    "waiting": 5,
+    "complete": 2242,
+    "waiting": 1,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 372,
     "unassessed": 165,
     "total": 2780,
-    "finished": 2775,
-    "percent": 99.8,
+    "finished": 2779,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-01T07:30:24.725622+00:00",
     "status": "processing",
@@ -164832,7 +164824,7 @@
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-01T07:30:50.372075+00:00",
+  "assessment_updated_at": "2026-12-01T07:32:34.687929+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
