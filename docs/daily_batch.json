@@ -7,15 +7,15 @@
   "collection_at": "2026-12-01T06:01:00.421281+00:00",
   "counts": {
     "found": 108,
-    "eligible": 53,
-    "completed": 16,
+    "eligible": 52,
+    "completed": 17,
     "strong": 2,
-    "middle": 10,
+    "middle": 11,
     "pass": 4,
     "waiting": 35,
-    "processing": 2,
+    "processing": 0,
     "blocked": 0,
-    "excluded": 55,
+    "excluded": 56,
     "unverified_links": 28
   },
   "members": [
@@ -498,9 +498,9 @@
       "url": "https://jobs.ashbyhq.com/assuredspace/aa6d1f06-3ca6-4859-a4b6-20427a22561c",
       "source": "ashby",
       "job_snapshot_hash": "58a127648d354117bb9d78fc6f198163c69f46c3c154b78953316ba48673f16c",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1159,9 +1159,9 @@
       "source": "web_discovery",
       "job_snapshot_hash": "538de6c71529ce5ae6d0c4f1f4bdd662778f1ffbd3f29fc70e3c762fb630305b",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "web_discovery:Oracle Corporation:8ffe2bdbde410891d6fa",
@@ -2116,21 +2116,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T06:24:45.586635+00:00",
+  "checked_at": "2026-12-01T06:25:47.653965+00:00",
   "legacy_backlog": {
-    "assessed": 525,
+    "assessed": 526,
     "pending": 60,
     "unresolved": 67,
-    "in_progress": 2,
-    "total": 654,
+    "in_progress": 0,
+    "total": 653,
     "strong": 70
   },
-  "batch_id": "3d0659e8b4042737dd1b3ede29333fdcd4a7268ee5844a06c877b0e870b475b8",
+  "batch_id": "f3e93c54c26e104959e3a00192c007761b836cd092a56c690fd4e709c2982339",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "6cb1d8aa6325e23fb2aea21954fde2c0d3a0e2f6",
-    "fit_scores.json": "f9f48e71f5fcce40c8d5a65aaf1e3e0f792a913c",
-    "fit_backfill.json": "2de8d193ec03472a2e6f29a52e0deb1b298aeae2",
+    "fit_scores.json": "4dbadcea51bf581c31fb3c12974e355588bf8930",
+    "fit_backfill.json": "a276384044994cf1b5a603edc679e1c2ac23c3d5",
     "meta.json": "8f9fc309be5b1fc013e719171869f3bae5b7414f"
   }
 }
