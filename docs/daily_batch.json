@@ -7,15 +7,15 @@
   "collection_at": "2026-12-01T07:00:59.389275+00:00",
   "counts": {
     "found": 122,
-    "eligible": 43,
-    "completed": 36,
+    "eligible": 42,
+    "completed": 38,
     "strong": 8,
-    "middle": 18,
+    "middle": 20,
     "pass": 10,
     "waiting": 0,
-    "processing": 5,
-    "blocked": 2,
-    "excluded": 79,
+    "processing": 0,
+    "blocked": 4,
+    "excluded": 80,
     "unverified_links": 28
   },
   "members": [
@@ -1258,8 +1258,8 @@
       "source": "workday",
       "job_snapshot_hash": "8c86d7ccad3f002c77472136da181d30819c5803d7f275edd9b0ac73275252fd",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1269,8 +1269,8 @@
       "source": "workday",
       "job_snapshot_hash": "a7d272f99dd2fab2e5de0b977373576e27f04cc69e4a20366d15812bc8488c5f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1291,9 +1291,9 @@
       "source": "workday",
       "job_snapshot_hash": "271ac4c9d95b966b6012dae4a5f873c247039b289fe4a07fa37e9d8d0c2efef6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:symbotic:/job/USA-Wilmington--MA---HQ/Technical-Program-Manager_R8121",
@@ -1302,9 +1302,9 @@
       "source": "workday",
       "job_snapshot_hash": "859db8b40a64fe566508e4206b842b8e570e79c06aef2ee9f51eb9160df88cd5",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:walmart:/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720013-1",
@@ -1356,9 +1356,9 @@
       "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
       "source": "workday",
       "job_snapshot_hash": "8e3897d14852072f7bd823bd176750abad3dac5da6c017aca0069db317111ba4",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     }
   ],
@@ -2160,21 +2160,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T07:25:14.073193+00:00",
+  "checked_at": "2026-12-01T07:25:47.441768+00:00",
   "legacy_backlog": {
-    "assessed": 544,
+    "assessed": 546,
     "pending": 0,
-    "unresolved": 69,
-    "in_progress": 5,
-    "total": 618,
+    "unresolved": 71,
+    "in_progress": 0,
+    "total": 617,
     "strong": 80
   },
-  "batch_id": "047f5c934e69b3dc21fea9988f86f6036bd7761c397f7aec3479a61260fdea98",
-  "status": "assessing",
+  "batch_id": "8598b5c8a8fda305b4b5053cb0d11c1f3da415df9b56c8b5c99b2e265828f9f5",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "d54150f0f1057d1c17972167522d5af384aa3b78",
-    "fit_scores.json": "050e660338400078338abddebf646834c49e51a1",
-    "fit_backfill.json": "fda5dde29c062fc1bc39a4466d3471caad3a407f",
+    "fit_scores.json": "36e75a58be64dff3fb6dfa04cdb023e6a879e747",
+    "fit_backfill.json": "9c1d23fa6d955a6b9f7f41d8895bd1e883fd6509",
     "meta.json": "52de1b43b8909a71d14bb23e6bacefd400bf1b02"
   }
 }
