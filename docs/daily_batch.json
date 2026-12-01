@@ -7,15 +7,15 @@
   "collection_at": "2026-12-01T06:01:00.421281+00:00",
   "counts": {
     "found": 108,
-    "eligible": 38,
+    "eligible": 37,
     "completed": 35,
     "strong": 8,
     "middle": 17,
     "pass": 10,
     "waiting": 0,
-    "processing": 1,
+    "processing": 0,
     "blocked": 2,
-    "excluded": 70,
+    "excluded": 71,
     "unverified_links": 28
   },
   "members": [
@@ -652,9 +652,9 @@
       "url": "https://jobs.ashbyhq.com/sunday/3c7d1c4e-9c91-4af7-83dd-6d548d995f6b",
       "source": "ashby",
       "job_snapshot_hash": "3857f6741d544168a352fcdcbc566644acdcf9b17d7bace3458d5e8f2618507b",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -2116,21 +2116,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T06:38:39.622541+00:00",
+  "checked_at": "2026-12-01T06:40:01.886732+00:00",
   "legacy_backlog": {
-    "assessed": 546,
+    "assessed": 549,
     "pending": 11,
     "unresolved": 69,
-    "in_progress": 11,
-    "total": 637,
-    "strong": 76
+    "in_progress": 1,
+    "total": 630,
+    "strong": 77
   },
-  "batch_id": "165bbd8e203ce4a7d622ec5ccddbb00984c02e78e1d27addd4b2ae1ddf1ad28b",
-  "status": "assessing",
+  "batch_id": "09ecd7a9277ebbea8292b73294b2c88660f2c885624d7626eee1352826861c4d",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "6cb1d8aa6325e23fb2aea21954fde2c0d3a0e2f6",
-    "fit_scores.json": "b7eca805b63d2b6a3b4ed31ea2b3f4ed25cf7d93",
-    "fit_backfill.json": "0ee2daaacf55355251ba98d9f377d8ef951d10fa",
+    "fit_scores.json": "0e1cd1c6626065ca7e6c274049bb8cf75a5077f8",
+    "fit_backfill.json": "b7900acb4bfc1a4c44e1256b20f5b9f80e8227eb",
     "meta.json": "8f9fc309be5b1fc013e719171869f3bae5b7414f"
   }
 }
