@@ -7,15 +7,15 @@
   "collection_at": "2026-12-01T06:01:00.421281+00:00",
   "counts": {
     "found": 108,
-    "eligible": 61,
-    "completed": 2,
+    "eligible": 59,
+    "completed": 3,
     "strong": 0,
-    "middle": 2,
+    "middle": 3,
     "pass": 0,
-    "waiting": 59,
-    "processing": 0,
+    "waiting": 47,
+    "processing": 9,
     "blocked": 0,
-    "excluded": 47,
+    "excluded": 49,
     "unverified_links": 28
   },
   "members": [
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10610794/senior-program-manager-capital-operations-goes-team-goss-infrastructure-pmo-goes-team-goss-infrastructure-pmo",
       "source": "amazon_jobs",
       "job_snapshot_hash": "9c434b8b06721f046739ce1938f9f1ed5408a055f06bc987b503e20d9c54e7bd",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -92,7 +92,7 @@
       "source": "apple",
       "job_snapshot_hash": "43bdb4876b17691f02e5b0e54ff3336a645048ea2674ffbca625c44ba36f3016",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -103,7 +103,7 @@
       "source": "apple",
       "job_snapshot_hash": "35c54cdb8cda8abf09699599f577f99b8707507ea0dce3e89dcc52a55f204db8",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -378,7 +378,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "524d821691d5cf37fe4e0c81d9a546be7837c9f917949fc4a53fefd2c0c64f35",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -389,7 +389,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "bed1fe74b8f3cab005aaea1ea9ae504375a824c5dd6b80e1a28a765e10dc6d0d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,7 +543,7 @@
       "source": "ashby",
       "job_snapshot_hash": "7009c4690cfeff6fd27859d42986fead02dc1bc37066c0d9a61933aae5f8946f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -642,7 +642,7 @@
       "source": "ashby",
       "job_snapshot_hash": "bdc86b8a2abb123173c2cec088eb0d400b023def6d231baf21dfe600302d5e7a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -763,7 +763,7 @@
       "source": "google",
       "job_snapshot_hash": "891d7d0c77894f2a6c550688f2a771665c0adca68e59e0eb6bfd66b3bb07bf87",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -785,7 +785,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "528c4c9bd58909b806b4cbe9b4f560601a564a9ea81d6c6d55b9b4432f7669b1",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -807,7 +807,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "504d33e8606e6dbc439d46a4c479fb1649bddc74647a0b53b78c7b323d078880",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -993,9 +993,9 @@
       "url": "https://jobs.lever.co/bounteous/536a0326-dd33-4594-8290-a43c6bb14b48",
       "source": "lever",
       "job_snapshot_hash": "935b8216e0405f6251575bf42df123f363498090a4d70e780021a4d14345850f",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1071,9 +1071,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "3bd34a09676f6b0e70a1b308c443a6ef97068543b3133c5d1e922f75e5edb5e6",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557096759",
@@ -2116,21 +2116,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T06:20:34.471848+00:00",
+  "checked_at": "2026-12-01T06:21:34.388249+00:00",
   "legacy_backlog": {
-    "assessed": 510,
-    "pending": 85,
+    "assessed": 512,
+    "pending": 72,
     "unresolved": 67,
-    "in_progress": 0,
-    "total": 662,
-    "strong": 67
+    "in_progress": 9,
+    "total": 660,
+    "strong": 68
   },
-  "batch_id": "67138739f25c4d4d02970ba694f138b9a5d17889caa2c15d0d473fc9283ffd01",
+  "batch_id": "1de674110bbc620592d6d0609876549a742a4013c6fb1b712fe8a2fbf30e0e0c",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "6cb1d8aa6325e23fb2aea21954fde2c0d3a0e2f6",
-    "fit_scores.json": "4b6e872536760c082f0b831479bd0ad31c2a05b6",
-    "fit_backfill.json": "3c67a24e507fda5b869451c7ef24dc873162e714",
+    "fit_scores.json": "42949581d729b3cd36a2596a6f50e87363b7feee",
+    "fit_backfill.json": "438e9b961a839f9b0939cebeff4a4d363411a479",
     "meta.json": "8f9fc309be5b1fc013e719171869f3bae5b7414f"
   }
 }
