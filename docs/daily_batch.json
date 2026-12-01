@@ -8,12 +8,12 @@
   "counts": {
     "found": 108,
     "eligible": 47,
-    "completed": 23,
-    "strong": 3,
+    "completed": 24,
+    "strong": 4,
     "middle": 14,
     "pass": 6,
-    "waiting": 23,
-    "processing": 1,
+    "waiting": 13,
+    "processing": 10,
     "blocked": 0,
     "excluded": 61,
     "unverified_links": 28
@@ -521,9 +521,9 @@
       "source": "ashby",
       "job_snapshot_hash": "5c20ddc9ebde13c2f53470e2714f04b4877006010c2533f8d3452bc6721eaa1e",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "ashby:bedrock-robotics:e818c514-58d0-4e67-8e6b-a4c6e062f201",
@@ -609,7 +609,7 @@
       "source": "ashby",
       "job_snapshot_hash": "88961e37a186cf3a5b0114a78416f8963b8c36cd26c0be65dd907273064b9b35",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -752,7 +752,7 @@
       "source": "ashby",
       "job_snapshot_hash": "bb26c96d1150190754f3d28ea832488ecb64daccf43bddd144015e5201b1e92c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -884,7 +884,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "8ee10a49b337c558d13cf6ac985ec90da0490f377a48cd9124f2185b2a35fb67",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -906,7 +906,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "74f3bade4defdd7996ad4f3c5b399b4890c60d6f168a01281962357562ad20ef",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -928,7 +928,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "0417fae1c78aa419ced84b825fe0546a059b6224946564be31a63374062e26d7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -983,7 +983,7 @@
       "source": "lever",
       "job_snapshot_hash": "bd5e830f29abf904f635af846508f030bade6bdfbd3236feacca0242e0fcd95e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1126,7 +1126,7 @@
       "source": "web_discovery",
       "job_snapshot_hash": "f4064de6f96356e811e9c5fd4482b1e85f207d1842941e6bbd4257fe74e4e7b7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1137,7 +1137,7 @@
       "source": "web_discovery",
       "job_snapshot_hash": "e5ecc33d4ee283f1e651ba12dcb61f40d2580d704d96a4992243f77d95cf5052",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1181,7 +1181,7 @@
       "source": "web_discovery",
       "job_snapshot_hash": "6b5219fa007d6bc360738325727a7bd6df01d371fbcdcdd5041c3cf8a6be6142",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -2116,21 +2116,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-01T06:27:58.438829+00:00",
+  "checked_at": "2026-12-01T06:28:58.447588+00:00",
   "legacy_backlog": {
-    "assessed": 532,
-    "pending": 48,
+    "assessed": 533,
+    "pending": 38,
     "unresolved": 67,
-    "in_progress": 1,
+    "in_progress": 10,
     "total": 648,
-    "strong": 71
+    "strong": 72
   },
-  "batch_id": "896d063f7a5b7812400415539c55930d1a65d70fa5aa7e48448fb046cecb0571",
+  "batch_id": "40d13723ef7b85cf931613e5f653c5a551c92e481dd87e1ba19cb1314fd3931d",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "6cb1d8aa6325e23fb2aea21954fde2c0d3a0e2f6",
-    "fit_scores.json": "7df1dda8b6a6ccfc8f1e724e556a34890ea130fb",
-    "fit_backfill.json": "b153007ec5b8b902da49f4f9572f42c6a61de038",
+    "fit_scores.json": "ab0da74639d1b9e689489352d98cb23cc201b262",
+    "fit_backfill.json": "a91a847c913a1bbf2d16796d6561fb204c7cf40c",
     "meta.json": "8f9fc309be5b1fc013e719171869f3bae5b7414f"
   }
 }
