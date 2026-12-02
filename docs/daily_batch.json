@@ -12,9 +12,9 @@
     "strong": 0,
     "middle": 4,
     "pass": 2,
-    "waiting": 26,
-    "processing": 3,
-    "blocked": 0,
+    "waiting": 17,
+    "processing": 11,
+    "blocked": 1,
     "excluded": 42,
     "unverified_links": 28
   },
@@ -59,7 +59,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "dbd5a981221de23f06f01c2bcac9c8308b654a5fbce2d8d26ee9b988e76d5412",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -81,7 +81,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "4ba34ba9e65d0fb03a86fbb98b1da00ead8fed540411f8857cffbf4edf744ac9",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -125,7 +125,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "1d519535af474f88cf9757c1b537ef1701cd2612f2e57e2fe3cb65842d7e7cba",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "google",
       "job_snapshot_hash": "3e8a4c3cd61985174589019b746a7fecaacdda67749828d5872091d7b3bea8ff",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -587,8 +587,8 @@
       "source": "greenhouse",
       "job_snapshot_hash": "cc8714e1be7ccd5c372b68b329d7282285f52dba273cbf72b769922967801c30",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -642,7 +642,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "d31eac39924c49d98c0b72ace913851eeab469acbc8e2f7f799e5fb1a13ca3cb",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -653,7 +653,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "33345cab4a09e86b4575c3be07d1233f972b4fbc7ab02922524a7a622739a0b2",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -675,7 +675,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "fe2757f792eb1e79bde43e732cc63365fd42e72dd6bec1b0529b0388cb4e9413",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -686,7 +686,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "7d18048cf48d9fe64c68542789063eef7a6d5edf0cfce70a7b1162796a3002a3",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -697,7 +697,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "23575ea0b59de83db8d70553cd1948b1f01bb0280853888a3786221e9a534151",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1720,21 +1720,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T06:27:51.349819+00:00",
+  "checked_at": "2026-12-02T06:28:51.799335+00:00",
   "legacy_backlog": {
     "assessed": 539,
-    "pending": 48,
-    "unresolved": 67,
-    "in_progress": 3,
+    "pending": 39,
+    "unresolved": 68,
+    "in_progress": 11,
     "total": 657,
     "strong": 78
   },
-  "batch_id": "ba3b67a6aa02b34cb0b6e7d754e5fc28a76dcde6e76a6c9b66d953f2baaf318f",
+  "batch_id": "53b9e8a4cab71e553f7241e114fdcce4ae93600e1ee7b222de54063056022c8d",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "616cf746baa7f1291d45694a93c1548c07805d3b",
-    "fit_scores.json": "8633975cb9c9ec315f07f24b2891971a883fc013",
-    "fit_backfill.json": "d505148de60c37ac271ccdb207b84ce2b6e9a6b8",
+    "fit_scores.json": "9ae6620ebaf227813092fd38badd4b671d572c46",
+    "fit_backfill.json": "8ff07b3f64db02667a84525afb7329e86e1c0e70",
     "meta.json": "6b40053ddc6014581f0e19ca57ef3ec16743e102"
   }
 }
