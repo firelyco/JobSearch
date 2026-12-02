@@ -2852,12 +2852,12 @@
     ],
     "started_at": "2026-12-02T06:45:45.258084+00:00"
   },
-  "updated_at": "2026-12-02T06:49:10.329444+00:00",
+  "updated_at": "2026-12-02T06:49:53.927231+00:00",
   "throughput": {
-    "attempted": 1,
-    "completed": 1,
-    "seconds": 74.81,
-    "completed_per_minute": 0.8,
+    "attempted": 59,
+    "completed": 52,
+    "seconds": 235.67,
+    "completed_per_minute": 13.24,
     "workers": 24,
     "scheduling": "rolling",
     "verification_checked": 0
@@ -14070,9 +14070,10 @@
       "job_snapshot_hash": "6fe34b0b8edd2fd7e287adce03b6e6a995dcfdff83db31131bc86c4f19178824",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-02T06:47:19.058960+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "oracle_cloud:oracle:352287": {
       "snapshot": "f33f76cb90c534bd7b0dee6b91e7854c9df5d4c2b1a416c7a1e4f2267626c47f",

@@ -2652,7 +2652,7 @@
       "last_seen_at": "2026-12-02T06:00:59.544029+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Awaiting the current approved career-fit assessment."
@@ -2690,7 +2690,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -168215,11 +168215,10 @@
     }
   ],
   "counts": {
-    "assessment_pending": 385,
+    "assessment_pending": 386,
     "excluded": 1689,
     "qualified": 591,
     "unassessed": 167,
-    "processing": 1,
     "closed": 13
   },
   "coverage": {
@@ -168284,8 +168283,8 @@
   },
   "processing": {
     "complete": 2293,
-    "waiting": 6,
-    "processing": 1,
+    "waiting": 7,
+    "processing": 0,
     "blocked": 0,
     "outside_scope": 379,
     "unassessed": 167,
@@ -168296,17 +168295,17 @@
     "started_at": "2026-12-02T06:45:45.258084+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 1,
-      "completed": 1,
-      "seconds": 74.81,
-      "completed_per_minute": 0.8,
+      "attempted": 59,
+      "completed": 52,
+      "seconds": 235.67,
+      "completed_per_minute": 13.24,
       "workers": 24,
       "scheduling": "rolling",
       "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-02T06:49:10.329444+00:00",
+  "assessment_updated_at": "2026-12-02T06:49:53.927231+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
