@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T06:51:07.097026+00:00",
   "counts": {
     "found": 80,
-    "eligible": 19,
+    "eligible": 18,
     "completed": 14,
     "strong": 1,
     "middle": 10,
     "pass": 3,
     "waiting": 0,
-    "processing": 1,
+    "processing": 0,
     "blocked": 4,
-    "excluded": 61,
+    "excluded": 62,
     "unverified_links": 28
   },
   "members": [
@@ -586,9 +586,9 @@
       "url": "https://job-boards.greenhouse.io/lilasciences/jobs/4414551009",
       "source": "greenhouse",
       "job_snapshot_hash": "6b5da0de7b87cf140d2ab6648999425a8ccb92db2c032ef978d1387a97828272",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1798,21 +1798,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T07:19:27.424001+00:00",
+  "checked_at": "2026-12-02T07:19:50.782019+00:00",
   "legacy_backlog": {
     "assessed": 556,
     "pending": 0,
     "unresolved": 73,
-    "in_progress": 1,
-    "total": 630,
+    "in_progress": 0,
+    "total": 629,
     "strong": 81
   },
-  "batch_id": "7ce32be10f46dbff522a77e8cc4f447f83db3b9c4eb314d0c9592c51907d8087",
-  "status": "assessing",
+  "batch_id": "a37af30fc99276bf008b13820b18e6a1302f66e12519b69e85a03d467a6aeec7",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "4da5f6635e41398205218f3327ac9283d44d59a9",
-    "fit_scores.json": "2f7fb29bf369a3e1b039c1af24f9ed60782a527e",
-    "fit_backfill.json": "7a2d5ce7d954f3b3333298e9edba809a99307ef6",
+    "fit_scores.json": "e1d17d587e57a96532fa2af39eb085059929e39a",
+    "fit_backfill.json": "78b62296bcb27b6b769a5026eb4427698a95b2e6",
     "meta.json": "d660a10795661cee49dbe7514e895abf16a5de63"
   }
 }
