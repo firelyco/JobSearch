@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-02T06:00:59.544029+00:00",
+  "checked_at": "2026-12-02T06:51:07.097026+00:00",
   "connection": {
     "source": "linkedin_email",
     "label": "LinkedIn job-alert emails",
     "status": "partial",
     "jobs": 1498,
-    "messages_checked": 15,
-    "alerts_with_jobs": 12,
-    "job_references_found": 63,
+    "messages_checked": 0,
+    "alerts_with_jobs": 0,
+    "job_references_found": 0,
     "failed_messages": 2,
-    "alerts_without_job_links": 1,
+    "alerts_without_job_links": 0,
     "messages_deferred": 0,
     "unresolved_alert_messages": 28,
     "lookback_days": 14,
@@ -21,8 +21,8 @@
   "last_success_at": null,
   "scope": "One-time 14-day catch-up, then new unprocessed LinkedIn emails during the daily job search. Collected references are retained; this does not verify all LinkedIn or in-app listings.",
   "counts": {
-    "possible_match": 273,
-    "missing": 1225
+    "possible_match": 285,
+    "missing": 1213
   },
   "rows": [
     {
@@ -1186,6 +1186,36 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-25T13:57:43+00:00",
       "last_alert_at": "2026-12-01T19:57:42+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4434066724",
+      "url": "https://www.linkedin.com/jobs/view/4434066724",
+      "title": "Portfolio Leader (Manager/Director Levels)",
+      "company": "Salesforce",
+      "location": "New York, United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T23:57:43+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4434069443",
+      "url": "https://www.linkedin.com/jobs/view/4434069443",
+      "title": "Portfolio Leader (Manager/Director Levels)",
+      "company": "Salesforce",
+      "location": "Washington, DC (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T23:57:43+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
       "collection": "missing",
       "assessment": "not_assessed",
       "verdicts": [],
@@ -2730,6 +2760,21 @@
       "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
+      "linkedin_id": "4453380201",
+      "url": "https://www.linkedin.com/jobs/view/4453380201",
+      "title": "",
+      "company": "",
+      "location": "",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T23:54:41+00:00",
+      "last_alert_at": "2026-12-01T23:54:41+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
       "linkedin_id": "4453487184",
       "url": "https://www.linkedin.com/jobs/view/4453487184",
       "title": "VP, TPM",
@@ -2859,23 +2904,23 @@
       "first_alert_at": "2026-10-26T03:57:42+00:00",
       "last_alert_at": "2026-11-16T01:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
+      "assessment": "reassessment_pending",
       "verdicts": [
         "Middle"
       ],
       "matches": [
         {
-          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "title": "Distinguished, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "workday:walmart:/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
           "title": "Distinguished, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
+          "title": "Distinguished, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
           "assessment_date_eligible": true
         }
       ],
@@ -3716,19 +3761,11 @@
       "employer_urls": [],
       "first_alert_at": "2026-10-18T16:20:42+00:00",
       "last_alert_at": "2026-10-18T16:20:42+00:00",
-      "collection": "possible_match",
-      "assessment": "outside_date_scope",
+      "collection": "missing",
+      "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [
-        {
-          "key": "greenhouse:stratolaunch:5415507008",
-          "title": "Sr. Director, Program Management",
-          "company": "stratolaunch",
-          "url": "https://job-boards.greenhouse.io/stratolaunch/jobs/5415507008",
-          "assessment_date_eligible": false
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
       "linkedin_id": "4461823405",
@@ -4949,10 +4986,45 @@
       ],
       "matches": [
         {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "assessment_date_eligible": true
+        },
+        {
           "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
           "assessment_date_eligible": true
         },
         {
@@ -4981,41 +5053,6 @@
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
           "assessment_date_eligible": true
         }
       ],
@@ -5061,6 +5098,13 @@
           "company": "oracle",
           "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/346093",
           "assessment_date_eligible": true
+        },
+        {
+          "key": "web_discovery:Oracle Corporation:8ffe2bdbde410891d6fa",
+          "title": "Lead Principal Program Manager",
+          "company": "Oracle Corporation",
+          "url": "https://jobs.hiringourheroes.org/jobs/605819638-lead-principal-program-manager",
+          "assessment_date_eligible": false
         }
       ],
       "reason": "Title/company similarity is not proof of the same requisition."
@@ -5081,10 +5125,45 @@
       ],
       "matches": [
         {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "assessment_date_eligible": true
+        },
+        {
           "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
           "assessment_date_eligible": true
         },
         {
@@ -5113,41 +5192,6 @@
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
           "assessment_date_eligible": true
         }
       ],
@@ -5754,11 +5798,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-29T17:57:43+00:00",
       "last_alert_at": "2026-11-29T17:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:BlackRock:cee96bf48e7ec3a79491",
+          "title": "Aladdin Product Management Whole Portfolio technology Team, Director",
+          "company": "BlackRock",
+          "url": "https://careers.blackrock.com/job/new-york/aladdin-product-management-whole-portfolio-technology-team-director/45831/101097086304",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4472056050",
@@ -8204,23 +8258,23 @@
       "first_alert_at": "2026-11-30T15:57:42+00:00",
       "last_alert_at": "2026-12-01T03:57:41+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
+      "assessment": "reassessment_pending",
       "verdicts": [
         "Middle"
       ],
       "matches": [
         {
-          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "title": "Distinguished, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "workday:walmart:/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
           "title": "Distinguished, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
+          "title": "Distinguished, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
           "assessment_date_eligible": true
         }
       ],
@@ -9583,8 +9637,10 @@
       "first_alert_at": "2026-10-16T21:57:42+00:00",
       "last_alert_at": "2026-10-16T21:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5453548008",
@@ -10542,11 +10598,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-06T21:57:43+00:00",
       "last_alert_at": "2026-11-06T21:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Intuit:45cfec2034a1a17db5d7",
+          "title": "Principal Technical Program Manager - Consumer Group",
+          "company": "Intuit",
+          "url": "https://jobs.intuit.com/job/san-diego/principal-technical-program-manager-consumer-group/27595/101955844160?glat=32.71391&glon=-117.16059",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4479768488",
@@ -10557,11 +10623,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-10-16T01:57:43+00:00",
       "last_alert_at": "2026-11-27T19:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Intuit:45cfec2034a1a17db5d7",
+          "title": "Principal Technical Program Manager - Consumer Group",
+          "company": "Intuit",
+          "url": "https://jobs.intuit.com/job/san-diego/principal-technical-program-manager-consumer-group/27595/101955844160?glat=32.71391&glon=-117.16059",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4479776199",
@@ -11332,23 +11408,23 @@
       "first_alert_at": "2026-10-25T03:57:43+00:00",
       "last_alert_at": "2026-10-25T03:57:43+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
+      "assessment": "reassessment_pending",
       "verdicts": [
         "Middle"
       ],
       "matches": [
         {
-          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "title": "Distinguished, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "workday:walmart:/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
           "title": "Distinguished, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Upstream-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2645661",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
+          "title": "Distinguished, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/Bentonville-AR/Distinguished--Technical-Program-Manager_R-2591170",
           "assessment_date_eligible": true
         }
       ],
@@ -12134,8 +12210,10 @@
       "first_alert_at": "2026-10-22T15:57:42+00:00",
       "last_alert_at": "2026-10-22T15:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5460216008",
@@ -12172,8 +12250,10 @@
       "first_alert_at": "2026-10-22T15:57:42+00:00",
       "last_alert_at": "2026-10-22T15:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5460216008",
@@ -14848,11 +14928,19 @@
       "employer_urls": [],
       "first_alert_at": "2026-10-27T23:57:42+00:00",
       "last_alert_at": "2026-10-27T23:57:42+00:00",
-      "collection": "missing",
+      "collection": "possible_match",
       "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "matches": [
+        {
+          "key": "workday:cisco:/job/Milpitas-California-US/Business-Operations-Manager_2028016-1",
+          "title": "Business Operations Manager",
+          "company": "cisco",
+          "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Milpitas-California-US/Business-Operations-Manager_2028016-1",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4483593623",
@@ -15464,8 +15552,10 @@
       "first_alert_at": "2026-10-28T17:57:53+00:00",
       "last_alert_at": "2026-11-27T17:52:55+00:00",
       "collection": "possible_match",
-      "assessment": "not_assessed",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
       "matches": [
         {
           "key": "workday:symbotic:/job/USA-Wilmington--MA---HQ/Senior-Technical-Portfolio-Manager_R8351",
@@ -16385,6 +16475,13 @@
           "company": "oracle",
           "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/346093",
           "assessment_date_eligible": true
+        },
+        {
+          "key": "web_discovery:Oracle Corporation:8ffe2bdbde410891d6fa",
+          "title": "Lead Principal Program Manager",
+          "company": "Oracle Corporation",
+          "url": "https://jobs.hiringourheroes.org/jobs/605819638-lead-principal-program-manager",
+          "assessment_date_eligible": false
         }
       ],
       "reason": "Title/company similarity is not proof of the same requisition."
@@ -16837,11 +16934,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-05T03:57:43+00:00",
       "last_alert_at": "2026-11-05T03:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4485065234",
@@ -18774,6 +18881,31 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
+      "linkedin_id": "4486515862",
+      "url": "https://www.linkedin.com/jobs/view/4486515862",
+      "title": "Senior Technical Program Manager",
+      "company": "Human Interest",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T13:57:43+00:00",
+      "last_alert_at": "2026-12-01T13:57:43+00:00",
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
+      "matches": [
+        {
+          "key": "greenhouse:humaninterest:8237089",
+          "title": "Senior Technical Program Manager",
+          "company": "humaninterest",
+          "url": "https://job-boards.greenhouse.io/humaninterest/jobs/8237089",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
+    },
+    {
       "linkedin_id": "4486536795",
       "url": "https://www.linkedin.com/jobs/view/4486536795",
       "title": "Director, Services Innovation & Special Projects",
@@ -19144,11 +19276,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-08T01:57:42+00:00",
       "last_alert_at": "2026-11-08T01:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4486622297",
@@ -19190,6 +19332,13 @@
           "company": "oracle",
           "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/346093",
           "assessment_date_eligible": true
+        },
+        {
+          "key": "web_discovery:Oracle Corporation:8ffe2bdbde410891d6fa",
+          "title": "Lead Principal Program Manager",
+          "company": "Oracle Corporation",
+          "url": "https://jobs.hiringourheroes.org/jobs/605819638-lead-principal-program-manager",
+          "assessment_date_eligible": false
         }
       ],
       "reason": "Title/company similarity is not proof of the same requisition."
@@ -19263,11 +19412,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-08T13:57:42+00:00",
       "last_alert_at": "2026-11-08T13:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4486681334",
@@ -20028,11 +20187,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-09T21:57:41+00:00",
       "last_alert_at": "2026-11-10T01:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4487130434",
@@ -20367,13 +20536,15 @@
       "first_alert_at": "2026-11-29T15:57:42+00:00",
       "last_alert_at": "2026-11-29T15:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "not_assessed",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
       "matches": [
         {
-          "key": "ashby:valon:bc171673-83fb-4f07-8943-7cee6934067a",
+          "key": "ashby:Valon:bc171673-83fb-4f07-8943-7cee6934067a",
           "title": "Technical Program Manager",
-          "company": "valon",
+          "company": "Valon",
           "url": "https://jobs.ashbyhq.com/Valon/bc171673-83fb-4f07-8943-7cee6934067a",
           "assessment_date_eligible": true
         }
@@ -22445,8 +22616,10 @@
       "first_alert_at": "2026-11-13T23:54:43+00:00",
       "last_alert_at": "2026-11-13T23:54:43+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5479135008",
@@ -22777,11 +22950,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-15T19:57:41+00:00",
       "last_alert_at": "2026-11-16T01:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4489395982",
@@ -22807,11 +22990,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-16T23:54:42+00:00",
       "last_alert_at": "2026-11-16T23:54:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4489406607",
@@ -23919,11 +24112,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-17T23:57:44+00:00",
       "last_alert_at": "2026-11-17T23:57:44+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4490205516",
@@ -24486,10 +24689,45 @@
       ],
       "matches": [
         {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "assessment_date_eligible": true
+        },
+        {
           "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
           "assessment_date_eligible": true
         },
         {
@@ -24518,41 +24756,6 @@
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
           "assessment_date_eligible": true
         }
       ],
@@ -24895,8 +25098,10 @@
       "first_alert_at": "2026-11-17T15:57:43+00:00",
       "last_alert_at": "2026-11-18T05:57:41+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5482207008",
@@ -24933,8 +25138,10 @@
       "first_alert_at": "2026-11-17T15:57:43+00:00",
       "last_alert_at": "2026-11-18T05:57:41+00:00",
       "collection": "possible_match",
-      "assessment": "reassessment_pending",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
       "matches": [
         {
           "key": "greenhouse:anthropic:5482207008",
@@ -25658,17 +25865,17 @@
       ],
       "matches": [
         {
-          "key": "greenhouse:apptronik:6264796004",
-          "title": "Staff Technical Program Manager, Physical AI",
-          "company": "apptronik",
-          "url": "https://boards.greenhouse.io/apptronik/jobs/6264796004?gh_jid=6264796004",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "greenhouse:apptronik:6264814004",
           "title": "Staff Technical Program Manager, Physical AI",
           "company": "apptronik",
           "url": "https://boards.greenhouse.io/apptronik/jobs/6264814004?gh_jid=6264814004",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "greenhouse:apptronik:6264796004",
+          "title": "Staff Technical Program Manager, Physical AI",
+          "company": "apptronik",
+          "url": "https://boards.greenhouse.io/apptronik/jobs/6264796004?gh_jid=6264796004",
           "assessment_date_eligible": true
         }
       ],
@@ -25773,6 +25980,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-20T15:57:41+00:00",
       "last_alert_at": "2026-11-21T01:57:41+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4491719082",
+      "url": "https://www.linkedin.com/jobs/view/4491719082",
+      "title": "Director, Strategic PMO (Enterprise Technology)",
+      "company": "Procore Technologies",
+      "location": "Alaska, United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T21:57:41+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
       "collection": "missing",
       "assessment": "not_assessed",
       "verdicts": [],
@@ -26289,11 +26511,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-22T13:57:41+00:00",
       "last_alert_at": "2026-11-22T13:57:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4492338651",
@@ -26791,10 +27023,45 @@
       ],
       "matches": [
         {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "assessment_date_eligible": true
+        },
+        {
           "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
           "assessment_date_eligible": true
         },
         {
@@ -26823,41 +27090,6 @@
           "title": "(USA) Principal, Technical Program Manager",
           "company": "walmart",
           "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
           "assessment_date_eligible": true
         }
       ],
@@ -27726,17 +27958,17 @@
       ],
       "matches": [
         {
-          "key": "greenhouse:instacart:8412533",
-          "title": "Director, Technical Program Management",
-          "company": "instacart",
-          "url": "https://instacart.careers/job/?gh_jid=8412533",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "greenhouse:instacart:8412535",
           "title": "Director, Technical Program Management",
           "company": "instacart",
           "url": "https://instacart.careers/job/?gh_jid=8412535",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "greenhouse:instacart:8412533",
+          "title": "Director, Technical Program Management",
+          "company": "instacart",
+          "url": "https://instacart.careers/job/?gh_jid=8412533",
           "assessment_date_eligible": true
         }
       ],
@@ -27986,11 +28218,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-30T17:57:41+00:00",
       "last_alert_at": "2026-11-30T17:57:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Pass"
+      ],
+      "matches": [
+        {
+          "key": "web_discovery:Applied Materials:ccd0c0f1e803ac7eae2c",
+          "title": "Technical Project/Program Management Director - Advanced Packaging",
+          "company": "Applied Materials",
+          "url": "https://jobs.appliedmaterials.com/job/santa-clara/technical-project-program-management-director-advanced-packaging/95/96023031760",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4494312102",
@@ -28167,6 +28409,179 @@
       "verdicts": [],
       "matches": [],
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494516862",
+      "url": "https://www.linkedin.com/jobs/view/4494516862",
+      "title": "Head of Strategy & Business Operations",
+      "company": "Ladders",
+      "location": "Mountain View, CA (On-site)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T15:57:43+00:00",
+      "last_alert_at": "2026-12-01T15:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494524601",
+      "url": "https://www.linkedin.com/jobs/view/4494524601",
+      "title": "Director, Technical Program Management",
+      "company": "Ladders",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T21:57:41+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494538126",
+      "url": "https://www.linkedin.com/jobs/view/4494538126",
+      "title": "(USA) Principal, Technical Program Manager",
+      "company": "Ladders",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T13:57:43+00:00",
+      "last_alert_at": "2026-12-01T13:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494572829",
+      "url": "https://www.linkedin.com/jobs/view/4494572829",
+      "title": "(USA) Principal, Technical Program Manager",
+      "company": "Walmart",
+      "location": "Bellevue, WA (On-site)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T13:57:43+00:00",
+      "last_alert_at": "2026-12-01T13:57:43+00:00",
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
+      "matches": [
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720013-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720013-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720029-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720029-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720037-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720037-1",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
+          "title": "(USA) Principal, Technical Program Manager",
+          "company": "walmart",
+          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
+    },
+    {
+      "linkedin_id": "4494595336",
+      "url": "https://www.linkedin.com/jobs/view/4494595336",
+      "title": "Sr, Director - Technical Project / Program Management",
+      "company": "Applied Materials",
+      "location": "Santa Clara, CA",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T13:57:43+00:00",
+      "last_alert_at": "2026-12-01T13:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494598225",
+      "url": "https://www.linkedin.com/jobs/view/4494598225",
+      "title": "Director, Technical Program Management",
+      "company": "Oracle",
+      "location": "Seattle, WA",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T13:57:43+00:00",
+      "last_alert_at": "2026-12-01T13:57:43+00:00",
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
+      "matches": [
+        {
+          "key": "oracle_cloud:oracle:350788",
+          "title": "Director, Technical Program Management",
+          "company": "oracle",
+          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/350788",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4494632837",
@@ -28352,6 +28767,31 @@
       "verdicts": [],
       "matches": [],
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4494804042",
+      "url": "https://www.linkedin.com/jobs/view/4494804042",
+      "title": "Director, Technical Program Management",
+      "company": "Oracle",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T21:57:41+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
+      "matches": [
+        {
+          "key": "oracle_cloud:oracle:350788",
+          "title": "Director, Technical Program Management",
+          "company": "oracle",
+          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/350788",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4494900492",
@@ -28943,6 +29383,21 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
+      "linkedin_id": "4495977281",
+      "url": "https://www.linkedin.com/jobs/view/4495977281",
+      "title": "Director \u2013 North America",
+      "company": "Citisoft",
+      "location": "Boston, MA",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T17:57:43+00:00",
+      "last_alert_at": "2026-12-01T19:57:42+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
       "linkedin_id": "4496046427",
       "url": "https://www.linkedin.com/jobs/view/4496046427",
       "title": "Jobs similar to Technical Program Manager - Embedded Software",
@@ -29063,6 +29518,119 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
+      "linkedin_id": "4496202013",
+      "url": "https://www.linkedin.com/jobs/view/4496202013",
+      "title": "Workforce Strategy Lead, Core Strategy and Operations",
+      "company": "Google",
+      "location": "San Jose, CA (On-site)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T15:57:43+00:00",
+      "last_alert_at": "2026-12-01T15:57:43+00:00",
+      "collection": "possible_match",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [
+        {
+          "key": "google:google:96234584819016390",
+          "title": "Workforce Strategy Lead, Core Strategy and Operations",
+          "company": "google",
+          "url": "https://www.google.com/about/careers/applications/jobs/results/96234584819016390",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
+    },
+    {
+      "linkedin_id": "4496230005",
+      "url": "https://www.linkedin.com/jobs/view/4496230005",
+      "title": "Strategy Lead",
+      "company": "Wing",
+      "location": "Palo Alto, CA (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T15:57:43+00:00",
+      "last_alert_at": "2026-12-01T15:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4496236778",
+      "url": "https://www.linkedin.com/jobs/view/4496236778",
+      "title": "Sr. Director/Executive Director, Program Leader",
+      "company": "Climb Bio",
+      "location": "Wellesley, MA (Hybrid)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T17:57:43+00:00",
+      "last_alert_at": "2026-12-01T19:57:42+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4496252203",
+      "url": "https://www.linkedin.com/jobs/view/4496252203",
+      "title": "Associate Director/Director, Program Manager, CLYM116",
+      "company": "Climb Bio",
+      "location": "Wellesley, MA (Hybrid)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T17:57:43+00:00",
+      "last_alert_at": "2026-12-01T17:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4496262372",
+      "url": "https://www.linkedin.com/jobs/view/4496262372",
+      "title": "Senior Principal, Program Management",
+      "company": "Pearson",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T23:54:41+00:00",
+      "last_alert_at": "2026-12-01T23:54:41+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4496267038",
+      "url": "https://www.linkedin.com/jobs/view/4496267038",
+      "title": "Senior Principal, Program Management",
+      "company": "Pearson",
+      "location": "Boston, MA",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T17:57:43+00:00",
+      "last_alert_at": "2026-12-01T23:54:41+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
+      "linkedin_id": "4496273164",
+      "url": "https://www.linkedin.com/jobs/view/4496273164",
+      "title": "Chief of Staff",
+      "company": "Flam",
+      "location": "San Francisco Bay Area (On-site)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T15:57:43+00:00",
+      "last_alert_at": "2026-12-01T15:57:43+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
       "linkedin_id": "4496307229",
       "url": "https://www.linkedin.com/jobs/view/4496307229",
       "title": "Vice President, Transformation Program Delivery",
@@ -29108,6 +29676,21 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
+      "linkedin_id": "4496347887",
+      "url": "https://www.linkedin.com/jobs/view/4496347887",
+      "title": "PMO Leader - Healthcare/SaaS ($175K)",
+      "company": "Confidential",
+      "location": "United States (Remote)",
+      "employer_urls": [],
+      "first_alert_at": "2026-12-01T21:57:41+00:00",
+      "last_alert_at": "2026-12-01T21:57:41+00:00",
+      "collection": "missing",
+      "assessment": "not_assessed",
+      "verdicts": [],
+      "matches": [],
+      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+    },
+    {
       "linkedin_id": "4496375997",
       "url": "https://www.linkedin.com/jobs/view/4496375997",
       "title": "Technical Program Manager",
@@ -29138,212 +29721,14 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
-      "linkedin_id": "4494538126",
-      "url": "https://www.linkedin.com/jobs/view/4494538126",
-      "title": "(USA) Principal, Technical Program Manager",
-      "company": "Ladders",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T13:57:43+00:00",
-      "last_alert_at": "2026-12-01T13:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4486515862",
-      "url": "https://www.linkedin.com/jobs/view/4486515862",
-      "title": "Senior Technical Program Manager",
-      "company": "Human Interest",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T13:57:43+00:00",
-      "last_alert_at": "2026-12-01T13:57:43+00:00",
-      "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
-      "matches": [
-        {
-          "key": "greenhouse:humaninterest:8237089",
-          "title": "Senior Technical Program Manager",
-          "company": "humaninterest",
-          "url": "https://job-boards.greenhouse.io/humaninterest/jobs/8237089",
-          "assessment_date_eligible": true
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
-    },
-    {
-      "linkedin_id": "4494598225",
-      "url": "https://www.linkedin.com/jobs/view/4494598225",
+      "linkedin_id": "4496540762",
+      "url": "https://www.linkedin.com/jobs/view/4496540762",
       "title": "Director, Technical Program Management",
-      "company": "Oracle",
-      "location": "Seattle, WA",
+      "company": "Swooped",
+      "location": "United States (Remote)",
       "employer_urls": [],
-      "first_alert_at": "2026-12-01T13:57:43+00:00",
-      "last_alert_at": "2026-12-01T13:57:43+00:00",
-      "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
-      "matches": [
-        {
-          "key": "oracle_cloud:oracle:350788",
-          "title": "Director, Technical Program Management",
-          "company": "oracle",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/350788",
-          "assessment_date_eligible": true
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
-    },
-    {
-      "linkedin_id": "4494595336",
-      "url": "https://www.linkedin.com/jobs/view/4494595336",
-      "title": "Sr, Director - Technical Project / Program Management",
-      "company": "Applied Materials",
-      "location": "Santa Clara, CA",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T13:57:43+00:00",
-      "last_alert_at": "2026-12-01T13:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4494572829",
-      "url": "https://www.linkedin.com/jobs/view/4494572829",
-      "title": "(USA) Principal, Technical Program Manager",
-      "company": "Walmart",
-      "location": "Bellevue, WA (On-site)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T13:57:43+00:00",
-      "last_alert_at": "2026-12-01T13:57:43+00:00",
-      "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
-      "matches": [
-        {
-          "key": "workday:walmart:/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Hula-Building-Bentonville-AR-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720176",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720013-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-BELLEVUE-SKYLINE-OFFICE-WA-BELLEVUE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720013-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720029-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720029-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720037-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720037-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720050-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2697414-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2682765-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-Bentonville-Global-Tech-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2685379-2",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2664224-1",
-          "assessment_date_eligible": true
-        },
-        {
-          "key": "workday:walmart:/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "title": "(USA) Principal, Technical Program Manager",
-          "company": "walmart",
-          "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-J-STREET-OFFICE-SPACE-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2665418-1",
-          "assessment_date_eligible": true
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
-    },
-    {
-      "linkedin_id": "4496230005",
-      "url": "https://www.linkedin.com/jobs/view/4496230005",
-      "title": "Strategy Lead",
-      "company": "Wing",
-      "location": "Palo Alto, CA (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T15:57:43+00:00",
-      "last_alert_at": "2026-12-01T15:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4494516862",
-      "url": "https://www.linkedin.com/jobs/view/4494516862",
-      "title": "Head of Strategy & Business Operations",
-      "company": "Ladders",
-      "location": "Mountain View, CA (On-site)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T15:57:43+00:00",
-      "last_alert_at": "2026-12-01T15:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4496273164",
-      "url": "https://www.linkedin.com/jobs/view/4496273164",
-      "title": "Chief of Staff",
-      "company": "Flam",
-      "location": "San Francisco Bay Area (On-site)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T15:57:43+00:00",
-      "last_alert_at": "2026-12-01T15:57:43+00:00",
+      "first_alert_at": "2026-12-01T21:57:41+00:00",
+      "last_alert_at": "2026-12-01T23:57:43+00:00",
       "collection": "missing",
       "assessment": "not_assessed",
       "verdicts": [],
@@ -29366,204 +29751,6 @@
       "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
     },
     {
-      "linkedin_id": "4496202013",
-      "url": "https://www.linkedin.com/jobs/view/4496202013",
-      "title": "Workforce Strategy Lead, Core Strategy and Operations",
-      "company": "Google",
-      "location": "San Jose, CA (On-site)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T15:57:43+00:00",
-      "last_alert_at": "2026-12-01T15:57:43+00:00",
-      "collection": "possible_match",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [
-        {
-          "key": "google:google:96234584819016390",
-          "title": "Workforce Strategy Lead, Core Strategy and Operations",
-          "company": "google",
-          "url": "https://www.google.com/about/careers/applications/jobs/results/96234584819016390",
-          "assessment_date_eligible": true
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
-    },
-    {
-      "linkedin_id": "4496267038",
-      "url": "https://www.linkedin.com/jobs/view/4496267038",
-      "title": "Senior Principal, Program Management",
-      "company": "Pearson",
-      "location": "Boston, MA",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T17:57:43+00:00",
-      "last_alert_at": "2026-12-01T23:54:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4495977281",
-      "url": "https://www.linkedin.com/jobs/view/4495977281",
-      "title": "Director \u2013 North America",
-      "company": "Citisoft",
-      "location": "Boston, MA",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T17:57:43+00:00",
-      "last_alert_at": "2026-12-01T19:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4496236778",
-      "url": "https://www.linkedin.com/jobs/view/4496236778",
-      "title": "Sr. Director/Executive Director, Program Leader",
-      "company": "Climb Bio",
-      "location": "Wellesley, MA (Hybrid)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T17:57:43+00:00",
-      "last_alert_at": "2026-12-01T19:57:42+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4496252203",
-      "url": "https://www.linkedin.com/jobs/view/4496252203",
-      "title": "Associate Director/Director, Program Manager, CLYM116",
-      "company": "Climb Bio",
-      "location": "Wellesley, MA (Hybrid)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T17:57:43+00:00",
-      "last_alert_at": "2026-12-01T17:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4494524601",
-      "url": "https://www.linkedin.com/jobs/view/4494524601",
-      "title": "Director, Technical Program Management",
-      "company": "Ladders",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T21:57:41+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4496540762",
-      "url": "https://www.linkedin.com/jobs/view/4496540762",
-      "title": "Director, Technical Program Management",
-      "company": "Swooped",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T21:57:41+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4491719082",
-      "url": "https://www.linkedin.com/jobs/view/4491719082",
-      "title": "Director, Strategic PMO (Enterprise Technology)",
-      "company": "Procore Technologies",
-      "location": "Alaska, United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T21:57:41+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4494804042",
-      "url": "https://www.linkedin.com/jobs/view/4494804042",
-      "title": "Director, Technical Program Management",
-      "company": "Oracle",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T21:57:41+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
-      "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
-      "matches": [
-        {
-          "key": "oracle_cloud:oracle:350788",
-          "title": "Director, Technical Program Management",
-          "company": "oracle",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/350788",
-          "assessment_date_eligible": true
-        }
-      ],
-      "reason": "Title/company similarity is not proof of the same requisition."
-    },
-    {
-      "linkedin_id": "4496347887",
-      "url": "https://www.linkedin.com/jobs/view/4496347887",
-      "title": "PMO Leader - Healthcare/SaaS ($175K)",
-      "company": "Confidential",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T21:57:41+00:00",
-      "last_alert_at": "2026-12-01T21:57:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4453380201",
-      "url": "https://www.linkedin.com/jobs/view/4453380201",
-      "title": "",
-      "company": "",
-      "location": "",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T23:54:41+00:00",
-      "last_alert_at": "2026-12-01T23:54:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4496262372",
-      "url": "https://www.linkedin.com/jobs/view/4496262372",
-      "title": "Senior Principal, Program Management",
-      "company": "Pearson",
-      "location": "United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T23:54:41+00:00",
-      "last_alert_at": "2026-12-01T23:54:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
       "linkedin_id": "4496558203",
       "url": "https://www.linkedin.com/jobs/view/4496558203",
       "title": "Head of Strategic Programs Operations",
@@ -29572,36 +29759,6 @@
       "employer_urls": [],
       "first_alert_at": "2026-12-01T23:54:41+00:00",
       "last_alert_at": "2026-12-01T23:54:41+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4434066724",
-      "url": "https://www.linkedin.com/jobs/view/4434066724",
-      "title": "Portfolio Leader (Manager/Director Levels)",
-      "company": "Salesforce",
-      "location": "New York, United States (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T23:57:43+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
-    },
-    {
-      "linkedin_id": "4434069443",
-      "url": "https://www.linkedin.com/jobs/view/4434069443",
-      "title": "Portfolio Leader (Manager/Director Levels)",
-      "company": "Salesforce",
-      "location": "Washington, DC (Remote)",
-      "employer_urls": [],
-      "first_alert_at": "2026-12-01T23:57:43+00:00",
-      "last_alert_at": "2026-12-01T23:57:43+00:00",
       "collection": "missing",
       "assessment": "not_assessed",
       "verdicts": [],
