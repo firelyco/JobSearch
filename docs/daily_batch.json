@@ -8,12 +8,12 @@
   "counts": {
     "found": 77,
     "eligible": 18,
-    "completed": 10,
+    "completed": 12,
     "strong": 1,
-    "middle": 7,
+    "middle": 9,
     "pass": 2,
     "waiting": 0,
-    "processing": 4,
+    "processing": 2,
     "blocked": 4,
     "excluded": 59,
     "unverified_links": 28
@@ -631,9 +631,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "b14b8e4e261d4232f908293b87e026d46ae17e1df578e6a41bbdef574dff3fc6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:351628",
@@ -818,9 +818,9 @@
       "source": "workday",
       "job_snapshot_hash": "282b4c82f84031f0ebccdeeef3d8c864697a61607b2ac5f70b3a3a5f74fb51b1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:symbotic:/job/USA-Wilmington--MA---HQ/Technical-Program-Manager_R8645",
@@ -1720,21 +1720,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T06:39:17.624970+00:00",
+  "checked_at": "2026-12-02T06:40:26.614502+00:00",
   "legacy_backlog": {
-    "assessed": 547,
-    "pending": 5,
+    "assessed": 551,
+    "pending": 0,
     "unresolved": 71,
-    "in_progress": 6,
-    "total": 629,
+    "in_progress": 5,
+    "total": 627,
     "strong": 79
   },
-  "batch_id": "6b6d6c35981d702f47fd823efa65f882cb1dbb0fb2f470607ec18f581045cd67",
+  "batch_id": "0ab0c4a2f47be76450b4310950e7dfdd1ce4569750071b350f1cb1549cc5f2ba",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "616cf746baa7f1291d45694a93c1548c07805d3b",
-    "fit_scores.json": "a32346784cd75572e57657e719c907e802e05c6c",
-    "fit_backfill.json": "acc600aff2af7e0601b6475c7e80601044ebf69c",
+    "fit_scores.json": "30d005f540ab5fbccf1a2a2ab408f7213d214b3f",
+    "fit_backfill.json": "3309445d9773b51cc917868e2c805a4ed62f1a6b",
     "meta.json": "6b40053ddc6014581f0e19ca57ef3ec16743e102"
   }
 }
