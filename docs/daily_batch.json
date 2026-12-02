@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T21:55:03.692809+00:00",
   "counts": {
     "found": 145,
-    "eligible": 47,
-    "completed": 27,
+    "eligible": 44,
+    "completed": 31,
     "strong": 1,
     "middle": 16,
-    "pass": 10,
-    "waiting": 8,
-    "processing": 8,
+    "pass": 14,
+    "waiting": 0,
+    "processing": 9,
     "blocked": 4,
-    "excluded": 98,
+    "excluded": 101,
     "unverified_links": 30
   },
   "members": [
@@ -37,7 +37,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "6d377b65853e7b6bc5450441ef57dc1c6375401a63525823969e79958bea11e7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -48,7 +48,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "64ab8dc4b9ea0cb82e12a4cc1b4b3affb56d1508ec022b82c2d4d2b6445bbd83",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -125,7 +125,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "00ba840ce3e90bd4151e5d31406d18431598c8aefe4a09771f45f5ac1cba5f43",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -212,9 +212,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10619461/principal-technical-program-manager-ar-mobile-robotics",
       "source": "amazon_jobs",
       "job_snapshot_hash": "c2857019757acf135a6f794e3fbe5cbb7fe2514f7a4ed306abb4a063c42bc822",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -223,9 +223,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10619469/senior-technical-program-manager-business-risk-marketing",
       "source": "amazon_jobs",
       "job_snapshot_hash": "7b09bd9d9eafa9a04ef7a4cd38bcbd624547e1655798a2625e8b8d18ccc91613",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -950,7 +950,7 @@
       "source": "ashby",
       "job_snapshot_hash": "f837537661130aa0864bf8fe7ea59637f598d1d2c2aa61005cfd1ba2f1a4bcdc",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1092,9 +1092,9 @@
       "url": "https://boards.greenhouse.io/andurilindustries/jobs/5312984007?gh_jid=5312984007",
       "source": "greenhouse",
       "job_snapshot_hash": "d2701714fc97840b0bace4fd9caee01d00caa4f4dcc170f9bf3fd4a62e37b75b",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1159,7 +1159,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "700a88c005573f9b7752dac2b74620f8847d67b68f5645a2cfbddc422452dd44",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1236,7 +1236,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "9af8c334d40806dbe096d0ddfcb0c91f32b5ecdd8ee76778ed60d4f6326d0b5f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1258,7 +1258,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "baea56f0854912516ccfde213625f050f974d1bb3caba364bb7a915b7480308b",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1302,9 +1302,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "16e3724935ab8c2de9d9e60e45f3e56592bdb07eeb08aaf9854c1dc992c29c3f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351635",
@@ -1335,9 +1335,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "c2405be341c485ba55d17420046a63d15506312fca4631737115d22c41852f44",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351638",
@@ -1346,9 +1346,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "d6ec86296092669b624802c456decfad368be050bfd3f889e606342e401110e0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351639",
@@ -1390,9 +1390,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "cdec3843ae489890112bb0788d5310d73953e214c720c36ee3bc7373fd41aec4",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351643",
@@ -1478,7 +1478,7 @@
       "source": "web_discovery",
       "job_snapshot_hash": "ebb687751bab6b164488f0dd2583eb92fbd84948b1cdbfde073c50dc9517c57f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -2440,21 +2440,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T22:22:01.157389+00:00",
+  "checked_at": "2026-12-02T22:23:01.704093+00:00",
   "legacy_backlog": {
-    "assessed": 564,
-    "pending": 11,
+    "assessed": 568,
+    "pending": 0,
     "unresolved": 68,
-    "in_progress": 8,
-    "total": 651,
+    "in_progress": 12,
+    "total": 648,
     "strong": 79
   },
-  "batch_id": "0efd4b7e7c4ca3b8841adf38a2592f53c88eb83473cacdbc425bfe488e78e180",
+  "batch_id": "77da30cdf14135ea4158a38c2a88e8b8f8a41328b5980b43e268a403ac129f29",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "8033b826bea544a602f7b149610177ebb8993970",
-    "fit_scores.json": "cf2eff4055160d305592c0dd8cc1f95c4832e7e7",
-    "fit_backfill.json": "a546f4df060ce2e1489babd15d9b1f3296b339a7",
+    "fit_scores.json": "1b3fb39a9b5bf44fca1b70ca1d4822d8423dfd70",
+    "fit_backfill.json": "967a8f9ee7a2bda7b9aafb0cc4995f042bc11ab3",
     "meta.json": "5ac530fc1f44c82a049b27ee3b8a96af1c314075"
   }
 }
