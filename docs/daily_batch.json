@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T21:55:03.692809+00:00",
   "counts": {
     "found": 145,
-    "eligible": 42,
-    "completed": 32,
+    "eligible": 39,
+    "completed": 35,
     "strong": 1,
-    "middle": 16,
-    "pass": 15,
+    "middle": 18,
+    "pass": 16,
     "waiting": 0,
-    "processing": 6,
+    "processing": 0,
     "blocked": 4,
-    "excluded": 103,
+    "excluded": 106,
     "unverified_links": 30
   },
   "members": [
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10558439/technical-program-manager-data-center-availability",
       "source": "amazon_jobs",
       "job_snapshot_hash": "6d377b65853e7b6bc5450441ef57dc1c6375401a63525823969e79958bea11e7",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10568108/technical-program-manager-data-center-availability",
       "source": "amazon_jobs",
       "job_snapshot_hash": "64ab8dc4b9ea0cb82e12a4cc1b4b3affb56d1508ec022b82c2d4d2b6445bbd83",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -124,9 +124,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10618307/technical-program-manager-ii-amz10035253",
       "source": "amazon_jobs",
       "job_snapshot_hash": "00ba840ce3e90bd4151e5d31406d18431598c8aefe4a09771f45f5ac1cba5f43",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -950,9 +950,9 @@
       "source": "ashby",
       "job_snapshot_hash": "f837537661130aa0864bf8fe7ea59637f598d1d2c2aa61005cfd1ba2f1a4bcdc",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "ashby:openai:ae41b4e9-17cf-4dc2-a285-4b734dbb99af",
@@ -1159,9 +1159,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "700a88c005573f9b7752dac2b74620f8847d67b68f5645a2cfbddc422452dd44",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:lilasciences:4414551009",
@@ -1478,9 +1478,9 @@
       "source": "web_discovery",
       "job_snapshot_hash": "ebb687751bab6b164488f0dd2583eb92fbd84948b1cdbfde073c50dc9517c57f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "web_discovery:Mistral:02ab867b4aa3ca521d55",
@@ -2440,21 +2440,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T22:24:02.829135+00:00",
+  "checked_at": "2026-12-02T22:24:57.363671+00:00",
   "legacy_backlog": {
-    "assessed": 569,
+    "assessed": 573,
     "pending": 0,
-    "unresolved": 68,
-    "in_progress": 8,
-    "total": 645,
+    "unresolved": 69,
+    "in_progress": 0,
+    "total": 642,
     "strong": 79
   },
-  "batch_id": "a79c698356177197afc7a87fd86f4e1f989928cfd6285c6182d8f22da53db8b4",
-  "status": "assessing",
+  "batch_id": "676a3544344b0d8a85f814e8deedaba9a9ba4d3f92a7ec41374590e79c8a2828",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "8033b826bea544a602f7b149610177ebb8993970",
-    "fit_scores.json": "24441665a62a5e43011f8fc73db82f65486abc21",
-    "fit_backfill.json": "e161c6d3fc41078d156e99abdcf7a29aafb58383",
+    "fit_scores.json": "46e8d44a24a93233f6ccb4700470dd0ede64252d",
+    "fit_backfill.json": "5a9372fe937f301f1606eb1934ec2913809db7eb",
     "meta.json": "5ac530fc1f44c82a049b27ee3b8a96af1c314075"
   }
 }
