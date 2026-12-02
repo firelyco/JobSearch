@@ -20001,7 +20001,7 @@
       "last_seen_at": "2026-12-02T06:00:59.544029+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -20048,7 +20048,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -20599,11 +20599,10 @@
       "last_seen_at": "2026-12-02T06:00:59.544029+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -20632,15 +20631,15 @@
           "source_url": "https://jobs.ashbyhq.com/shield/526b0a65-9fe8-4476-95a3-68f734a76f1d",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-02T06:34:13.799936+00:00",
         "company_stage": "unknown",
         "startup_sources": [
           "a16z"
         ],
         "seniority": "staff_principal",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -64099,11 +64098,9 @@
       "last_seen_at": "2026-12-02T06:00:59.544029+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
-        "reasons": [
-          "Awaiting the current approved career-fit assessment."
-        ],
+        "reasons": [],
         "notes": [],
         "details_verified": true,
         "remote": {
@@ -64131,13 +64128,13 @@
           "source_url": "https://jobs.ashbyhq.com/cerebras/3b5dc3c8-22ce-486c-8842-62c294cd5bf2",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-02T06:34:13.799936+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -129933,11 +129930,10 @@
       "last_seen_at": "2026-12-02T06:00:59.544029+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -129966,13 +129962,13 @@
           "source_url": "https://job-boards.greenhouse.io/scaleai/jobs/4735208005",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-02T06:34:13.799936+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -168289,12 +168285,11 @@
     }
   ],
   "counts": {
-    "assessment_pending": 438,
-    "excluded": 1660,
+    "assessment_pending": 439,
+    "excluded": 1661,
     "unassessed": 167,
-    "qualified": 564,
-    "closed": 13,
-    "processing": 4
+    "qualified": 566,
+    "closed": 13
   },
   "coverage": {
     "sources": {
@@ -168352,35 +168347,35 @@
     "posting_checks_deferred": 107
   },
   "publication_changes": {
-    "previous_qualified": 564,
-    "current_qualified": 564,
+    "previous_qualified": 566,
+    "current_qualified": 566,
     "removed": []
   },
   "processing": {
-    "complete": 2231,
-    "waiting": 0,
-    "processing": 4,
+    "complete": 2234,
+    "waiting": 1,
+    "processing": 0,
     "blocked": 4,
     "outside_scope": 374,
     "unassessed": 167,
     "total": 2780,
-    "finished": 2772,
-    "percent": 99.7,
+    "finished": 2775,
+    "percent": 99.8,
     "new_arrivals": 70,
     "started_at": "2026-12-01T07:30:24.725622+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 0,
-      "completed": 0,
-      "seconds": 37.2,
-      "completed_per_minute": 0.0,
+      "attempted": 84,
+      "completed": 76,
+      "seconds": 145.13,
+      "completed_per_minute": 31.42,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 0
+      "verification_checked": 9
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-02T06:35:14.867652+00:00",
+  "assessment_updated_at": "2026-12-02T06:35:56.989119+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",

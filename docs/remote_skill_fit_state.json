@@ -2786,15 +2786,15 @@
     ],
     "started_at": "2026-12-01T07:30:24.725622+00:00"
   },
-  "updated_at": "2026-12-02T06:35:14.867652+00:00",
+  "updated_at": "2026-12-02T06:35:56.989119+00:00",
   "throughput": {
-    "attempted": 0,
-    "completed": 0,
-    "seconds": 37.2,
-    "completed_per_minute": 0.0,
+    "attempted": 84,
+    "completed": 76,
+    "seconds": 145.13,
+    "completed_per_minute": 31.42,
     "workers": 24,
     "scheduling": "rolling",
-    "verification_checked": 0
+    "verification_checked": 9
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -2983,9 +2983,10 @@
       "job_snapshot_hash": "6ac64af66f1fe43e22ec40dbe6eb6b525269cb9c5e3ef1cf666000d3d11e1b17",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-02T06:34:14.078635+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:figureai:4731858006": {
       "snapshot": "5caf623819124471b084eae2bd6c456e0d6c306744bb959591fae73a9bdca9f3",
@@ -6709,7 +6710,7 @@
       "job_snapshot_hash": "cfe5336436fcdf7a673b193581fc4bebb102998d9de65d8491ec504e1c749808",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-02T06:34:34.162808+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -8074,7 +8075,7 @@
       "job_snapshot_hash": "e6e56b755af8e9ad1f036c0c77f2572318779b654a8bec4d322e0d1ffe1d58b0",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-02T06:34:25.678406+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -11971,7 +11972,7 @@
       "job_snapshot_hash": "0ccdeb0ff82fec361545528653a51088f13245e08051a83dbcbd769c561c44ec",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 2,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-02T06:34:34.481895+00:00",
       "pipeline_version": "remote-v1"
     },
