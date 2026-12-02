@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T06:00:59.544029+00:00",
   "counts": {
     "found": 77,
-    "eligible": 38,
-    "completed": 2,
+    "eligible": 35,
+    "completed": 6,
     "strong": 0,
-    "middle": 1,
-    "pass": 1,
-    "waiting": 25,
-    "processing": 11,
+    "middle": 4,
+    "pass": 2,
+    "waiting": 26,
+    "processing": 3,
     "blocked": 0,
-    "excluded": 39,
+    "excluded": 42,
     "unverified_links": 28
   },
   "members": [
@@ -125,7 +125,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "1d519535af474f88cf9757c1b537ef1701cd2612f2e57e2fe3cb65842d7e7cba",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -135,9 +135,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10618540/sr-technical-program-manager-leo-satellite-communications",
       "source": "amazon_jobs",
       "job_snapshot_hash": "66f53e44736a67388b586990db1e27b74c8522421e008f7dba0d0b16ae2ed6df",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -146,9 +146,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10618657/sr-drone-hardware-technical-program-manager-prime-air",
       "source": "amazon_jobs",
       "job_snapshot_hash": "eb38e043cca4c38761b89d9dd1dbaa4f354ef3e0487629b1ca8e7f63d5450eac",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -158,9 +158,9 @@
       "source": "apple",
       "job_snapshot_hash": "400f301c8f2e96ee75fdb449dca86ac056d67ce3f2f2ce8652eba455d93027b9",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "apple:apple:200695068",
@@ -477,9 +477,9 @@
       "source": "ashby",
       "job_snapshot_hash": "667bfb1d55e6f65e6aab843b576875c40df2ba394e01cb8e1ceb6c7597724593",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "ashby:fal-ai:acff53f8-68a3-4173-9449-8b12f09f0244",
@@ -499,9 +499,9 @@
       "source": "ashby",
       "job_snapshot_hash": "2c4cbc872b2d76c5735fcd0be9ea941d576c5db9d81548737b80b7e66f94a493",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "ashby:openai:ae41b4e9-17cf-4dc2-a285-4b734dbb99af",
@@ -510,9 +510,9 @@
       "source": "ashby",
       "job_snapshot_hash": "5cb8fc402630cb0cfcf76cc1d73d8d4427c2da03839fcf770fa4b557ae3062c1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "ashby:valon:bc171673-83fb-4f07-8943-7cee6934067a",
@@ -597,9 +597,9 @@
       "url": "https://jobs.lever.co/zoox/96440f8d-7e55-463d-887b-5a6d83051e56",
       "source": "lever",
       "job_snapshot_hash": "98ede79702821ff38653def2318e4a1c06d1f41589cb773f11f6114825db27da",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1720,21 +1720,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T06:26:34.634705+00:00",
+  "checked_at": "2026-12-02T06:27:51.349819+00:00",
   "legacy_backlog": {
-    "assessed": 535,
-    "pending": 47,
+    "assessed": 539,
+    "pending": 48,
     "unresolved": 67,
-    "in_progress": 11,
-    "total": 660,
+    "in_progress": 3,
+    "total": 657,
     "strong": 78
   },
-  "batch_id": "7c913850090eebab9d9e8a1f41054afaf3a2a4bc1601c9b098b18e5ede8d60b9",
+  "batch_id": "ba3b67a6aa02b34cb0b6e7d754e5fc28a76dcde6e76a6c9b66d953f2baaf318f",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "616cf746baa7f1291d45694a93c1548c07805d3b",
-    "fit_scores.json": "833d1ace8f44f988ddeacf78acb9171d700f05f9",
-    "fit_backfill.json": "869471f59e83e5fe5cee20be4dadcf19bf5e48f9",
+    "fit_scores.json": "8633975cb9c9ec315f07f24b2891971a883fc013",
+    "fit_backfill.json": "d505148de60c37ac271ccdb207b84ce2b6e9a6b8",
     "meta.json": "6b40053ddc6014581f0e19ca57ef3ec16743e102"
   }
 }
