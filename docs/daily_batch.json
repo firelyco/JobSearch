@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T21:55:03.692809+00:00",
   "counts": {
     "found": 145,
-    "eligible": 49,
-    "completed": 25,
+    "eligible": 47,
+    "completed": 27,
     "strong": 1,
-    "middle": 15,
-    "pass": 9,
-    "waiting": 20,
-    "processing": 0,
+    "middle": 16,
+    "pass": 10,
+    "waiting": 8,
+    "processing": 8,
     "blocked": 4,
-    "excluded": 96,
+    "excluded": 98,
     "unverified_links": 30
   },
   "members": [
@@ -190,9 +190,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10618967/sr-technical-program-manager-digital-transformation",
       "source": "amazon_jobs",
       "job_snapshot_hash": "16f4584f70f41ef3c48b74119eafde2ccb8c455b671e23b5fc595cd79d823919",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -201,9 +201,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10619113/senior-technical-program-manager-ags-central-tech",
       "source": "amazon_jobs",
       "job_snapshot_hash": "441c8fa3aab28ebbb4c9e94cb35caf472d96c2987e18d8040f1706c36f20d03a",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -213,7 +213,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "c2857019757acf135a6f794e3fbe5cbb7fe2514f7a4ed306abb4a063c42bc822",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -224,7 +224,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "7b09bd9d9eafa9a04ef7a4cd38bcbd624547e1655798a2625e8b8d18ccc91613",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1049,9 +1049,9 @@
       "source": "google",
       "job_snapshot_hash": "c0799e53a01bb67234578d14ba9999201bb7b9cbdc1ddd5675abd61ba8e58a44",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "google:google:144044906627637958",
@@ -1093,7 +1093,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "d2701714fc97840b0bace4fd9caee01d00caa4f4dcc170f9bf3fd4a62e37b75b",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1192,7 +1192,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "c790179e520e424e5754b6cd3342d9ce35d5d376ecc83fa449253686c6e3a01e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1291,9 +1291,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "8a61899b67a912d92a93bfbadffe0cae28107c4118f19235a4fa5fcf42f7a9fe",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351634",
@@ -1302,7 +1302,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "16e3724935ab8c2de9d9e60e45f3e56592bdb07eeb08aaf9854c1dc992c29c3f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1335,7 +1335,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "c2405be341c485ba55d17420046a63d15506312fca4631737115d22c41852f44",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1346,7 +1346,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "d6ec86296092669b624802c456decfad368be050bfd3f889e606342e401110e0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1390,7 +1390,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "cdec3843ae489890112bb0788d5310d73953e214c720c36ee3bc7373fd41aec4",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -2440,21 +2440,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T22:21:01.038643+00:00",
+  "checked_at": "2026-12-02T22:22:01.157389+00:00",
   "legacy_backlog": {
-    "assessed": 562,
-    "pending": 23,
+    "assessed": 564,
+    "pending": 11,
     "unresolved": 68,
-    "in_progress": 0,
-    "total": 653,
+    "in_progress": 8,
+    "total": 651,
     "strong": 79
   },
-  "batch_id": "43c5096a947e7e631fc2443118c11b1280a2e58b8a5ea5146bfe44df43456a44",
+  "batch_id": "0efd4b7e7c4ca3b8841adf38a2592f53c88eb83473cacdbc425bfe488e78e180",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "8033b826bea544a602f7b149610177ebb8993970",
-    "fit_scores.json": "a468c33d9d7a7738c76350803519287c94c0569d",
-    "fit_backfill.json": "4c7d03c804700931b370bab76f6ed6cc73cb8da2",
+    "fit_scores.json": "cf2eff4055160d305592c0dd8cc1f95c4832e7e7",
+    "fit_backfill.json": "a546f4df060ce2e1489babd15d9b1f3296b339a7",
     "meta.json": "5ac530fc1f44c82a049b27ee3b8a96af1c314075"
   }
 }
