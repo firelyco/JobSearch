@@ -73,12 +73,10 @@
       "last_seen_at": "2026-12-02T06:51:07.097026+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -99,13 +97,13 @@
           "source_url": "https://job-boards.greenhouse.io/stratolaunch/jobs/5498620008",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-02T07:24:10.448026+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -168,11 +166,9 @@
       "last_seen_at": "2026-12-02T06:51:07.097026+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
-        "reasons": [
-          "Awaiting the current approved career-fit assessment."
-        ],
+        "reasons": [],
         "notes": [],
         "details_verified": true,
         "remote": {
@@ -219,13 +215,13 @@
           "source_url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Austin-Texas-US/Program-Manager--Remote-_2031558-1",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-02T07:24:10.448026+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -298,7 +294,7 @@
       "last_seen_at": "2026-12-02T06:51:07.097026+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "processing",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -330,7 +326,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "processing"
       }
     },
     {
@@ -693,7 +689,7 @@
       "last_seen_at": "2026-12-02T06:51:07.097026+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "processing",
         "recovery_pending": false,
         "reasons": [
           "Awaiting the current approved career-fit assessment."
@@ -733,7 +729,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "processing"
       }
     },
     {
@@ -2715,7 +2711,6 @@
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
           "Awaiting the current approved career-fit assessment."
         ],
         "notes": [
@@ -168886,10 +168881,11 @@
     }
   ],
   "counts": {
-    "qualified": 592,
-    "assessment_pending": 384,
-    "excluded": 1689,
+    "qualified": 593,
+    "excluded": 1690,
     "unassessed": 175,
+    "processing": 2,
+    "assessment_pending": 380,
     "closed": 13
   },
   "coverage": {
@@ -168948,20 +168944,20 @@
     "posting_checks_deferred": 124
   },
   "publication_changes": {
-    "previous_qualified": 592,
-    "current_qualified": 592,
+    "previous_qualified": 593,
+    "current_qualified": 593,
     "removed": []
   },
   "processing": {
-    "complete": 2294,
-    "waiting": 5,
-    "processing": 0,
+    "complete": 2296,
+    "waiting": 1,
+    "processing": 2,
     "blocked": 0,
     "outside_scope": 379,
     "unassessed": 175,
     "total": 2853,
-    "finished": 2848,
-    "percent": 99.8,
+    "finished": 2850,
+    "percent": 99.9,
     "new_arrivals": 0,
     "started_at": "2026-12-02T07:23:14.363343+00:00",
     "status": "processing",
@@ -168976,7 +168972,7 @@
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-02T07:23:41.243386+00:00",
+  "assessment_updated_at": "2026-12-02T07:25:11.958921+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
