@@ -7,15 +7,15 @@
   "collection_at": "2026-12-02T06:00:59.544029+00:00",
   "counts": {
     "found": 77,
-    "eligible": 18,
-    "completed": 12,
+    "eligible": 17,
+    "completed": 13,
     "strong": 1,
     "middle": 9,
-    "pass": 2,
+    "pass": 3,
     "waiting": 0,
-    "processing": 2,
+    "processing": 0,
     "blocked": 4,
-    "excluded": 59,
+    "excluded": 60,
     "unverified_links": 28
   },
   "members": [
@@ -168,9 +168,9 @@
       "url": "https://jobs.apple.com/en-us/details/200695068/program-manager-places-pmo",
       "source": "apple",
       "job_snapshot_hash": "6ac64af66f1fe43e22ec40dbe6eb6b525269cb9c5e3ef1cf666000d3d11e1b17",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -840,9 +840,9 @@
       "source": "workday",
       "job_snapshot_hash": "dd7b07298370ab5ade2b464dea6fc0ef61d23cc0eb5e7f5496ab58caf8368ef8",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:walmart:/job/USA-Moon-Pie-Building-AR-Bentonville-Home-Office/XMLNAME--USA--Staff--Technical-Program-Manager_R-2713200-1",
@@ -1720,21 +1720,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-02T06:40:26.614502+00:00",
+  "checked_at": "2026-12-02T06:41:13.637573+00:00",
   "legacy_backlog": {
-    "assessed": 551,
+    "assessed": 552,
     "pending": 0,
-    "unresolved": 71,
-    "in_progress": 5,
-    "total": 627,
+    "unresolved": 73,
+    "in_progress": 0,
+    "total": 625,
     "strong": 79
   },
-  "batch_id": "0ab0c4a2f47be76450b4310950e7dfdd1ce4569750071b350f1cb1549cc5f2ba",
-  "status": "assessing",
+  "batch_id": "0e7cc79f4c28a19e332aca60999542e2b66d9b5bb4669cd1e4ea4f54113409fe",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "616cf746baa7f1291d45694a93c1548c07805d3b",
-    "fit_scores.json": "30d005f540ab5fbccf1a2a2ab408f7213d214b3f",
-    "fit_backfill.json": "3309445d9773b51cc917868e2c805a4ed62f1a6b",
+    "fit_scores.json": "e768b8210f1083208ab22e350c33d0a4c74cf824",
+    "fit_backfill.json": "5e4319f0bee899bc6c2bbe62feed91dd39ab3fec",
     "meta.json": "6b40053ddc6014581f0e19ca57ef3ec16743e102"
   }
 }
