@@ -7,15 +7,15 @@
   "collection_at": "2026-12-03T05:56:37.102067+00:00",
   "counts": {
     "found": 38,
-    "eligible": 11,
-    "completed": 8,
+    "eligible": 10,
+    "completed": 10,
     "strong": 0,
-    "middle": 4,
-    "pass": 4,
+    "middle": 5,
+    "pass": 5,
     "waiting": 0,
-    "processing": 3,
+    "processing": 0,
     "blocked": 0,
-    "excluded": 27,
+    "excluded": 28,
     "unverified_links": 0
   },
   "members": [
@@ -37,9 +37,9 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "acfed8d76ed82cdb6cd3b910d6267275b6ac3db04bb538933c7de021181142d6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "amazon_jobs:amazon:10619649",
@@ -422,9 +422,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "33caec0701b9f0aafc7a2d808982fc5f8ccb18686dccaf5b1f28f91ae2ffc6cb",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:352435",
@@ -432,9 +432,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/352435",
       "source": "oracle_cloud",
       "job_snapshot_hash": "249e83bb912507105f533d4d462d96faeda3686b11f5e53ea485ac9d71549aae",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     }
   ],
@@ -1132,21 +1132,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-03T06:29:30.291226+00:00",
+  "checked_at": "2026-12-03T06:30:42.461117+00:00",
   "legacy_backlog": {
-    "assessed": 570,
+    "assessed": 574,
     "pending": 0,
     "unresolved": 67,
-    "in_progress": 11,
-    "total": 648,
+    "in_progress": 3,
+    "total": 644,
     "strong": 77
   },
-  "batch_id": "0e7d7a8aa48ee50cd5fc499f42592139c7da96ca40afd6fb87a58b1bd1cbb6e9",
-  "status": "assessing",
+  "batch_id": "c6faa50fe91d5d8c111c8279ffed06f42bd8da53f50b9538ca47a0298e52cf1c",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "d702249588976239d9176a2762546b8043d55f08",
-    "fit_scores.json": "4d02433abb9589b13d75dfbf01604bb140b2ece9",
-    "fit_backfill.json": "e18c61138f62a7fd45316175417be96fa4ea183c",
+    "fit_scores.json": "5bcac1305b50ab2bda4f5788ed31fb9bac09902b",
+    "fit_backfill.json": "9e38574d1fe5d810820438d0d04424f4bcdf9c62",
     "meta.json": "14b23e2f1b8dc2543130427c26f5c5beb5a2dfd8"
   }
 }
