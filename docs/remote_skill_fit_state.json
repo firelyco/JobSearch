@@ -2952,15 +2952,15 @@
     ],
     "started_at": "2026-12-02T22:29:27.880282+00:00"
   },
-  "updated_at": "2026-12-03T06:33:32.999619+00:00",
+  "updated_at": "2026-12-03T06:34:33.992448+00:00",
   "throughput": {
-    "attempted": 10,
-    "completed": 3,
-    "seconds": 72.72,
-    "completed_per_minute": 2.48,
+    "attempted": 12,
+    "completed": 11,
+    "seconds": 166.46,
+    "completed_per_minute": 3.96,
     "workers": 24,
     "scheduling": "rolling",
-    "verification_checked": 0
+    "verification_checked": 9
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -6225,7 +6225,7 @@
       "job_snapshot_hash": "6c9bf66f90ebbe090f79d2b557bebee46120e40af65dd6ec2a3a6ffddb0342b2",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-03T06:32:32.468287+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -13677,7 +13677,7 @@
       "job_snapshot_hash": "4a31091b830db17e3ac28f6db80d63bcc22f8cf3ded5263b04878933e9083ced",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-03T06:32:32.425784+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -15206,9 +15206,10 @@
       "job_snapshot_hash": "01b5419facb8d86b22fe9c7998f57892458b370100431b106df0d1a2b5962bc0",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-03T06:32:32.411112+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "workday:simonsfoundation:/job/160-Fifth-Avenue-New-York-NY/Technical-Program-Manager_R0002193": {
       "snapshot": "8c86d7ccad3f002c77472136da181d30819c5803d7f275edd9b0ac73275252fd",

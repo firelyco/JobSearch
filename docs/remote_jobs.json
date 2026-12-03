@@ -5885,7 +5885,7 @@
         "source_url": "https://3m.wd1.myworkdayjobs.com/en-US/Search/job/US-Minnesota-Maplewood/Program-Manager_R01173958-1"
       },
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -5917,7 +5917,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -8795,11 +8795,10 @@
       "last_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -8828,13 +8827,13 @@
           "source_url": "https://coreweave.com/careers/job?4732868006&board=coreweave&gh_jid=4732868006",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-03T06:32:32.378841+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -54046,11 +54045,10 @@
       "last_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -54079,13 +54077,13 @@
           "source_url": "https://boards.greenhouse.io/lightmatter/jobs/5472106008?gh_jid=5472106008",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-03T06:32:32.378841+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -175394,11 +175392,10 @@
     }
   ],
   "counts": {
-    "assessment_pending": 407,
-    "qualified": 611,
-    "excluded": 1748,
+    "assessment_pending": 408,
+    "qualified": 612,
+    "excluded": 1749,
     "unassessed": 180,
-    "processing": 3,
     "closed": 15
   },
   "coverage": {
@@ -175457,35 +175454,35 @@
     "posting_checks_deferred": 138
   },
   "publication_changes": {
-    "previous_qualified": 611,
-    "current_qualified": 611,
+    "previous_qualified": 612,
+    "current_qualified": 612,
     "removed": []
   },
   "processing": {
-    "complete": 2372,
-    "waiting": 0,
-    "processing": 3,
+    "complete": 2374,
+    "waiting": 1,
+    "processing": 0,
     "blocked": 1,
     "outside_scope": 390,
     "unassessed": 180,
     "total": 2946,
-    "finished": 2942,
+    "finished": 2944,
     "percent": 99.9,
     "new_arrivals": 19,
     "started_at": "2026-12-02T22:29:27.880282+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 10,
-      "completed": 3,
-      "seconds": 72.72,
-      "completed_per_minute": 2.48,
+      "attempted": 12,
+      "completed": 11,
+      "seconds": 166.46,
+      "completed_per_minute": 3.96,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 0
+      "verification_checked": 9
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-03T06:33:32.999619+00:00",
+  "assessment_updated_at": "2026-12-03T06:34:33.992448+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
