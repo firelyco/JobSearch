@@ -351,7 +351,7 @@
       "last_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -383,7 +383,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -801,12 +801,10 @@
       "last_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -835,15 +833,15 @@
           "source_url": "https://boards.greenhouse.io/andurilindustries/jobs/5315099007?gh_jid=5315099007",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-03T06:41:38.929986+00:00",
         "company_stage": "unknown",
         "startup_sources": [
           "a16z"
         ],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -175378,12 +175376,11 @@
     }
   ],
   "counts": {
-    "qualified": 620,
+    "qualified": 621,
     "unassessed": 182,
     "excluded": 1754,
-    "processing": 2,
-    "closed": 15,
-    "assessment_pending": 391
+    "assessment_pending": 392,
+    "closed": 15
   },
   "coverage": {
     "sources": {
@@ -175441,35 +175438,35 @@
     "posting_checks_deferred": 138
   },
   "publication_changes": {
-    "previous_qualified": 620,
-    "current_qualified": 620,
+    "previous_qualified": 621,
+    "current_qualified": 621,
     "removed": []
   },
   "processing": {
-    "complete": 2389,
-    "waiting": 0,
-    "processing": 2,
+    "complete": 2390,
+    "waiting": 1,
+    "processing": 0,
     "blocked": 0,
     "outside_scope": 391,
     "unassessed": 182,
     "total": 2964,
-    "finished": 2962,
-    "percent": 99.9,
+    "finished": 2963,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-03T06:41:04.551162+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 1,
-      "completed": 0,
-      "seconds": 72.66,
-      "completed_per_minute": 0.0,
+      "attempted": 15,
+      "completed": 14,
+      "seconds": 169.21,
+      "completed_per_minute": 4.96,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 0
+      "verification_checked": 1
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-03T06:42:39.770584+00:00",
+  "assessment_updated_at": "2026-12-03T06:44:00.790433+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
