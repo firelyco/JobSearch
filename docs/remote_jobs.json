@@ -72,13 +72,21 @@
       "first_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "last_seen_at": "2026-12-03T05:56:37.102067+00:00",
       "aliases": [],
+      "remote_verification_error": "HTTPError",
+      "remote_verification": {
+        "identity": "596f32606735189c77a7614cd7705398d09ac677ade5707587990109fa5ce576",
+        "outcome": "source_unavailable",
+        "checked_at": "2026-12-03T06:41:11.992730+00:00",
+        "source_url": "https://3m.wd1.myworkdayjobs.com/en-US/Search/job/US-Texas-Austin/Senior-Program-Manager---Contractor-Performance--IFM-Transformation---Assurance_R01174047"
+      },
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "Employer description unavailable after source recovery; no fit verdict issued. Manual review required."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -105,7 +113,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -175393,10 +175401,10 @@
     }
   ],
   "counts": {
-    "assessment_pending": 407,
+    "assessment_pending": 406,
+    "unassessed": 182,
     "qualified": 612,
     "excluded": 1749,
-    "unassessed": 181,
     "closed": 15
   },
   "coverage": {
@@ -175460,18 +175468,18 @@
     "removed": []
   },
   "processing": {
-    "complete": 2374,
-    "waiting": 0,
+    "complete": 2376,
+    "waiting": 15,
     "processing": 0,
-    "blocked": 1,
-    "outside_scope": 390,
-    "unassessed": 181,
-    "total": 2946,
-    "finished": 2945,
-    "percent": 100.0,
-    "new_arrivals": 19,
-    "started_at": "2026-12-02T22:29:27.880282+00:00",
-    "status": "blocked",
+    "blocked": 0,
+    "outside_scope": 391,
+    "unassessed": 182,
+    "total": 2964,
+    "finished": 2949,
+    "percent": 99.5,
+    "new_arrivals": 0,
+    "started_at": "2026-12-03T06:41:04.551162+00:00",
+    "status": "processing",
     "assessment": {
       "attempted": 1,
       "completed": 0,
@@ -175483,7 +175491,7 @@
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-03T06:38:46.276037+00:00",
+  "assessment_updated_at": "2026-12-03T06:41:18.978634+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
