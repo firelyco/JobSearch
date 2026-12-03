@@ -113,12 +113,13 @@
       "last_seen_at": "2026-12-03T07:01:01.146281+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -145,7 +146,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "manager",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -162,11 +163,10 @@
       "last_seen_at": "2026-12-03T07:01:01.146281+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -195,13 +195,13 @@
           "source_url": "https://jobs.apple.com/en-us/details/200696311/operations-program-manager-post-ramp-qualification",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-03T07:03:50.963327+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -430,6 +430,7 @@
         "checked_at": "2026-12-03T06:59:10.755607+00:00",
         "source_url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/San-Jose-California-US/Program-Manager---Data---Analytics---Components-Transformation_2030623"
       },
+      "remote_source_unverified": true,
       "remote": {
         "status": "unassessed",
         "recovery_pending": false,
@@ -466,8 +467,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "unassessed"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/San-Jose-California-US/Planning-Program-Manager---Components-Transformation_2023580",
@@ -482,6 +482,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -539,8 +540,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/RTP-North-Carolina-US/Program-Manager_2030704",
@@ -555,6 +555,7 @@
       "first_seen_at": "2026-12-02T21:55:03.692809+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -612,8 +613,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-Texas-Austin/Senior-Program-Manager---Contractor-Performance--IFM-Transformation---Assurance_R01174047",
@@ -15469,6 +15469,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -15518,8 +15519,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-NPI-Program-Manager_JR2016872",
@@ -15534,6 +15534,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -15574,8 +15575,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-NPI-Program-Manager_JR2021498",
@@ -15590,6 +15590,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -15630,8 +15631,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Customer-Technical-Program-Manager_JR2004517",
@@ -36625,6 +36625,7 @@
       "first_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -36660,8 +36661,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/USA-Moon-Pie-Building-AR-Bentonville-Home-Office/Distinguished--Technical-Program-Manager_R-2701994",
@@ -53489,6 +53489,7 @@
       "first_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -53524,8 +53525,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "10603669",
@@ -77042,6 +77042,7 @@
         "checked_at": "2026-12-03T06:59:10.692452+00:00",
         "source_url": "https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced/job/San-Jose/Senior-Program-Manager--Employee-Experience-M-A_R171802"
       },
+      "remote_source_unverified": true,
       "remote": {
         "status": "unassessed",
         "recovery_pending": false,
@@ -77078,8 +77079,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "unassessed"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/New-York-New-York-United-States/Program-Management-Senior-Lead_26999234",
@@ -77093,6 +77093,7 @@
       "first_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -77128,8 +77129,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "10593427",
@@ -127334,6 +127334,7 @@
       "first_seen_at": "2026-12-01T06:01:00.421281+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -127365,8 +127366,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "38f2897a-c1fc-4ca1-821c-e0bf136fefed",
@@ -127384,6 +127384,7 @@
       "first_seen_at": "2026-12-01T06:01:00.421281+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -127415,8 +127416,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "64356bd6-0598-40d0-b068-7e7f5b3143f0",
@@ -128490,6 +128490,7 @@
       "first_seen_at": "2026-12-01T06:01:00.421281+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -128521,8 +128522,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "source": "microsoft",
@@ -148544,6 +148544,7 @@
       "first_seen_at": "2026-12-01T06:01:00.421281+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -148575,8 +148576,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "8751757002",
@@ -154813,6 +154813,7 @@
       "first_seen_at": "2026-12-01T06:01:00.421281+00:00",
       "last_seen_at": "2026-12-03T06:40:58.847680+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -154844,8 +154845,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "5211453007",
@@ -176081,9 +176081,9 @@
     }
   ],
   "counts": {
-    "assessment_pending": 419,
-    "qualified": 617,
-    "unassessed": 173,
+    "assessment_pending": 417,
+    "unassessed": 174,
+    "qualified": 618,
     "excluded": 1746,
     "closed": 15,
     "posting_pending": 9
@@ -176144,63 +176144,35 @@
     "posting_checks_deferred": 131
   },
   "publication_changes": {
-    "previous_qualified": 621,
-    "current_qualified": 617,
-    "removed": [
-      {
-        "key": "netflix:netflix:790319328319",
-        "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
-        ]
-      },
-      {
-        "key": "netflix:netflix:790319484232",
-        "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
-        ]
-      },
-      {
-        "key": "workday:zillow:/job/Remote-USA/Principal-Technical-Program-Manager--Industry-Software_P751886-1",
-        "reasons": [
-          "Awaiting the current approved career-fit assessment."
-        ]
-      },
-      {
-        "key": "workday:zillow:/job/Remote-USA/Principal-Technical-Program-Manager_P751697-2",
-        "reasons": [
-          "Awaiting the current approved career-fit assessment."
-        ]
-      }
-    ]
+    "previous_qualified": 617,
+    "current_qualified": 618,
+    "removed": []
   },
   "processing": {
-    "complete": 2374,
-    "waiting": 22,
+    "complete": 2376,
+    "waiting": 28,
     "processing": 0,
-    "blocked": 4,
+    "blocked": 3,
     "outside_scope": 391,
-    "unassessed": 173,
-    "total": 2964,
-    "finished": 2938,
-    "percent": 99.1,
-    "new_arrivals": 19,
-    "started_at": "2026-12-03T06:41:04.551162+00:00",
+    "unassessed": 174,
+    "total": 2972,
+    "finished": 2941,
+    "percent": 99.0,
+    "new_arrivals": 10,
+    "started_at": "2026-12-03T07:02:52.778620+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 9,
-      "completed": 9,
-      "seconds": 52.42,
-      "completed_per_minute": 10.3,
+      "attempted": 1,
+      "completed": 0,
+      "seconds": 92.55,
+      "completed_per_minute": 0.0,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 10
+      "verification_checked": 0
     },
     "pause_reason": null
   },
+  "assessment_updated_at": "2026-12-03T07:11:17.998983+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
