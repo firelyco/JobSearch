@@ -7,15 +7,15 @@
   "collection_at": "2026-12-03T07:01:01.146281+00:00",
   "counts": {
     "found": 45,
-    "eligible": 13,
+    "eligible": 12,
     "completed": 10,
     "strong": 0,
     "middle": 5,
     "pass": 5,
-    "waiting": 2,
-    "processing": 0,
+    "waiting": 0,
+    "processing": 1,
     "blocked": 1,
-    "excluded": 32,
+    "excluded": 33,
     "unverified_links": 0
   },
   "members": [
@@ -333,9 +333,9 @@
       "url": "https://jobs.ashbyhq.com/Cape/e218e80c-a202-41bd-92b4-8489d895f9df",
       "source": "ashby",
       "job_snapshot_hash": "af849ce591a5a477853206528bb185111fd31f2439df77ceca4c8d0fcdcd326c",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -466,7 +466,7 @@
       "source": "workday",
       "job_snapshot_hash": "a347b1fbb438e968f5e25efbf9c442cde4e9beeafb58051df48363f84329d57f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1389,21 +1389,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-03T07:18:30.969897+00:00",
+  "checked_at": "2026-12-03T07:19:57.974336+00:00",
   "legacy_backlog": {
-    "assessed": 571,
-    "pending": 6,
+    "assessed": 573,
+    "pending": 0,
     "unresolved": 67,
-    "in_progress": 0,
-    "total": 644,
+    "in_progress": 3,
+    "total": 643,
     "strong": 80
   },
-  "batch_id": "efaa85057a6df95f118309440ef890f4dc0d333ac8b6aadc3bbb080dee66e746",
+  "batch_id": "3c461b34245df93fe13581166c1e4907bec4b7458dc4902baba926bd3015580a",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "808724e5688b9ed81e4148fbfa31066da72e0ae4",
-    "fit_scores.json": "c7fa435ee659954969342e735905a61e9d312a8f",
-    "fit_backfill.json": "6e7add65e2d23e97ae3359a13d97be554fa6d404",
+    "fit_scores.json": "c784fbaaba1587c03513515158b320c889bd30d3",
+    "fit_backfill.json": "a70a0528053ecdcb21319b4c40b0dafe0bb47966",
     "meta.json": "986a8a99b49e19ed6318a39e6b569d8956c34e07"
   }
 }
