@@ -7,15 +7,15 @@
   "collection_at": "2026-12-03T06:40:58.847680+00:00",
   "counts": {
     "found": 43,
-    "eligible": 12,
+    "eligible": 11,
     "completed": 10,
     "strong": 0,
     "middle": 5,
     "pass": 5,
-    "waiting": 2,
-    "processing": 0,
+    "waiting": 0,
+    "processing": 1,
     "blocked": 0,
-    "excluded": 31,
+    "excluded": 32,
     "unverified_links": 0
   },
   "members": [
@@ -388,9 +388,9 @@
       "url": "https://jobs.lever.co/jobgether/99679377-a4bf-47fb-a19d-94e53d3847b1",
       "source": "lever",
       "job_snapshot_hash": "1a0404354e9f10cc752cbfc0996a320457920e0fdd64d4a78d155e324563e537",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -455,7 +455,7 @@
       "source": "workday",
       "job_snapshot_hash": "de44fcb2ee140b36262e2311a058655ab00e19cc219e66237b91880504a84773",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1332,21 +1332,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-03T06:57:05.186192+00:00",
+  "checked_at": "2026-12-03T06:58:23.910119+00:00",
   "legacy_backlog": {
-    "assessed": 567,
-    "pending": 4,
+    "assessed": 569,
+    "pending": 0,
     "unresolved": 68,
-    "in_progress": 0,
-    "total": 639,
+    "in_progress": 1,
+    "total": 638,
     "strong": 78
   },
-  "batch_id": "fe7e0cf3b4157b99b5f102954be8213cf378e0365398f81c6da5e04b34223568",
+  "batch_id": "04357c2a74287f86cc99cb4d18e48ea5bb2b6381a2d423d58624025bf74ed3e9",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "0a519198492ee3fad9f2cc362ee023a358a4ba7d",
-    "fit_scores.json": "9935362024bf7a08d7f6442f95b93994a993a24f",
-    "fit_backfill.json": "506c6a48e28f9f72514c3a672737e73674999722",
+    "fit_scores.json": "e08fa14fa3e0a212a73c0acba5d1045bf536c776",
+    "fit_backfill.json": "7d0cabfab156cea4d62f39458ba0274075f68415",
     "meta.json": "535ebf58016fd4a03a0ec925c238bd09baf6ba97"
   }
 }
