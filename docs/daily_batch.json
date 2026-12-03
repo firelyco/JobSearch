@@ -8,12 +8,12 @@
   "counts": {
     "found": 38,
     "eligible": 15,
-    "completed": 0,
+    "completed": 1,
     "strong": 0,
     "middle": 0,
-    "pass": 0,
-    "waiting": 15,
-    "processing": 0,
+    "pass": 1,
+    "waiting": 3,
+    "processing": 11,
     "blocked": 0,
     "excluded": 23,
     "unverified_links": 0
@@ -48,7 +48,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "c2c68c9fd71e7892c4497a91fd411143997adad714a658acd46f7c2f89da0f29",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -290,9 +290,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "505025f09eade3e8003e0463ba1c16af7b60ff33d45c9fa7a27d632d602447b3",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:gravity9:remote-lead-java-developer-solution-architect-3-month-contract-london-41253",
@@ -301,7 +301,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "563bf17a3d6296661fb1fc71868d6546900991a95d1665d70edf17ab1786e521",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -312,7 +312,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "6054f422410eb7aeb7e818b62e611e0ab5b38d5e82d64c60fdd8d684e7164108",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -334,7 +334,7 @@
       "source": "ashby",
       "job_snapshot_hash": "f95a547903fbe0d4ab18ad1706aee6362bcb10ace1ab062e231358bf576f93cb",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -345,7 +345,7 @@
       "source": "google",
       "job_snapshot_hash": "51e9b47334ab40ad33a71350f01ca047d73dfaa9d81a849c3aff30c4886b4d10",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -356,7 +356,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "782e71199d7e83bc4145bc0bb1dea7d4a9ed10f36c1ac6c66ce85f6ad747e41f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -367,7 +367,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "67543446bdef2c184b52068af6ecb7ff0618e29e69f353577c9361348d60ca32",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -378,7 +378,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "a69ca6086c1d5e2fc6ceac9ab41a9f749e2e9fa5bc937998b5b31f18dc9d694f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -389,7 +389,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "63739bd18230be383c3a8e8811fe171f750cd8eb105ac7521613702977de3d53",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -400,7 +400,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "f116b577a6667a791276e81e7f26c46696562b6e9bac2c5f202643b7a5ace1f6",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -411,7 +411,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "42ae408a3c31b32041f3de7c7f7a9d121b98e0b086b5dccf63a37f04a4e9b9b8",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1132,21 +1132,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-03T06:25:39.246862+00:00",
+  "checked_at": "2026-12-03T06:26:48.209702+00:00",
   "legacy_backlog": {
-    "assessed": 560,
-    "pending": 25,
+    "assessed": 562,
+    "pending": 12,
     "unresolved": 67,
-    "in_progress": 0,
+    "in_progress": 11,
     "total": 652,
     "strong": 77
   },
-  "batch_id": "f1aac489f811a91b14863ae3708cf4d7e523c404837a852c68e16d3a3e2ce604",
+  "batch_id": "2dbd87150011790c7a0286974ee5988d2443ffb8b34479e67026a66923297033",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "d702249588976239d9176a2762546b8043d55f08",
-    "fit_scores.json": "1b5d1d8b8392e5a6dc32451a9b448f401f9f00d0",
-    "fit_backfill.json": "8769a227913a23840521dadb0e275b490d052c34",
+    "fit_scores.json": "007fa1004780f40993c1e4cd44b2d03e24615b39",
+    "fit_backfill.json": "3e305efb2740fe6f2173ccaa350b67e9344b1032",
     "meta.json": "14b23e2f1b8dc2543130427c26f5c5beb5a2dfd8"
   }
 }
