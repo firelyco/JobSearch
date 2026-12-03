@@ -7,15 +7,15 @@
   "collection_at": "2026-12-03T05:56:37.102067+00:00",
   "counts": {
     "found": 38,
-    "eligible": 15,
-    "completed": 1,
+    "eligible": 13,
+    "completed": 7,
     "strong": 0,
-    "middle": 0,
-    "pass": 1,
+    "middle": 4,
+    "pass": 3,
     "waiting": 3,
-    "processing": 11,
+    "processing": 3,
     "blocked": 0,
-    "excluded": 23,
+    "excluded": 25,
     "unverified_links": 0
   },
   "members": [
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10619649/sr-technical-program-manager-leo-mac-rti-kmm",
       "source": "amazon_jobs",
       "job_snapshot_hash": "c2c68c9fd71e7892c4497a91fd411143997adad714a658acd46f7c2f89da0f29",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -301,9 +301,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "563bf17a3d6296661fb1fc71868d6546900991a95d1665d70edf17ab1786e521",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:planetlabs:remote-director-of-business-development-emea-defense-intelligence-158742",
@@ -312,9 +312,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "6054f422410eb7aeb7e818b62e611e0ab5b38d5e82d64c60fdd8d684e7164108",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:qualtrics:senior-specialist-marketing-operations-london-23883",
@@ -334,9 +334,9 @@
       "source": "ashby",
       "job_snapshot_hash": "f95a547903fbe0d4ab18ad1706aee6362bcb10ace1ab062e231358bf576f93cb",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "google:google:90642829457400518",
@@ -345,9 +345,9 @@
       "source": "google",
       "job_snapshot_hash": "51e9b47334ab40ad33a71350f01ca047d73dfaa9d81a849c3aff30c4886b4d10",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:andurilindustries:5315099007",
@@ -377,9 +377,9 @@
       "url": "https://coreweave.com/careers/job?4733420006&board=coreweave&gh_jid=4733420006",
       "source": "greenhouse",
       "job_snapshot_hash": "a69ca6086c1d5e2fc6ceac9ab41a9f749e2e9fa5bc937998b5b31f18dc9d694f",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -389,9 +389,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "63739bd18230be383c3a8e8811fe171f750cd8eb105ac7521613702977de3d53",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557109216",
@@ -400,9 +400,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "f116b577a6667a791276e81e7f26c46696562b6e9bac2c5f202643b7a5ace1f6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557109352",
@@ -1132,21 +1132,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-03T06:26:48.209702+00:00",
+  "checked_at": "2026-12-03T06:27:55.670264+00:00",
   "legacy_backlog": {
-    "assessed": 562,
+    "assessed": 568,
     "pending": 12,
     "unresolved": 67,
-    "in_progress": 11,
-    "total": 652,
+    "in_progress": 3,
+    "total": 650,
     "strong": 77
   },
-  "batch_id": "2dbd87150011790c7a0286974ee5988d2443ffb8b34479e67026a66923297033",
+  "batch_id": "d33a749ab21653a8a66d3497a9a826fcb995b93af19b20a4fe260d2bc2d4ac60",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "d702249588976239d9176a2762546b8043d55f08",
-    "fit_scores.json": "007fa1004780f40993c1e4cd44b2d03e24615b39",
-    "fit_backfill.json": "3e305efb2740fe6f2173ccaa350b67e9344b1032",
+    "fit_scores.json": "87d43602ab5c871cb96696b7628ebc516e7708f5",
+    "fit_backfill.json": "6bd217bf4a077e983bd5cc706aee22bd77240a8f",
     "meta.json": "14b23e2f1b8dc2543130427c26f5c5beb5a2dfd8"
   }
 }
