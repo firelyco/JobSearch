@@ -8,12 +8,12 @@
   "counts": {
     "found": 97,
     "eligible": 47,
-    "completed": 0,
+    "completed": 1,
     "strong": 0,
     "middle": 0,
-    "pass": 0,
-    "waiting": 47,
-    "processing": 0,
+    "pass": 1,
+    "waiting": 35,
+    "processing": 11,
     "blocked": 0,
     "excluded": 50,
     "unverified_links": 0
@@ -125,9 +125,9 @@
       "source": "apple",
       "job_snapshot_hash": "1bcaa4f9bc8cb1071676190b800db08ae459cf2d5df3c769d182278b964528d6",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "apple:apple:200697889",
@@ -136,7 +136,7 @@
       "source": "apple",
       "job_snapshot_hash": "6d8534e032425c6a252eccc372e8657ced08338dfcdbf263b709e96c4f66300c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -554,7 +554,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "7f9331a53469e1c99f2de395d3b0cd7c119f74c22b2cefef911a37e5bc330fcb",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -565,7 +565,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "1d0302c2b823865167d532f2ec6e46c59b41f2a151c97f20b27459e013cfbc61",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -675,7 +675,7 @@
       "source": "ashby",
       "job_snapshot_hash": "818a2f5bc3142948c2245be036412fa230706c9b25fc2e1fb4193b7de0d8bff2",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -741,7 +741,7 @@
       "source": "github",
       "job_snapshot_hash": "4c1185e62c65237d9f5338f14a57250aead2c4262ed7e0df7a2b9c1772520d57",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -829,7 +829,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "35f10683f7b9f207fee0634b1f83a7e3cb0a0aeedb18b127d8b0e7dd8f14116a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -862,7 +862,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "1ae9bf9547abdafc8efae1b08a8336ad56be104f864a76a62dfb65f91000689f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -928,7 +928,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "8d7641ab5c9c27bc72e029cf56088a984a695a72572628325df87ea66363f0d0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -939,7 +939,7 @@
       "source": "lever",
       "job_snapshot_hash": "c2c084beb59d5c1558c73bafd59b96cea5c327467a23e50064878a5ad9bfa34f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1071,7 +1071,7 @@
       "source": "workday",
       "job_snapshot_hash": "f365d92b45ec523eabda721bd908f321e0c4fb4a29eae88966708ff5be125805",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1082,7 +1082,7 @@
       "source": "workday",
       "job_snapshot_hash": "bfd3b66eebfd599bd38136703b994d270890b06fc9bf27e374b6c64e54c8a1db",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1841,21 +1841,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-04T06:25:49.578662+00:00",
+  "checked_at": "2026-12-04T06:26:49.879141+00:00",
   "legacy_backlog": {
-    "assessed": 548,
-    "pending": 99,
+    "assessed": 552,
+    "pending": 84,
     "unresolved": 69,
-    "in_progress": 0,
+    "in_progress": 11,
     "total": 716,
-    "strong": 72
+    "strong": 74
   },
-  "batch_id": "0304eef20e0ba633bbfdf0d9b1c70e08cfde5d061cd1384c12f24cc2c48e2258",
+  "batch_id": "dacd1aa6680876f658b4c14ce187a0414e81810ec4a6b485a7b835ddc25e6b06",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "482ae966809b34cfdf72118ff8cc9f84312b24d4",
-    "fit_scores.json": "4d549cf77c430f04a73761274c0a59f819b2b178",
-    "fit_backfill.json": "1341fe487c14185703fce823b819e682140ff26f",
+    "fit_scores.json": "4bcebffad999ae929fcf248263a93ff6bbc653bd",
+    "fit_backfill.json": "abe2cd6809bed0970e9cac6246947f6d70778c0f",
     "meta.json": "8155b4a8695e33e850eb3b585090deaef69b4d11"
   }
 }
