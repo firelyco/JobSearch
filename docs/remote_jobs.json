@@ -1291,12 +1291,10 @@
       "last_seen_at": "2026-12-04T06:51:04.202918+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1317,13 +1315,13 @@
           "source_url": "https://apply.careers.microsoft.com/careers/job/1970393557109741",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-04T07:30:32.882041+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -2670,11 +2668,12 @@
       "last_seen_at": "2026-12-04T06:51:04.202918+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -2711,7 +2710,7 @@
           "a16z"
         ],
         "seniority": "manager",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -181750,10 +181749,10 @@
   ],
   "counts": {
     "qualified": 670,
-    "excluded": 1805,
-    "unassessed": 187,
-    "assessment_pending": 401,
-    "closed": 17
+    "excluded": 1806,
+    "unassessed": 188,
+    "closed": 17,
+    "assessment_pending": 399
   },
   "coverage": {
     "sources": {
@@ -181816,30 +181815,30 @@
     "removed": []
   },
   "processing": {
-    "complete": 2492,
-    "waiting": 2,
+    "complete": 2493,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 399,
-    "unassessed": 187,
+    "unassessed": 188,
     "total": 3080,
-    "finished": 3078,
-    "percent": 99.9,
+    "finished": 3080,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-04T07:25:27.560909+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 9,
-      "completed": 7,
-      "seconds": 128.48,
-      "completed_per_minute": 3.27,
+      "attempted": 2,
+      "completed": 1,
+      "seconds": 86.46,
+      "completed_per_minute": 0.69,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 7
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-04T07:30:12.225922+00:00",
+  "assessment_updated_at": "2026-12-04T07:31:31.417734+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
