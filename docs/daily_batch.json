@@ -8,13 +8,13 @@
   "counts": {
     "found": 97,
     "eligible": 30,
-    "completed": 23,
+    "completed": 25,
     "strong": 1,
-    "middle": 13,
+    "middle": 15,
     "pass": 9,
     "waiting": 0,
-    "processing": 3,
-    "blocked": 4,
+    "processing": 0,
+    "blocked": 5,
     "excluded": 67,
     "unverified_links": 0
   },
@@ -884,8 +884,8 @@
       "source": "greenhouse",
       "job_snapshot_hash": "668eb5656b17a86e4148253e51e63e6804d10597b0379136e863b8c099aacdf4",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -895,9 +895,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "ee475c7fcbb6f6ca63994c63793297c048609b1b40dc6f9231ae57f44bfd2b54",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:crunchyroll:8257915",
@@ -906,9 +906,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "2ccabb53901854e371a82a7f9a6a7abb315985ac4e5cad28312b16f27e1b55e9",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:doordashusa:8441440",
@@ -1841,21 +1841,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-04T06:40:28.104997+00:00",
+  "checked_at": "2026-12-04T06:41:43.098648+00:00",
   "legacy_backlog": {
-    "assessed": 576,
-    "pending": 39,
-    "unresolved": 73,
-    "in_progress": 9,
-    "total": 697,
+    "assessed": 579,
+    "pending": 29,
+    "unresolved": 74,
+    "in_progress": 11,
+    "total": 693,
     "strong": 75
   },
-  "batch_id": "c27a88b0daaec83b3226399ed45ac502fa38e5c2a16f45dca3ea4e1d03d5ae99",
-  "status": "assessing",
+  "batch_id": "be3ac992db29a96724c1444bfdf2d30b9161b400fe16867f2456c8f6f94d052f",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "482ae966809b34cfdf72118ff8cc9f84312b24d4",
-    "fit_scores.json": "4d161caa424b786b9058180adc5fc8e386c56fa6",
-    "fit_backfill.json": "71f6673ede6bdd9e2d10906ae89b4664a771c9c6",
+    "fit_scores.json": "a037a5885f12421c8d15321aa1a23931d6ed4e4b",
+    "fit_backfill.json": "db7ce65073c5500aa67365b34bf04b7f732380e8",
     "meta.json": "8155b4a8695e33e850eb3b585090deaef69b4d11"
   }
 }
