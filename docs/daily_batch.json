@@ -7,15 +7,15 @@
   "collection_at": "2026-12-04T06:51:04.202918+00:00",
   "counts": {
     "found": 112,
-    "eligible": 38,
+    "eligible": 37,
     "completed": 28,
     "strong": 2,
     "middle": 17,
     "pass": 9,
     "waiting": 0,
-    "processing": 3,
-    "blocked": 7,
-    "excluded": 74,
+    "processing": 0,
+    "blocked": 9,
+    "excluded": 75,
     "unverified_links": 0
   },
   "members": [
@@ -1159,8 +1159,8 @@
       "source": "workday",
       "job_snapshot_hash": "8b77c663dfd27733a1a31fc337b5f5615c76d625a490fd2b61140b07ff01de61",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1169,9 +1169,9 @@
       "url": "https://ffive.wd5.myworkdayjobs.com/en-US/f5jobs/job/Seattle/Sr-Technical-Program-Manager_RP1039476",
       "source": "workday",
       "job_snapshot_hash": "d513622a310e2c76a0153e3b24c31c1a03d30b318f2379685bc7593080b101dc",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1236,8 +1236,8 @@
       "source": "workday",
       "job_snapshot_hash": "426bb078eac7ad2b4ec61dc5b6e6a8baf156c234800cdf0b835c9f72698b35a3",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -2106,21 +2106,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-04T07:20:09.815682+00:00",
+  "checked_at": "2026-12-04T07:20:40.244929+00:00",
   "legacy_backlog": {
     "assessed": 588,
     "pending": 0,
-    "unresolved": 76,
-    "in_progress": 3,
-    "total": 667,
+    "unresolved": 78,
+    "in_progress": 0,
+    "total": 666,
     "strong": 77
   },
-  "batch_id": "ed0048f45bc4a3663df5a37d1e9e5a0b1f2012bcf25d1ebcaa704d7b9846eaf8",
-  "status": "assessing",
+  "batch_id": "e0748ce7c2a7146e9e00de872079a6c7214d25c8b57e5e05659748034dbb4ff1",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "67079522f455ff1d02980486f2767c9e515fc6fb",
-    "fit_scores.json": "ed9654ce14c1d3c2dd110746091ab3ac3c59932e",
-    "fit_backfill.json": "8b7454c3bd4f7221fbb00104b38a0a64a3da0fda",
+    "fit_scores.json": "e33aa67e13ac58878382a84a0d5b6eb78871eaee",
+    "fit_backfill.json": "29af968bebbf1bd9bee3e871de13d23da4d7b202",
     "meta.json": "055d3fdb73a37424be8bbe4d7a457725012feb98"
   }
 }
