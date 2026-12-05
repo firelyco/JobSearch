@@ -7,15 +7,15 @@
   "collection_at": "2026-12-05T06:01:02.858067+00:00",
   "counts": {
     "found": 71,
-    "eligible": 36,
-    "completed": 2,
-    "strong": 0,
-    "middle": 2,
-    "pass": 0,
-    "waiting": 23,
+    "eligible": 32,
+    "completed": 10,
+    "strong": 1,
+    "middle": 4,
+    "pass": 5,
+    "waiting": 11,
     "processing": 11,
     "blocked": 0,
-    "excluded": 35,
+    "excluded": 39,
     "unverified_links": 0
   },
   "members": [
@@ -48,7 +48,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "8a05d1e0a1cfcc6ca9e8bd7a2b8d827c350ad6c0499109f5ff340e53576b81be",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -81,7 +81,7 @@
       "source": "apple",
       "job_snapshot_hash": "1bbbadccfb8ee4a1543267ca6e709812bc536e553bc22b19a213557c56e48069",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -92,9 +92,9 @@
       "source": "apple",
       "job_snapshot_hash": "806da45b8f646759c090b25372fafab640d50a790f18d9fbf0a87b092a2da922",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "apple:apple:200697975",
@@ -191,9 +191,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "294c44d82a9e1a09a1ae0bdb33edcca888ddb8d62281ec5b47bb5bee84f3da47",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:GeneralMind:head-of-design-all-genders-berlin-114968",
@@ -411,9 +411,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "db689f5c254a96fb8cde0fdd60c7efd124ef2967fc67d904adf0b5875f534b73",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:ionq:senior-field-application-engineer-quantum-detection-systems-geneva-60596",
@@ -466,9 +466,9 @@
       "source": "ashby",
       "job_snapshot_hash": "b50be50b4a708441bb72a3eeb3dd162397b4a25b354dd6dcc492e03abd8676d8",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "ashby:crusoe:e2b175b1-71ad-4e91-952d-a2e9d913098c",
@@ -487,9 +487,9 @@
       "url": "https://jobs.ashbyhq.com/snowflake/820669bf-939c-406a-850b-805825b0b6a5",
       "source": "ashby",
       "job_snapshot_hash": "f29406d57c43ed1fdc5ef06fef75feb59b5711c415d2607d980afbd142773472",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -498,9 +498,9 @@
       "url": "https://jobs.ashbyhq.com/whoop/360bf223-efba-4a5b-8e87-7af899824a8f",
       "source": "ashby",
       "job_snapshot_hash": "86e08c3796570fcf802362fcdd45a0b5923612cc08110db7ea43dff9f7e8e809",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -510,7 +510,7 @@
       "source": "google",
       "job_snapshot_hash": "d4c305282e7f06a6cbc3a7a30a2a66ebf4502023981f5905fc98458925de6774",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -521,7 +521,7 @@
       "source": "google",
       "job_snapshot_hash": "2d3887f37a90891b1748313b5065f68237604062b1d39caeed28a0430389e9da",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "google",
       "job_snapshot_hash": "fb7a4bfeeb7058afc3dbb4d20dc547b4fc5392e557d9d3e9c418a63d74e95cb2",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,7 +543,7 @@
       "source": "google",
       "job_snapshot_hash": "687f1c0941d00acb394351e96dcb81e6926beae03c9ed5e5bcd7012f7423761a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -554,7 +554,7 @@
       "source": "google",
       "job_snapshot_hash": "90740f2351001cb87087cccab255e6df6c1a83a307fbf8cb234384d2642d33c0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -565,7 +565,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "b852a2001e4e853e47aac9a985433fd36576e06d86c5574fdf378cab7e49c7c6",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -576,7 +576,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "4f829c8b11acdb1b71f604aebaeb07f09c294e84ad75b5982261d8f7fff208c0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -597,9 +597,9 @@
       "url": "https://coreweave.com/careers/job?4734109006&board=coreweave&gh_jid=4734109006",
       "source": "greenhouse",
       "job_snapshot_hash": "27a171b5269c55ff7c34174f418693f51658d59c83ee3e7f9caee3307d7bc451",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -620,7 +620,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "0619656bde3dd92f5736d7d4e66ce6db425bde75b2de5194d39cc7888923737e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -631,9 +631,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "ecf54a0e6ffac014d6ce9da9193da347204ab1562be139ef3b050e5dda3a28ee",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557114560",
@@ -642,9 +642,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "bb9eb76c8b7934f5ecf437242c0dd1ea84efd0d9cffe8f1a31837b6e0dea0a4a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557114682",
@@ -653,9 +653,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "b42d0b586185e4ca6124ef737cfd2eaeb3cf53125447ace524231d2deb02c6d1",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:351652",
@@ -719,7 +719,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "64ccae11fe1958e7a70364120ceac204e4fdb0333595aa1b1e0dd3ef64e51788",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -773,9 +773,9 @@
       "url": "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720726-1",
       "source": "workday",
       "job_snapshot_hash": "e3df723032b30f73f105cfbf1bedc0b144f9b4ecadf460c840cdb9031dd351e8",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -785,9 +785,9 @@
       "source": "workday",
       "job_snapshot_hash": "5913894c0291ae395a5e520e1161663a730cd7ecb8513854cb66be7660ce3b37",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:workiva:/job/USA---Remote/Vice-President--Enterprise-PMO_R12615",
@@ -1535,21 +1535,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-05T06:31:24.857184+00:00",
+  "checked_at": "2026-12-05T06:32:44.379333+00:00",
   "legacy_backlog": {
-    "assessed": 566,
-    "pending": 36,
+    "assessed": 574,
+    "pending": 24,
     "unresolved": 74,
     "in_progress": 11,
-    "total": 687,
-    "strong": 74
+    "total": 683,
+    "strong": 75
   },
-  "batch_id": "2b7f520ee830e75dd680e3ffbfb801d850c36e74505fe933dfb2aa5de66d8c6e",
+  "batch_id": "9f055d2c84eba9db5458d2bb34ddfabb569b57f73deca6c0d8c045e4b4c984bc",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "7d68470c4860fb25bf923d8b8eda006806b6a601",
-    "fit_scores.json": "9d3da20c682083fa2047ac008c6a73eb5abbe435",
-    "fit_backfill.json": "051845dd7b193a8f2d0c628e0613d3644af0a8f4",
+    "fit_scores.json": "a51a09dd4ab2c4eba29fc7e974eedeab8a66c26c",
+    "fit_backfill.json": "dd08411b821809267dde2d6dde383a0b4772d57c",
     "meta.json": "3e1b823417f81c26482d3eafd19b9a5ef5d74a15"
   }
 }
