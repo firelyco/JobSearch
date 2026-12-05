@@ -1313,11 +1313,10 @@
       "last_seen_at": "2026-12-05T06:01:02.858067+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1346,13 +1345,13 @@
           "source_url": "https://www.google.com/about/careers/applications/jobs/results/125952614591275718",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-05T06:52:21.542380+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -1376,11 +1375,12 @@
       "last_seen_at": "2026-12-05T06:01:02.858067+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1417,7 +1417,7 @@
           "a16z"
         ],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -184935,11 +184935,11 @@
     }
   ],
   "counts": {
-    "qualified": 692,
+    "qualified": 693,
     "excluded": 1828,
-    "assessment_pending": 399,
-    "unassessed": 187,
-    "closed": 17
+    "unassessed": 188,
+    "closed": 17,
+    "assessment_pending": 397
   },
   "coverage": {
     "sources": {
@@ -184997,35 +184997,35 @@
     "posting_checks_deferred": 211
   },
   "publication_changes": {
-    "previous_qualified": 692,
-    "current_qualified": 692,
+    "previous_qualified": 693,
+    "current_qualified": 693,
     "removed": []
   },
   "processing": {
-    "complete": 2537,
-    "waiting": 2,
+    "complete": 2538,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 397,
-    "unassessed": 187,
+    "unassessed": 188,
     "total": 3123,
-    "finished": 3121,
-    "percent": 99.9,
+    "finished": 3123,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-05T06:46:39.325081+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 31,
-      "completed": 29,
-      "seconds": 106.37,
-      "completed_per_minute": 16.36,
+      "attempted": 2,
+      "completed": 1,
+      "seconds": 77.88,
+      "completed_per_minute": 0.77,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 3
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-05T06:51:49.788314+00:00",
+  "assessment_updated_at": "2026-12-05T06:52:53.119634+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
