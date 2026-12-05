@@ -13,8 +13,8 @@
     "middle": 8,
     "pass": 7,
     "waiting": 0,
-    "processing": 2,
-    "blocked": 0,
+    "processing": 0,
+    "blocked": 2,
     "excluded": 51,
     "unverified_links": 0
   },
@@ -741,8 +741,8 @@
       "source": "workday",
       "job_snapshot_hash": "8bab89b479025fecc8eb273cc0d902225fa75a8e2d52966603266927651024ae",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -752,8 +752,8 @@
       "source": "workday",
       "job_snapshot_hash": "0d27983ccb2418e0b4b20a8688d6e6b872638d4606895f828c67cc1fb551c961",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1535,21 +1535,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-05T06:36:04.602721+00:00",
+  "checked_at": "2026-12-05T06:37:02.832584+00:00",
   "legacy_backlog": {
-    "assessed": 584,
-    "pending": 3,
-    "unresolved": 74,
-    "in_progress": 9,
+    "assessed": 592,
+    "pending": 0,
+    "unresolved": 78,
+    "in_progress": 0,
     "total": 670,
-    "strong": 77
+    "strong": 79
   },
-  "batch_id": "606507d529842562d8c4420ba1a25a38c5e3d02a95b6760a2e71813ab7b0a860",
-  "status": "assessing",
+  "batch_id": "1bae256904bee85f90a29634454c99cc999f674f7c806b3012a8bd57575e7742",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "7d68470c4860fb25bf923d8b8eda006806b6a601",
-    "fit_scores.json": "30c4b93a2815174e8488e197e396e83198504159",
-    "fit_backfill.json": "75aa729dc18d14b1a825325c9cf5334b665f317f",
+    "fit_scores.json": "006ecc48d3552be0e9ee5ba607e855d03db1032a",
+    "fit_backfill.json": "5e4069a6a82ca8bd7389a8a99ce413f93aea0844",
     "meta.json": "3e1b823417f81c26482d3eafd19b9a5ef5d74a15"
   }
 }
