@@ -7,15 +7,15 @@
   "collection_at": "2026-12-05T06:01:02.858067+00:00",
   "counts": {
     "found": 71,
-    "eligible": 29,
+    "eligible": 26,
     "completed": 18,
     "strong": 3,
     "middle": 8,
     "pass": 7,
-    "waiting": 11,
-    "processing": 0,
+    "waiting": 0,
+    "processing": 8,
     "blocked": 0,
-    "excluded": 42,
+    "excluded": 45,
     "unverified_links": 0
   },
   "members": [
@@ -25,9 +25,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10620453/technical-program-manager-iii-amz10590847",
       "source": "amazon_jobs",
       "job_snapshot_hash": "373b2f3b2644cd30650bc93dce3287ab91868e52bf93b57f9ab3e85f27b2ee6d",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -37,7 +37,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "07a1068ab415e10d31e2a50bbc813b4bb2c055bbedba89dfd7d587cb89563c34",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -58,9 +58,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10621163/senior-technical-program-manager-iam-security-engineering",
       "source": "amazon_jobs",
       "job_snapshot_hash": "988e0dcb93d254f24c63bb4795dd31ccf1ae63d99f840a2b6afc5687b3d240fc",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -70,7 +70,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "dbeb07b57c2979f466ceea097c1d702e74be26a2e88ac348441549f6b2ba2ed1",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -587,7 +587,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "fd105f87f2c53c66c9860bbd3f8acc8001383690fc606c040c065d45ccc203b0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -664,7 +664,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "0dc059524e074dcd34d94a2b6bad9728aaed32a1be1600a9d688c40a544f50c6",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -675,7 +675,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "b2c6f88069e93717b7692e1b52894b395d824619dc9c068f097d49886dd69c04",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -697,7 +697,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "0b60c3c13bd0df2bf9cba6a45e7ea5eea218d42f56ae30d2018cfe8fcbe677ad",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -707,9 +707,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/352886",
       "source": "oracle_cloud",
       "job_snapshot_hash": "44218d1844d359e27d950dd1282288b23a890fee0eee5bcee2d529e788ff260b",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -741,7 +741,7 @@
       "source": "workday",
       "job_snapshot_hash": "8bab89b479025fecc8eb273cc0d902225fa75a8e2d52966603266927651024ae",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -752,7 +752,7 @@
       "source": "workday",
       "job_snapshot_hash": "0d27983ccb2418e0b4b20a8688d6e6b872638d4606895f828c67cc1fb551c961",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1535,21 +1535,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-05T06:33:44.668876+00:00",
+  "checked_at": "2026-12-05T06:34:46.776934+00:00",
   "legacy_backlog": {
     "assessed": 582,
-    "pending": 24,
+    "pending": 12,
     "unresolved": 74,
-    "in_progress": 0,
-    "total": 680,
+    "in_progress": 9,
+    "total": 677,
     "strong": 77
   },
-  "batch_id": "deacacb1db40c532c00d2b9cf7bbcc7bd176c42186febf69c307adedbe626dec",
+  "batch_id": "69afdb4140cb931f8edc005845a1ae62401c06be1abd9a3ac3d49ebb823fabe7",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "7d68470c4860fb25bf923d8b8eda006806b6a601",
-    "fit_scores.json": "72ec9ca43b352a29c695d7cc6a6ffe464dd91fcc",
-    "fit_backfill.json": "ed12b350d339301c53d2411184c184c5cdf8cdfe",
+    "fit_scores.json": "80278266c2014ef841875ca10bff837e24e290a5",
+    "fit_backfill.json": "a98f2a36712dfab0b25dcdc818449fb63f5ef921",
     "meta.json": "3e1b823417f81c26482d3eafd19b9a5ef5d74a15"
   }
 }
