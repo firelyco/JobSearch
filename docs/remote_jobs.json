@@ -62747,11 +62747,12 @@
       "last_seen_at": "2026-12-05T06:01:02.858067+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -62788,7 +62789,7 @@
           "a16z"
         ],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -184935,10 +184936,10 @@
     }
   ],
   "counts": {
-    "assessment_pending": 429,
+    "assessment_pending": 428,
     "excluded": 1819,
     "qualified": 672,
-    "unassessed": 186,
+    "unassessed": 187,
     "closed": 17
   },
   "coverage": {
@@ -185003,29 +185004,29 @@
   },
   "processing": {
     "complete": 2498,
-    "waiting": 1,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 396,
-    "unassessed": 186,
+    "unassessed": 187,
     "total": 3081,
-    "finished": 3080,
+    "finished": 3081,
     "percent": 100.0,
     "new_arrivals": 42,
     "started_at": "2026-12-04T08:16:06.820397+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 30,
-      "completed": 27,
-      "seconds": 144.93,
-      "completed_per_minute": 11.18,
+      "attempted": 1,
+      "completed": 0,
+      "seconds": 92.07,
+      "completed_per_minute": 0.0,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 4
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-05T06:42:49.952771+00:00",
+  "assessment_updated_at": "2026-12-05T06:44:12.853242+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
