@@ -7,15 +7,15 @@
   "collection_at": "2026-12-05T06:41:03.696103+00:00",
   "counts": {
     "found": 77,
-    "eligible": 26,
-    "completed": 19,
+    "eligible": 25,
+    "completed": 22,
     "strong": 3,
-    "middle": 8,
-    "pass": 8,
+    "middle": 10,
+    "pass": 9,
     "waiting": 0,
-    "processing": 5,
+    "processing": 1,
     "blocked": 2,
-    "excluded": 51,
+    "excluded": 52,
     "unverified_links": 0
   },
   "members": [
@@ -608,9 +608,9 @@
       "url": "https://job-boards.greenhouse.io/kailera/jobs/5502940008",
       "source": "greenhouse",
       "job_snapshot_hash": "068fafbab57c72e60176f7aa633b59bc7a4b62ab903e612505459d0375d10e0f",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -642,9 +642,9 @@
       "source": "lever",
       "job_snapshot_hash": "ec12dea71dabb11bf8c800e87b93b8a5becb587e62b8546b26c9a5584eff1415",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "lever:jobgether:7a5ea7cd-4ad2-413e-aafd-bccf83963f38",
@@ -664,9 +664,9 @@
       "source": "lever",
       "job_snapshot_hash": "ab3dd68ab86ff42be73840f1f4362830afb85455d747fe9c4457f49d5d2b1ba0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "microsoft:microsoft:1970393557114029",
@@ -829,9 +829,9 @@
       "source": "workday",
       "job_snapshot_hash": "a9365fa67281e93e1071aa9a5e168082aac6961691682e5cb64291ec81f3c86d",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:walmart:/job/USA-ISD-Office---DGTC-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720726-1",
@@ -1576,21 +1576,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-05T07:12:13.814245+00:00",
+  "checked_at": "2026-12-05T07:13:14.485218+00:00",
   "legacy_backlog": {
-    "assessed": 593,
+    "assessed": 597,
     "pending": 0,
     "unresolved": 73,
-    "in_progress": 8,
-    "total": 674,
-    "strong": 79
+    "in_progress": 1,
+    "total": 671,
+    "strong": 80
   },
-  "batch_id": "448b22181ebfd638215bcf4ee7b5d8b0a5f1a80194918521d0a3bc7243b33ca9",
+  "batch_id": "8aefa8204a628dae3e3fee0575b9f52e1d6344bf9a2ae5bbccc23bb0efe00e2d",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "7e18ddb7233820b562a5803182b7a6ec1e8e5bbe",
-    "fit_scores.json": "2c57d95c7472a3989babc7dbde3651cd6ccae383",
-    "fit_backfill.json": "4641a766e9d95ef21bc1b38357af57c735e3a9ad",
+    "fit_scores.json": "6d5aa3ee3b20ac10799a1d79fb1afe4cdca201c9",
+    "fit_backfill.json": "8ab76e3bea499e9e649de59c4ff0e3bb1f1e99e5",
     "meta.json": "8db69df95a2369cee685108e0a540247eb2c9064"
   }
 }
