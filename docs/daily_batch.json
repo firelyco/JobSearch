@@ -7,15 +7,15 @@
   "collection_at": "2026-12-06T06:01:00.295065+00:00",
   "counts": {
     "found": 36,
-    "eligible": 9,
-    "completed": 1,
-    "strong": 0,
-    "middle": 0,
-    "pass": 1,
+    "eligible": 7,
+    "completed": 7,
+    "strong": 1,
+    "middle": 1,
+    "pass": 5,
     "waiting": 0,
-    "processing": 8,
+    "processing": 0,
     "blocked": 0,
-    "excluded": 27,
+    "excluded": 29,
     "unverified_links": 0
   },
   "members": [
@@ -311,9 +311,9 @@
       "url": "https://jobs.ashbyhq.com/1password/a835fee8-dc26-44de-87bd-39e081291857",
       "source": "ashby",
       "job_snapshot_hash": "9a2a1be0ca664cf8737fa8030fc8033547946db7d632a0e7c90d02c3f8bc798d",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -323,9 +323,9 @@
       "source": "ashby",
       "job_snapshot_hash": "278ab73ed63b3b3b66bfb0821a4a4a2aa6489cd4c2cf6c4d728d69d6dbbcacc1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "ashby:clera:d0152bf5-4392-4572-9424-680819197784",
@@ -345,9 +345,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "1ec1c0b974d15be651707be0d665c1a1744fec100a45920568e5bc439f069045",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:348527",
@@ -367,9 +367,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "4c71a573c69b2191fa5f97fc8a3856f5368342081349d096bce0b3d12eac5b5c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:352158",
@@ -377,9 +377,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/352158",
       "source": "oracle_cloud",
       "job_snapshot_hash": "a6aaa70045c30c6c7b5afe4e6157007d54b74b44147f9062f88b0f89b755c8c7",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -389,9 +389,9 @@
       "source": "web_discovery",
       "job_snapshot_hash": "6642a3299356504d20738c5ba963c50486983666b022945eaa623161347e373b",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "workday:jabil:/job/Austin-TX/Principal-Program-Manager--Enterprise-Platform-Development-_J2474134",
@@ -400,9 +400,9 @@
       "source": "workday",
       "job_snapshot_hash": "fd6654e6fb66203766bbb4b97efc7547a1a40edaeb0b2f952f21a05163d9d9f5",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:jabil:/job/Austin-TX/Senior-Program-Manager--Enterprise-Platform-Development-_J2474130",
@@ -411,9 +411,9 @@
       "source": "workday",
       "job_snapshot_hash": "43d60dc7cc3ce9e8d69c575d88bd2e937fd8c531b74d2e50de00b48f1e4ed2a9",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     }
   ],
   "link_ids": [],
@@ -1130,21 +1130,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-06T06:22:52.850360+00:00",
+  "checked_at": "2026-12-06T06:23:53.731763+00:00",
   "legacy_backlog": {
-    "assessed": 602,
+    "assessed": 608,
     "pending": 0,
-    "unresolved": 68,
-    "in_progress": 11,
-    "total": 681,
-    "strong": 80
+    "unresolved": 71,
+    "in_progress": 0,
+    "total": 679,
+    "strong": 81
   },
-  "batch_id": "da5b5787a1effd8cd320a100c61b2ff0c4e1c16dd7619f9e9e2d7cf57216489d",
-  "status": "assessing",
+  "batch_id": "53472248549da4834502b348cc8500436e8bfcff8536254ccf3d095dc8754af2",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "eda296b77535d6b881e90690a21522d0c8714fb9",
-    "fit_scores.json": "4beed8e1576d1e699de0b62e35d16b530367aae4",
-    "fit_backfill.json": "c75a19d6c7d4555051c2b1d98b3f5c8b79d734e1",
+    "fit_scores.json": "1c02f9bbe59e867f6d9c4796a2142849a39866dd",
+    "fit_backfill.json": "c0e3df0fa32733528ed1a6878f95106d3169acd0",
     "meta.json": "2ab213f3c03ca573dc921afe3c8ef800f5458800"
   }
 }
