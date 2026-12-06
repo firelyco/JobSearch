@@ -14129,13 +14129,21 @@
       "first_seen_at": "2026-12-06T06:31:10.415682+00:00",
       "last_seen_at": "2026-12-06T06:31:10.415682+00:00",
       "aliases": [],
+      "remote_verification_error": "HTTPError",
+      "remote_verification": {
+        "identity": "11ab7fe6653b2271d037972cc7b89d1808aa383f7c5051f6332022bc25fb7541",
+        "outcome": "source_unavailable",
+        "checked_at": "2026-12-06T06:54:29.182777+00:00",
+        "source_url": "https://novartis.wd3.myworkdayjobs.com/en-US/Novartis_Careers/job/Cambridge-USA/Manager--Global-Program-Management_REQ-10093594"
+      },
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "Employer description unavailable after source recovery; no fit verdict issued. Manual review required."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -14162,7 +14170,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "manager",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -186407,9 +186415,9 @@
   "counts": {
     "qualified": 700,
     "excluded": 1848,
-    "unassessed": 189,
-    "assessment_pending": 398,
-    "closed": 17
+    "unassessed": 190,
+    "closed": 17,
+    "assessment_pending": 397
   },
   "coverage": {
     "sources": {
@@ -186472,18 +186480,18 @@
     "removed": []
   },
   "processing": {
-    "complete": 2562,
+    "complete": 2565,
     "waiting": 0,
     "processing": 0,
-    "blocked": 3,
+    "blocked": 0,
     "outside_scope": 397,
-    "unassessed": 189,
-    "total": 3151,
-    "finished": 3148,
-    "percent": 99.9,
-    "new_arrivals": 4,
-    "started_at": "2026-12-06T06:28:30.972438+00:00",
-    "status": "blocked",
+    "unassessed": 190,
+    "total": 3152,
+    "finished": 3152,
+    "percent": 100.0,
+    "new_arrivals": 0,
+    "started_at": "2026-12-06T06:54:13.741320+00:00",
+    "status": "complete",
     "assessment": {
       "attempted": 1,
       "completed": 1,
@@ -186495,7 +186503,7 @@
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-06T06:51:43.810686+00:00",
+  "assessment_updated_at": "2026-12-06T06:54:43.497004+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
