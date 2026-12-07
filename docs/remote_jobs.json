@@ -20,12 +20,10 @@
       "last_seen_at": "2026-12-07T06:31:02.801413+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Aggregator posting: the original employer and employment terms need verification.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting"
@@ -49,13 +47,13 @@
           "source_url": "https://jobs.lever.co/jobgether/91bf83dd-cca6-4d40-9c97-d2226be4eb99",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-07T07:01:52.958960+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -75,13 +73,11 @@
       "last_seen_at": "2026-12-07T06:31:02.801413+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Aggregator posting: the original employer and employment terms need verification.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting"
@@ -105,13 +101,13 @@
           "source_url": "https://jobs.lever.co/jobgether/acde7779-8b03-4d83-b7f7-522c60bc6ab8",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-07T07:01:52.958960+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -131,12 +127,11 @@
       "last_seen_at": "2026-12-07T06:31:02.801413+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Aggregator posting: the original employer and employment terms need verification.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting"
@@ -161,13 +156,13 @@
           "source_url": "https://jobs.lever.co/jobgether/b7b66146-b2eb-4e3c-a294-bdbd27612013",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-07T07:01:52.958960+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -549,14 +544,12 @@
         "source_url": "https://wgu.wd5.myworkdayjobs.com/en-US/External/job/Salt-Lake-City-UT/Senior-Manager--Technical-Project-Program-Management_JR-026795"
       },
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Posting is absent from the current collection or its source is unavailable; open status needs verification.",
           "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Archived employer description; current posting availability unverified.",
@@ -578,13 +571,13 @@
           "source_url": "https://wgu.wd5.myworkdayjobs.com/en-US/External/job/Salt-Lake-City-UT/Senior-Manager--Technical-Project-Program-Management_JR-026795",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-07T07:01:52.958960+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "manager",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -187117,11 +187110,11 @@
     }
   ],
   "counts": {
-    "assessment_pending": 404,
-    "qualified": 706,
+    "excluded": 1860,
+    "qualified": 709,
     "unassessed": 181,
-    "excluded": 1859,
-    "closed": 21
+    "closed": 21,
+    "assessment_pending": 400
   },
   "coverage": {
     "sources": {
@@ -187179,23 +187172,23 @@
     "posting_checks_deferred": 208
   },
   "publication_changes": {
-    "previous_qualified": 706,
-    "current_qualified": 706,
+    "previous_qualified": 709,
+    "current_qualified": 709,
     "removed": []
   },
   "processing": {
-    "complete": 2586,
-    "waiting": 4,
+    "complete": 2590,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 400,
     "unassessed": 181,
     "total": 3171,
-    "finished": 3167,
-    "percent": 99.9,
+    "finished": 3171,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-07T07:01:01.271280+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
       "attempted": 8,
       "completed": 8,
@@ -187207,7 +187200,7 @@
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-07T07:01:24.964412+00:00",
+  "assessment_updated_at": "2026-12-07T07:03:06.038875+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
