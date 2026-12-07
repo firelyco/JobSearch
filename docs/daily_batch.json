@@ -7,15 +7,15 @@
   "collection_at": "2026-12-07T06:01:03.868749+00:00",
   "counts": {
     "found": 37,
-    "eligible": 6,
+    "eligible": 5,
     "completed": 4,
     "strong": 0,
     "middle": 0,
     "pass": 4,
     "waiting": 0,
-    "processing": 2,
+    "processing": 1,
     "blocked": 0,
-    "excluded": 31,
+    "excluded": 32,
     "unverified_links": 0
   },
   "members": [
@@ -377,9 +377,9 @@
       "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5257649007",
       "source": "greenhouse",
       "job_snapshot_hash": "7fac2fb42cfa4e6c41147b4fbbea7f58240be7f61339c89b1dc52a1509e383ef",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1186,21 +1186,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-07T06:24:27.106439+00:00",
+  "checked_at": "2026-12-07T06:25:53.333762+00:00",
   "legacy_backlog": {
     "assessed": 600,
-    "pending": 3,
+    "pending": 0,
     "unresolved": 70,
-    "in_progress": 2,
-    "total": 675,
+    "in_progress": 3,
+    "total": 673,
     "strong": 80
   },
-  "batch_id": "1584249197c0f057f0205fbfb96b04bc9e569f7015f21b7d62ee44ecd66702ac",
+  "batch_id": "68c02538c4815d772620366c34d54203426c6e43db4ab7049f369d48c65c3b33",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "76cca4c08b52c8fab0c2d3c37ba2d6a21f6e95ec",
-    "fit_scores.json": "6ffcf1e3f34733c54e6a0b055d45c2d9b328a8a2",
-    "fit_backfill.json": "79ffe6460c0c45f356ec6f6e5b89386adfbf4ac4",
+    "fit_scores.json": "fad2fbb29f5ac182654350dca965cf7ecb1509d9",
+    "fit_backfill.json": "2bb2da37dfc7dc2ad6765b2e063ca204f1a948f7",
     "meta.json": "47ecde56ac7ccc3db1605f2ec1fa500e8f91c7cc"
   }
 }
