@@ -8,12 +8,12 @@
   "counts": {
     "found": 37,
     "eligible": 12,
-    "completed": 0,
+    "completed": 2,
     "strong": 0,
     "middle": 0,
-    "pass": 0,
-    "waiting": 12,
-    "processing": 0,
+    "pass": 2,
+    "waiting": 0,
+    "processing": 10,
     "blocked": 0,
     "excluded": 25,
     "unverified_links": 0
@@ -37,7 +37,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "2128c6be7aa4a01c409e0db5bf7bd9c0827e70f78b38d47d42dbea156f9cf3d7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -48,9 +48,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "56e39e56b9679d2b7b363aceeeb2d74e97d48ff2fc608061e5b42d8450a548b3",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Ampeco Global:solutions-architecture-lead-france-7353",
@@ -257,9 +257,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "e256cb3f274c5a261f66d920a9547de890bd6d091bbfdc172a74b21d0ba1ca92",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:gitlab:remote-regional-sales-director-france-328837",
@@ -268,7 +268,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "e0ced15a7f041b5d895e988a4be7fab6a9672759c0a52c4d9c6b535bc97df01d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -290,7 +290,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "4751d5899b4ba0ac708b26c400d0ae50d8af1c77572db7ed4d0da831cb970c8e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -356,7 +356,7 @@
       "source": "ashby",
       "job_snapshot_hash": "3e2ca11e07457ed3b5c59fece0a5d783af4f08bc4618b7dbad95ef255c62073a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -367,7 +367,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "4fb066fb78f9fde292ec43e2d4b92858115fbca1c16e702b4c4cd12cc12a8d16",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -378,7 +378,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "7fac2fb42cfa4e6c41147b4fbbea7f58240be7f61339c89b1dc52a1509e383ef",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -389,7 +389,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "0b028514139177c3bd68fdad60b31171465d189f96eac26756b6447fcd4b804d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -400,7 +400,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "0c65fdff716f5926b6130719caf626b918b9c54d32fd68879d6197cfc263b2ec",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -411,7 +411,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "9bc419d07aaf99f7ed3a4f0e263a97f356834e32f73ba3f94399fa6cb7ebbca6",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -422,7 +422,7 @@
       "source": "workday",
       "job_snapshot_hash": "576a3cd8586108dba94411bc57e74c40910c1543efdc2528753ba4e65a28b53a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1186,21 +1186,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-07T06:22:03.888786+00:00",
+  "checked_at": "2026-12-07T06:23:06.950962+00:00",
   "legacy_backlog": {
-    "assessed": 596,
-    "pending": 15,
+    "assessed": 598,
+    "pending": 3,
     "unresolved": 70,
-    "in_progress": 0,
+    "in_progress": 10,
     "total": 681,
     "strong": 80
   },
-  "batch_id": "4d2e52280ba4452cd76d0348a1ad8f59ed9001f2b94a777238b0596a3bc20522",
+  "batch_id": "e20b341c4f54225903174f12e4eaa0d335e7303b1c6f245b14b364942c032b0c",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "76cca4c08b52c8fab0c2d3c37ba2d6a21f6e95ec",
-    "fit_scores.json": "b7742b97694d5046d5be57af9fbf8b5fb904d499",
-    "fit_backfill.json": "fbb40891a1e5976c15655a6b664483bd5ab39113",
+    "fit_scores.json": "339f2897b876460404ef69c53085fd35dfdd3d39",
+    "fit_backfill.json": "90394cd739234b057bd446f568c24c3eaf954bb6",
     "meta.json": "47ecde56ac7ccc3db1605f2ec1fa500e8f91c7cc"
   }
 }
