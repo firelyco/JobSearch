@@ -7,15 +7,15 @@
   "collection_at": "2026-12-07T06:01:03.868749+00:00",
   "counts": {
     "found": 37,
-    "eligible": 12,
-    "completed": 2,
+    "eligible": 6,
+    "completed": 4,
     "strong": 0,
     "middle": 0,
-    "pass": 2,
+    "pass": 4,
     "waiting": 0,
-    "processing": 10,
+    "processing": 2,
     "blocked": 0,
-    "excluded": 25,
+    "excluded": 31,
     "unverified_links": 0
   },
   "members": [
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10620627/sr-technical-program-manager-aws-analytics-engineering",
       "source": "amazon_jobs",
       "job_snapshot_hash": "2128c6be7aa4a01c409e0db5bf7bd9c0827e70f78b38d47d42dbea156f9cf3d7",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -268,9 +268,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "e0ced15a7f041b5d895e988a4be7fab6a9672759c0a52c4d9c6b535bc97df01d",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:nearform:tech-lead-423041",
@@ -290,9 +290,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "4751d5899b4ba0ac708b26c400d0ae50d8af1c77572db7ed4d0da831cb970c8e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:sonymusicentertainment:lead-software-engineer-london-295383",
@@ -355,9 +355,9 @@
       "url": "https://jobs.ashbyhq.com/rula/6be20050-555c-465e-8c97-2e328bcf4e75",
       "source": "ashby",
       "job_snapshot_hash": "3e2ca11e07457ed3b5c59fece0a5d783af4f08bc4618b7dbad95ef255c62073a",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -366,9 +366,9 @@
       "url": "https://job-boards.greenhouse.io/signifyd95/jobs/8434239",
       "source": "greenhouse",
       "job_snapshot_hash": "4fb066fb78f9fde292ec43e2d4b92858115fbca1c16e702b4c4cd12cc12a8d16",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -388,9 +388,9 @@
       "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5260587007",
       "source": "greenhouse",
       "job_snapshot_hash": "0b028514139177c3bd68fdad60b31171465d189f96eac26756b6447fcd4b804d",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -399,9 +399,9 @@
       "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5283185007",
       "source": "greenhouse",
       "job_snapshot_hash": "0c65fdff716f5926b6130719caf626b918b9c54d32fd68879d6197cfc263b2ec",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -410,9 +410,9 @@
       "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5283191007",
       "source": "greenhouse",
       "job_snapshot_hash": "9bc419d07aaf99f7ed3a4f0e263a97f356834e32f73ba3f94399fa6cb7ebbca6",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1186,21 +1186,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-07T06:23:06.950962+00:00",
+  "checked_at": "2026-12-07T06:24:27.106439+00:00",
   "legacy_backlog": {
-    "assessed": 598,
+    "assessed": 600,
     "pending": 3,
     "unresolved": 70,
-    "in_progress": 10,
-    "total": 681,
+    "in_progress": 2,
+    "total": 675,
     "strong": 80
   },
-  "batch_id": "e20b341c4f54225903174f12e4eaa0d335e7303b1c6f245b14b364942c032b0c",
+  "batch_id": "1584249197c0f057f0205fbfb96b04bc9e569f7015f21b7d62ee44ecd66702ac",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "76cca4c08b52c8fab0c2d3c37ba2d6a21f6e95ec",
-    "fit_scores.json": "339f2897b876460404ef69c53085fd35dfdd3d39",
-    "fit_backfill.json": "90394cd739234b057bd446f568c24c3eaf954bb6",
+    "fit_scores.json": "6ffcf1e3f34733c54e6a0b055d45c2d9b328a8a2",
+    "fit_backfill.json": "79ffe6460c0c45f356ec6f6e5b89386adfbf4ac4",
     "meta.json": "47ecde56ac7ccc3db1605f2ec1fa500e8f91c7cc"
   }
 }
