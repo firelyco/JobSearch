@@ -8,12 +8,12 @@
   "counts": {
     "found": 40,
     "eligible": 8,
-    "completed": 5,
+    "completed": 6,
     "strong": 0,
-    "middle": 0,
+    "middle": 1,
     "pass": 5,
-    "waiting": 3,
-    "processing": 0,
+    "waiting": 0,
+    "processing": 2,
     "blocked": 0,
     "excluded": 32,
     "unverified_links": 0
@@ -422,7 +422,7 @@
       "source": "lever",
       "job_snapshot_hash": "55cc513951a8901fdf1998d7e269a252acef5b5c548cbec68d42e06cded42fc8",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -433,9 +433,9 @@
       "source": "lever",
       "job_snapshot_hash": "0fdc9e7599ea39ebb32302ba9a2260c30adfe4f44a9bab08e93627a901b67a48",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:ngc:/job/United-States-California-Woodland-Hills/Senior-Engineering-Program-Manager--EPM----Airborne-Navigation-Systems_R10263063",
@@ -455,7 +455,7 @@
       "source": "workday",
       "job_snapshot_hash": "cfb0a09ddfbee78a8ab9c3f3440d96f19e440fd9e097e44e483cf0d3300e6d59",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1129,21 +1129,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-07T06:54:53.553591+00:00",
+  "checked_at": "2026-12-07T06:55:55.089998+00:00",
   "legacy_backlog": {
-    "assessed": 596,
-    "pending": 6,
+    "assessed": 597,
+    "pending": 0,
     "unresolved": 70,
-    "in_progress": 0,
+    "in_progress": 5,
     "total": 672,
     "strong": 79
   },
-  "batch_id": "9dc48dd331282a1ffed5e9b584793d739174b638d8e342e4d2d0ac9f87c46ff8",
+  "batch_id": "aedd121adad023a50f45a51998481b065b6a8f421f9f9396a16c5da81c4a33df",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "b0366d7dea92c48957427e819152eed599de894b",
-    "fit_scores.json": "8cfb877f507a002de70c87a37e285b8a578e0331",
-    "fit_backfill.json": "600fc370e2563bb350cfbca8c3ef1e8b098b584f",
+    "fit_scores.json": "04535aeccf60ed5e0fbb3089389b776857b8bda4",
+    "fit_backfill.json": "b93a7e73e551f6b4c36ffaa3fe48e71fc7f2dba1",
     "meta.json": "e4627621816cae42ef28fb4d2b976f9b87b2615a"
   }
 }
