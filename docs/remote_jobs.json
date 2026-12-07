@@ -89,10 +89,11 @@
       "last_seen_at": "2026-12-07T06:01:03.868749+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [],
         "details_verified": true,
@@ -131,7 +132,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -60850,10 +60851,10 @@
       "last_seen_at": "2026-12-07T06:01:03.868749+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [],
         "details_verified": true,
@@ -60887,13 +60888,13 @@
           "source_url": "https://jobs.ashbyhq.com/rula/290ead97-6ddb-4f57-b955-a56bf9c08064",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-07T06:38:47.406119+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -85543,11 +85544,12 @@
       "last_seen_at": "2026-12-07T06:01:03.868749+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -85582,7 +85584,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -186719,10 +186721,10 @@
   ],
   "counts": {
     "qualified": 705,
-    "assessment_pending": 403,
-    "excluded": 1856,
-    "unassessed": 182,
-    "closed": 20
+    "unassessed": 184,
+    "excluded": 1857,
+    "closed": 20,
+    "assessment_pending": 400
   },
   "coverage": {
     "sources": {
@@ -186785,30 +186787,30 @@
     "removed": []
   },
   "processing": {
-    "complete": 2581,
-    "waiting": 3,
+    "complete": 2582,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 400,
-    "unassessed": 182,
+    "unassessed": 184,
     "total": 3166,
-    "finished": 3163,
-    "percent": 99.9,
+    "finished": 3166,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-07T06:33:19.342075+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 11,
-      "completed": 8,
-      "seconds": 131.81,
-      "completed_per_minute": 3.64,
+      "attempted": 3,
+      "completed": 1,
+      "seconds": 73.34,
+      "completed_per_minute": 0.82,
       "workers": 24,
       "scheduling": "rolling",
       "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-07T06:38:19.775279+00:00",
+  "assessment_updated_at": "2026-12-07T06:39:21.650590+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
