@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-08T06:01:08.068298+00:00",
+  "checked_at": "2026-12-08T06:51:01.117796+00:00",
   "connection": {
     "source": "linkedin_email",
     "label": "LinkedIn job-alert emails",
     "status": "partial",
     "jobs": 1500,
-    "messages_checked": 2,
+    "messages_checked": 0,
     "alerts_with_jobs": 0,
     "job_references_found": 0,
     "failed_messages": 58,
@@ -21,8 +21,8 @@
   "last_success_at": null,
   "scope": "One-time 14-day catch-up, then new unprocessed LinkedIn emails during the daily job search. Collected references are retained; this does not verify all LinkedIn or in-app listings.",
   "counts": {
-    "possible_match": 262,
-    "missing": 1238
+    "possible_match": 267,
+    "missing": 1233
   },
   "rows": [
     {
@@ -1117,11 +1117,21 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-02T13:57:42+00:00",
       "last_alert_at": "2026-11-24T19:57:43+00:00",
-      "collection": "missing",
-      "assessment": "not_assessed",
-      "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "collection": "possible_match",
+      "assessment": "assessed",
+      "verdicts": [
+        "Middle"
+      ],
+      "matches": [
+        {
+          "key": "workday:kla:/job/Milpitas-CA/Technical-project-and-program-manager_2638172",
+          "title": "Technical project and program manager",
+          "company": "kla",
+          "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Milpitas-CA/Technical-project-and-program-manager_2638172",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4433852587",
@@ -4308,11 +4318,19 @@
       "employer_urls": [],
       "first_alert_at": "2026-10-28T15:57:42+00:00",
       "last_alert_at": "2026-10-28T15:57:42+00:00",
-      "collection": "missing",
+      "collection": "possible_match",
       "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "matches": [
+        {
+          "key": "workday:kla:/job/Milpitas-CA/Job-Posting-Title-Director---R-D--Advanced-Technologies_2641218",
+          "title": "Director - R&D, Advanced Technologies",
+          "company": "kla",
+          "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Milpitas-CA/Job-Posting-Title-Director---R-D--Advanced-Technologies_2641218",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4465800518",
@@ -4383,11 +4401,19 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-23T21:57:42+00:00",
       "last_alert_at": "2026-11-23T21:57:42+00:00",
-      "collection": "missing",
+      "collection": "possible_match",
       "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "matches": [
+        {
+          "key": "netflix:netflix:790318527355",
+          "title": "Technical Infrastructure Delivery - Network Deployment Manager",
+          "company": "netflix",
+          "url": "https://explore.jobs.netflix.net/careers/job/790318527355",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4466756536",
@@ -8459,13 +8485,6 @@
           "assessment_date_eligible": true
         },
         {
-          "key": "oracle_cloud:oracle:347023",
-          "title": "Program Manager 4",
-          "company": "oracle",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/347023",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "oracle_cloud:oracle:349639",
           "title": "Program Manager 4",
           "company": "oracle",
@@ -9140,10 +9159,8 @@
       "first_alert_at": "2026-11-11T23:54:41+00:00",
       "last_alert_at": "2026-11-11T23:54:41+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
+      "assessment": "reassessment_pending",
+      "verdicts": [],
       "matches": [
         {
           "key": "netflix:netflix:790318627353",
@@ -11905,8 +11922,10 @@
       "first_alert_at": "2026-10-22T15:57:42+00:00",
       "last_alert_at": "2026-10-22T15:57:42+00:00",
       "collection": "possible_match",
-      "assessment": "not_assessed",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "google:google:103040913982268102",
@@ -16095,8 +16114,10 @@
       "first_alert_at": "2026-10-31T15:57:44+00:00",
       "last_alert_at": "2026-11-22T17:57:41+00:00",
       "collection": "possible_match",
-      "assessment": "not_assessed",
-      "verdicts": [],
+      "assessment": "assessed",
+      "verdicts": [
+        "Strong"
+      ],
       "matches": [
         {
           "key": "google:google:103040913982268102",
@@ -16225,10 +16246,8 @@
       "first_alert_at": "2026-11-04T13:57:41+00:00",
       "last_alert_at": "2026-11-26T23:54:43+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
+      "assessment": "reassessment_pending",
+      "verdicts": [],
       "matches": [
         {
           "key": "netflix:netflix:790319328319",
@@ -18618,11 +18637,19 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-05T17:57:42+00:00",
       "last_alert_at": "2026-11-05T17:57:42+00:00",
-      "collection": "missing",
+      "collection": "possible_match",
       "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "matches": [
+        {
+          "key": "lever:jobgether:496ab1bd-f5bf-4611-bc32-28ca6602e515",
+          "title": "Staff Technical Program Manager",
+          "company": "jobgether",
+          "url": "https://jobs.lever.co/jobgether/496ab1bd-f5bf-4611-bc32-28ca6602e515",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4486578282",
@@ -21603,10 +21630,8 @@
       "first_alert_at": "2026-11-13T23:54:43+00:00",
       "last_alert_at": "2026-11-13T23:54:43+00:00",
       "collection": "possible_match",
-      "assessment": "assessed",
-      "verdicts": [
-        "Middle"
-      ],
+      "assessment": "reassessment_pending",
+      "verdicts": [],
       "matches": [
         {
           "key": "netflix:netflix:790319484232",
@@ -25890,17 +25915,17 @@
       ],
       "matches": [
         {
-          "key": "greenhouse:mongodb:8399041",
-          "title": "Staff Technical Program Manager, Growth",
-          "company": "mongodb",
-          "url": "https://www.mongodb.com/careers/job/?gh_jid=8399041",
-          "assessment_date_eligible": true
-        },
-        {
           "key": "greenhouse:mongodb:8355201",
           "title": "Staff Technical Program Manager, Growth",
           "company": "mongodb",
           "url": "https://www.mongodb.com/careers/job/?gh_jid=8355201",
+          "assessment_date_eligible": true
+        },
+        {
+          "key": "greenhouse:mongodb:8399041",
+          "title": "Staff Technical Program Manager, Growth",
+          "company": "mongodb",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8399041",
           "assessment_date_eligible": true
         }
       ],
@@ -27082,11 +27107,19 @@
       "employer_urls": [],
       "first_alert_at": "2026-11-26T23:54:43+00:00",
       "last_alert_at": "2026-11-26T23:54:43+00:00",
-      "collection": "missing",
+      "collection": "possible_match",
       "assessment": "not_assessed",
       "verdicts": [],
-      "matches": [],
-      "reason": "Employer URL still needs resolution; this is a lead, not an assessed job."
+      "matches": [
+        {
+          "key": "workday:kla:/job/Milpitas-CA/Sr-Technical-Project-Manager_2643617",
+          "title": "Sr. Technical Project Manager",
+          "company": "kla",
+          "url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Milpitas-CA/Sr-Technical-Project-Manager_2643617",
+          "assessment_date_eligible": true
+        }
+      ],
+      "reason": "Title/company similarity is not proof of the same requisition."
     },
     {
       "linkedin_id": "4493478087",
