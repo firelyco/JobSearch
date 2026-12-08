@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T07:21:06.402560+00:00",
   "counts": {
     "found": 76,
-    "eligible": 27,
-    "completed": 20,
+    "eligible": 26,
+    "completed": 21,
     "strong": 7,
-    "middle": 7,
+    "middle": 8,
     "pass": 6,
     "waiting": 0,
     "processing": 0,
-    "blocked": 7,
-    "excluded": 49,
+    "blocked": 5,
+    "excluded": 50,
     "unverified_links": 0
   },
   "members": [
@@ -762,9 +762,9 @@
       "url": "https://ngc.wd1.myworkdayjobs.com/en-US/Northrop_Grumman_External_Site/job/United-States-California-Sunnyvale/Engineering-Program-Manager-Level-4_R10253036",
       "source": "workday",
       "job_snapshot_hash": "3fc49c1f9b0279d574fbf546f95910d54cb16830901727d4f307f1f45c1f44d1",
-      "eligible": true,
-      "status": "blocked",
-      "reason": "Paid retry budget exhausted; review required.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -840,9 +840,9 @@
       "source": "workday",
       "job_snapshot_hash": "169ef18822eb9f5d9129282965201507e45411f50ab63e09eb3ea4d33be2125e",
       "eligible": true,
-      "status": "blocked",
-      "reason": "Paid retry budget exhausted; review required.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:walmart:/job/USA-SUNNYVALE-TECH-CORNERS-BLDG-6-CA-SUNNYVALE-Home-Office/Staff--Technical-Program-Manager_R-2728924",
@@ -1575,21 +1575,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T17:32:41.262234+00:00",
+  "checked_at": "2026-12-08T17:33:40.555734+00:00",
   "legacy_backlog": {
-    "assessed": 604,
+    "assessed": 605,
     "pending": 0,
-    "unresolved": 73,
+    "unresolved": 71,
     "in_progress": 0,
-    "total": 677,
+    "total": 676,
     "strong": 83
   },
-  "batch_id": "681616296b7efa339a1dd6f31a7492ea6cbef634f159dfa91670a35a99559f88",
+  "batch_id": "91c73b42c7511727847b607a4c205da5ec321b65f467f35514122c6ef0df1260",
   "status": "blocked",
   "input_blobs": {
     "jobs.json": "ffb7e354e2ecb4238fc7f300a02ed8b910e0b1f5",
-    "fit_scores.json": "1f3ff44d8f02b886672fd2cdf89c57c813efc607",
-    "fit_backfill.json": "f29cfbde082756e9ff5452477970b41a92e74a37",
+    "fit_scores.json": "6f4f254e8c240541b2e8e6ade8914b3f6775232b",
+    "fit_backfill.json": "8633141059ff18c0447ffcf70ac4757de6815b01",
     "meta.json": "4b38e82eb5fe665f77949957af41e6f7d40e5fd6"
   }
 }
