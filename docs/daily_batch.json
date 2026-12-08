@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T06:01:08.068298+00:00",
   "counts": {
     "found": 69,
-    "eligible": 39,
-    "completed": 6,
-    "strong": 3,
+    "eligible": 37,
+    "completed": 11,
+    "strong": 5,
     "middle": 2,
-    "pass": 1,
+    "pass": 4,
     "waiting": 22,
-    "processing": 11,
-    "blocked": 0,
-    "excluded": 30,
+    "processing": 2,
+    "blocked": 2,
+    "excluded": 32,
     "unverified_links": 0
   },
   "members": [
@@ -125,8 +125,8 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "9a721726e457eaac1add2c965d5f3b313575eadacf33b8e14120c8794361fb18",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -367,9 +367,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "24a54278be9edc88ef50229c3621432c53bd42e1022d1246b69b44e774457fd9",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Se3:vp-programmes-munich-478762",
@@ -444,9 +444,9 @@
       "source": "ashby",
       "job_snapshot_hash": "fc0817b5c1591f4992dce243d1f52bc720fc28cbbfac4a88c7ce83abc7b7cf8f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "ashby:openai:50f842ee-dcd1-4570-a9b6-bf52a9a1ad31",
@@ -466,9 +466,9 @@
       "source": "ashby",
       "job_snapshot_hash": "611b76e9d3dc637d7c050f13fd325d135ec597b2848712a3b9cf64f362c0ac96",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "ashby:swarmaero:f499200b-c74a-4334-becc-e426d210aaa1",
@@ -542,9 +542,9 @@
       "url": "https://careers.airbnb.com/positions/8458256?gh_jid=8458256",
       "source": "greenhouse",
       "job_snapshot_hash": "cfd7bc1e89ca730e3eb5a8d3d41ca2a9ad674b4497a9a0a7013edc93ee369b81",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -587,9 +587,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "1b384c0645c56ca559b1142064bba7969e330ce158ea49c8649b2733cd59f854",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "greenhouse:gitlab:8974092002",
@@ -597,9 +597,9 @@
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8974092002",
       "source": "greenhouse",
       "job_snapshot_hash": "3dec9eeaa730e08f4d3b4a44a558e69be7e6c744c28c424239af625b08880c99",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -631,9 +631,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "7260366bcd0961023ed7c636d694a3bfec044c34d79568a614b6a7ae7fe7b793",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "lever:last-energy:2095a692-029f-4990-bd86-ea30a9ef9499",
@@ -675,8 +675,8 @@
       "source": "workday",
       "job_snapshot_hash": "23c0891b926c1f3acc46e0e9eb789d655418afc150f9b7fc4bb3029aca987f76",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1473,21 +1473,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T06:36:43.941596+00:00",
+  "checked_at": "2026-12-08T06:38:08.057379+00:00",
   "legacy_backlog": {
-    "assessed": 596,
+    "assessed": 601,
     "pending": 26,
-    "unresolved": 66,
-    "in_progress": 11,
-    "total": 699,
-    "strong": 79
+    "unresolved": 68,
+    "in_progress": 2,
+    "total": 697,
+    "strong": 81
   },
-  "batch_id": "cbf83e03aa8ac9c883735e0fd166a69be3f7d4919b37a05f7a3b7beb39dad585",
+  "batch_id": "6582dbb448a1a992a8991ba08d7e2292fe40736da75aeb5465721294eab4359b",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "3d9487ec2ecd87bcc15d3d02a56188113bcafd95",
-    "fit_scores.json": "340edd73fad796f71537854e96aa74da35b92d46",
-    "fit_backfill.json": "1b9b30a992706caa392568ac4e8fcefd5d499bbe",
+    "fit_scores.json": "54854bab9b8666c6ddd2e93682c93ab830d3a638",
+    "fit_backfill.json": "2c3445a884cff8970548d1f894340e517c33f13b",
     "meta.json": "0545583d33e084addcd662e84a2ba946cc55242e"
   }
 }
