@@ -3270,15 +3270,15 @@
     ],
     "started_at": "2026-12-08T07:23:21.930709+00:00"
   },
-  "updated_at": "2026-12-08T07:46:32.309004+00:00",
+  "updated_at": "2026-12-08T07:47:46.000192+00:00",
   "throughput": {
-    "attempted": 6,
-    "completed": 0,
-    "seconds": 101.88,
-    "completed_per_minute": 0.0,
+    "attempted": 5,
+    "completed": 4,
+    "seconds": 89.84,
+    "completed_per_minute": 2.67,
     "workers": 24,
     "scheduling": "rolling",
-    "verification_checked": 0
+    "verification_checked": 17
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -6421,12 +6421,12 @@
       "pipeline_version": "remote-v1"
     },
     "workday:google:/job/US-CHI-CARP210/Program-Management-Senior-Specialist---DOME---Activation--Cloud-Next-Programs-_JR6359": {
-      "snapshot": "ad5cf4033b78aac4dbc7cce1df6c30d994d54ddfd4e823be621072dbba93b0b1",
-      "job_snapshot_hash": "ad5cf4033b78aac4dbc7cce1df6c30d994d54ddfd4e823be621072dbba93b0b1",
+      "snapshot": "3bf26a4077154151ea0fcf31aecc39f9b8c9d927f08a92d974be6b3772c36396",
+      "job_snapshot_hash": "3bf26a4077154151ea0fcf31aecc39f9b8c9d927f08a92d974be6b3772c36396",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
       "status": "complete",
-      "last_attempt_at": "2026-12-08T06:41:46.555386+00:00",
+      "last_attempt_at": "2026-12-08T07:47:05.409807+00:00",
       "pipeline_version": "remote-v1"
     },
     "lever:compassx:31a25fe2-9ac5-4293-874f-f8cdf7b07628": {
@@ -9442,12 +9442,12 @@
       "pipeline_version": "remote-v1"
     },
     "netflix:netflix:790319484232": {
-      "snapshot": "46621bb8e049d2451318302d3a401c293c146253a3177479676a30568759357d",
-      "job_snapshot_hash": "46621bb8e049d2451318302d3a401c293c146253a3177479676a30568759357d",
+      "snapshot": "943bbacb52e721be554ddcd30c0fe359e610add204dbe90306ebc8daa5c2a111",
+      "job_snapshot_hash": "943bbacb52e721be554ddcd30c0fe359e610add204dbe90306ebc8daa5c2a111",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
       "status": "complete",
-      "last_attempt_at": "2026-12-08T07:12:49.734319+00:00",
+      "last_attempt_at": "2026-12-08T07:47:05.414572+00:00",
       "pipeline_version": "remote-v1"
     },
     "greenhouse:gitlab:8928325002": {
@@ -10176,12 +10176,12 @@
       "pipeline_version": "remote-v1"
     },
     "netflix:netflix:790319328319": {
-      "snapshot": "7dfbd5064a9ade826f2426229711277045744c5eb70e1d0bd46d31311eb222c4",
-      "job_snapshot_hash": "7dfbd5064a9ade826f2426229711277045744c5eb70e1d0bd46d31311eb222c4",
+      "snapshot": "64c25621b6818e7e9f93dfa1b719f20f87451bd3e1a35aa627158f27332ddfc5",
+      "job_snapshot_hash": "64c25621b6818e7e9f93dfa1b719f20f87451bd3e1a35aa627158f27332ddfc5",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
       "status": "complete",
-      "last_attempt_at": "2026-12-08T07:12:49.750601+00:00",
+      "last_attempt_at": "2026-12-08T07:47:05.426923+00:00",
       "pipeline_version": "remote-v1"
     },
     "microsoft:microsoft:1970393557050066": {
@@ -15673,14 +15673,14 @@
       "pipeline_version": "remote-v1"
     },
     "workday:bostondynamics:/job/Waltham-Office-POST/Senior-Field-Application-Engineer_R2934": {
-      "snapshot": "73a29fe197dafcd4c593f0098c4597fc4ef6f4bc66c5d1b434edfc46f1052bbe",
-      "job_snapshot_hash": "73a29fe197dafcd4c593f0098c4597fc4ef6f4bc66c5d1b434edfc46f1052bbe",
+      "snapshot": "eb76487664436bcdade15208f94246b3a624a8d736b4fc56f4e43b7721d6ec9f",
+      "job_snapshot_hash": "eb76487664436bcdade15208f94246b3a624a8d736b4fc56f4e43b7721d6ec9f",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
-      "count": 2,
-      "status": "failed",
-      "last_attempt_at": "2026-12-03T07:10:24.013869+00:00",
+      "count": 1,
+      "status": "exhausted",
+      "last_attempt_at": "2026-12-08T07:47:05.402702+00:00",
       "pipeline_version": "remote-v1",
-      "reason": "No validated result; private retry ledger retained."
+      "reason": "Private automatic attempt budget exhausted; no new fit verdict. Manual review required."
     },
     "apple:apple:200696311": {
       "snapshot": "48a1d955af08e53d1d7ba8cce5947d0d2d0d29581373eea4f70bd0d218558f63",
@@ -17891,6 +17891,15 @@
       "count": 1,
       "status": "complete",
       "last_attempt_at": "2026-12-08T07:24:22.859171+00:00",
+      "pipeline_version": "remote-v1"
+    },
+    "workday:cohesity:/job/Santa-Clara-CA---USA-Office/Senior-Technical-Program-Manager_R05024": {
+      "snapshot": "a562bddd3e156688c68f5ce9a75123fc1d7cf5a3fb2a880b0e99628b4cc820ea",
+      "job_snapshot_hash": "a562bddd3e156688c68f5ce9a75123fc1d7cf5a3fb2a880b0e99628b4cc820ea",
+      "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
+      "count": 1,
+      "status": "complete",
+      "last_attempt_at": "2026-12-08T07:47:05.431303+00:00",
       "pipeline_version": "remote-v1"
     }
   },
