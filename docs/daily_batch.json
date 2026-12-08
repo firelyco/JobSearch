@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T06:01:08.068298+00:00",
   "counts": {
     "found": 69,
-    "eligible": 29,
-    "completed": 15,
-    "strong": 6,
-    "middle": 5,
-    "pass": 4,
-    "waiting": 10,
-    "processing": 0,
+    "eligible": 27,
+    "completed": 19,
+    "strong": 7,
+    "middle": 6,
+    "pass": 6,
+    "waiting": 0,
+    "processing": 4,
     "blocked": 4,
-    "excluded": 40,
+    "excluded": 42,
     "unverified_links": 0
   },
   "members": [
@@ -25,9 +25,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10617667/sr-manager-program-management-amz1050-16",
       "source": "amazon_jobs",
       "job_snapshot_hash": "0f6344bd60d155a0e806ec65b5c962bc10b097f5d8756d148ba6513043f2eafa",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10620935/technical-program-manager-iii-amz27045-2",
       "source": "amazon_jobs",
       "job_snapshot_hash": "bf1931b9cc40b18239f7d034e2110ff7f6856a0415bb13d32164f71388bcc759",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -136,9 +136,9 @@
       "source": "apple",
       "job_snapshot_hash": "c87ca2aeae28329025635fa8f0cf0c97368e86ffb6aabaefe653c8a8f22a9f59",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "arbeitnow:9Fin:director-of-engineering-customer-workflows-london-293543",
@@ -477,7 +477,7 @@
       "source": "ashby",
       "job_snapshot_hash": "83efbf554766a068ea37003d95e00cf55ffe53ab767cc541d4917661f3273cc8",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -609,7 +609,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "6de323f7fbcfa2477016a7261b3a62b3e3bcc8fd5500a1b24e1d26d87e3d7ae8",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -653,9 +653,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "7628e93c7ea5aea0022fa497551ebc152f365e2b9be3959b34b0346be59aec24",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:dell:304099",
@@ -664,9 +664,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "99cfd3b7462b10bc5d86bdb6995d77fdc02435575b806b1aa27dbc66fe451e38",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:capitalone:/job/McLean-VA/Senior-Director--Technical-Program-Management---Global-Payment-Network_R1006992-2",
@@ -708,7 +708,7 @@
       "source": "workday",
       "job_snapshot_hash": "f96b917160cf779daf41d5866216569b566108c78b5a56dcb6980e666821d656",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -719,9 +719,9 @@
       "source": "workday",
       "job_snapshot_hash": "98fd2959a0a2b3c1859755a431ecefa1cf95c1e420d7053d66cfe27bfcd6bcc1",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "workday:procore:/job/US---Texas/Staff-Technical-Program-Manager--Enterprise-AI_R0018941",
@@ -730,7 +730,7 @@
       "source": "workday",
       "job_snapshot_hash": "a5c271a224102f9170f66fbcf5d319405696cfb89688a17bff9d28668472cbf7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1473,21 +1473,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T06:45:50.245713+00:00",
+  "checked_at": "2026-12-08T06:46:56.204558+00:00",
   "legacy_backlog": {
-    "assessed": 605,
-    "pending": 14,
+    "assessed": 609,
+    "pending": 2,
     "unresolved": 70,
-    "in_progress": 0,
-    "total": 689,
-    "strong": 82
+    "in_progress": 6,
+    "total": 687,
+    "strong": 83
   },
-  "batch_id": "6ee890b3350054f0c190a4dc66d533b7289fe1dc1d0a60a3ff93fe6d89bb38d7",
+  "batch_id": "257816d7381ebb950af09940876cb6df1c49cbb606db4b742e60bdee06125c64",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "3d9487ec2ecd87bcc15d3d02a56188113bcafd95",
-    "fit_scores.json": "8abe1e596f272e0262bfe50ddea1d80462f84ec1",
-    "fit_backfill.json": "8b3680bf03c18b5a9928bfd06737d7d9691cfa59",
+    "fit_scores.json": "693941fa6a3e455a173e4662db6d396d37f5176a",
+    "fit_backfill.json": "a6c04f41febcb52147fd5d82919f335f13c7a119",
     "meta.json": "0545583d33e084addcd662e84a2ba946cc55242e"
   }
 }
