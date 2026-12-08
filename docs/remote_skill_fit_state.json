@@ -3177,15 +3177,15 @@
     ],
     "started_at": "2026-12-07T07:31:36.293477+00:00"
   },
-  "updated_at": "2026-12-08T06:42:53.137533+00:00",
+  "updated_at": "2026-12-08T06:43:34.322437+00:00",
   "throughput": {
-    "attempted": 0,
-    "completed": 0,
-    "seconds": 61.26,
-    "completed_per_minute": 0.0,
+    "attempted": 17,
+    "completed": 15,
+    "seconds": 147.78,
+    "completed_per_minute": 6.09,
     "workers": 24,
     "scheduling": "rolling",
-    "verification_checked": 0
+    "verification_checked": 9
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -7410,7 +7410,7 @@
       "job_snapshot_hash": "4827d5574468bb3d8e57b506f6daca1d359f0218375809e55dc55cde38acb393",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-08T06:41:46.561408+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -12530,9 +12530,10 @@
       "job_snapshot_hash": "4643b6d1cb1e0b475eff7b53916c7ace218508daeb73234477f61a807773a3f1",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-08T06:41:46.471465+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "apple:apple:200686188": {
       "snapshot": "c755cad8ba869b3a728dab43b6a74258b126a353cbeac1b7490bdb47f7c913c7",

@@ -125474,12 +125474,10 @@
       "last_seen_at": "2026-12-08T06:01:08.068298+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -125500,13 +125498,13 @@
           "source_url": "https://job-boards.greenhouse.io/stratolaunch/jobs/5453329008",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-08T06:41:46.441341+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -151347,7 +151345,7 @@
       "last_seen_at": "2026-12-08T06:01:08.068298+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -151386,7 +151384,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -190474,12 +190472,11 @@
     }
   ],
   "counts": {
-    "excluded": 1865,
-    "assessment_pending": 451,
+    "excluded": 1866,
+    "assessment_pending": 452,
     "qualified": 708,
     "unassessed": 179,
-    "closed": 22,
-    "processing": 2
+    "closed": 22
   },
   "coverage": {
     "sources": {
@@ -190542,30 +190539,30 @@
     "removed": []
   },
   "processing": {
-    "complete": 2586,
-    "waiting": 1,
-    "processing": 2,
+    "complete": 2587,
+    "waiting": 2,
+    "processing": 0,
     "blocked": 3,
     "outside_scope": 400,
     "unassessed": 179,
     "total": 3171,
-    "finished": 3165,
+    "finished": 3166,
     "percent": 99.8,
     "new_arrivals": 59,
     "started_at": "2026-12-07T07:31:36.293477+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 0,
-      "completed": 0,
-      "seconds": 61.26,
-      "completed_per_minute": 0.0,
+      "attempted": 17,
+      "completed": 15,
+      "seconds": 147.78,
+      "completed_per_minute": 6.09,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 0
+      "verification_checked": 9
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-08T06:42:53.137533+00:00",
+  "assessment_updated_at": "2026-12-08T06:43:34.322437+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
