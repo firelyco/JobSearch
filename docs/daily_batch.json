@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T06:01:08.068298+00:00",
   "counts": {
     "found": 69,
-    "eligible": 40,
-    "completed": 5,
+    "eligible": 39,
+    "completed": 6,
     "strong": 3,
-    "middle": 1,
+    "middle": 2,
     "pass": 1,
-    "waiting": 30,
-    "processing": 5,
+    "waiting": 22,
+    "processing": 11,
     "blocked": 0,
-    "excluded": 29,
+    "excluded": 30,
     "unverified_links": 0
   },
   "members": [
@@ -125,7 +125,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "9a721726e457eaac1add2c965d5f3b313575eadacf33b8e14120c8794361fb18",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -367,7 +367,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "24a54278be9edc88ef50229c3621432c53bd42e1022d1246b69b44e774457fd9",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -444,7 +444,7 @@
       "source": "ashby",
       "job_snapshot_hash": "fc0817b5c1591f4992dce243d1f52bc720fc28cbbfac4a88c7ce83abc7b7cf8f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -466,7 +466,7 @@
       "source": "ashby",
       "job_snapshot_hash": "611b76e9d3dc637d7c050f13fd325d135ec597b2848712a3b9cf64f362c0ac96",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,7 +543,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "cfd7bc1e89ca730e3eb5a8d3d41ca2a9ad674b4497a9a0a7013edc93ee369b81",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -553,9 +553,9 @@
       "url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5319238007",
       "source": "greenhouse",
       "job_snapshot_hash": "c60b39793cbce57b9e79d1c413cfd3c90889a14c8141db5432de5f5c5fd57adb",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -587,7 +587,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "1b384c0645c56ca559b1142064bba7969e330ce158ea49c8649b2733cd59f854",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -598,7 +598,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "3dec9eeaa730e08f4d3b4a44a558e69be7e6c744c28c424239af625b08880c99",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -631,7 +631,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "7260366bcd0961023ed7c636d694a3bfec044c34d79568a614b6a7ae7fe7b793",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -774,9 +774,9 @@
       "source": "workday",
       "job_snapshot_hash": "30696c9dcbed3e693fbf0ef182fa799970df48946df983d89854bc5772042fef",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     }
   ],
   "link_ids": [],
@@ -1473,21 +1473,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T06:35:16.688602+00:00",
+  "checked_at": "2026-12-08T06:36:43.941596+00:00",
   "legacy_backlog": {
-    "assessed": 595,
-    "pending": 34,
+    "assessed": 596,
+    "pending": 26,
     "unresolved": 66,
-    "in_progress": 5,
-    "total": 700,
+    "in_progress": 11,
+    "total": 699,
     "strong": 79
   },
-  "batch_id": "813c42d1c9159d82c00e06ba9e53bfbf4263ab7ebbd0b63ce5bc7c9137f2f8cd",
+  "batch_id": "cbf83e03aa8ac9c883735e0fd166a69be3f7d4919b37a05f7a3b7beb39dad585",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "3d9487ec2ecd87bcc15d3d02a56188113bcafd95",
-    "fit_scores.json": "59f1a633f9cbd9f26d672285d95ed529ac1cfe42",
-    "fit_backfill.json": "b6887850069c72579bb9534ca94adcbb0f619d31",
+    "fit_scores.json": "340edd73fad796f71537854e96aa74da35b92d46",
+    "fit_backfill.json": "1b9b30a992706caa392568ac4e8fcefd5d499bbe",
     "meta.json": "0545583d33e084addcd662e84a2ba946cc55242e"
   }
 }
