@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T06:01:08.068298+00:00",
   "counts": {
     "found": 69,
-    "eligible": 27,
+    "eligible": 24,
     "completed": 19,
     "strong": 7,
     "middle": 6,
     "pass": 6,
     "waiting": 0,
-    "processing": 4,
-    "blocked": 4,
-    "excluded": 42,
+    "processing": 0,
+    "blocked": 5,
+    "excluded": 45,
     "unverified_links": 0
   },
   "members": [
@@ -477,8 +477,8 @@
       "source": "ashby",
       "job_snapshot_hash": "83efbf554766a068ea37003d95e00cf55ffe53ab767cc541d4917661f3273cc8",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -608,9 +608,9 @@
       "url": "https://job-boards.greenhouse.io/group14/jobs/5222388007",
       "source": "greenhouse",
       "job_snapshot_hash": "6de323f7fbcfa2477016a7261b3a62b3e3bcc8fd5500a1b24e1d26d87e3d7ae8",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -707,9 +707,9 @@
       "url": "https://procore.wd12.myworkdayjobs.com/en-US/Procore_External_Careers/job/US---Texas---Austin/Staff-Security-Engineer_R0018148",
       "source": "workday",
       "job_snapshot_hash": "f96b917160cf779daf41d5866216569b566108c78b5a56dcb6980e666821d656",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -729,9 +729,9 @@
       "url": "https://procore.wd12.myworkdayjobs.com/en-US/Procore_External_Careers/job/US---Texas/Staff-Technical-Program-Manager--Enterprise-AI_R0018941",
       "source": "workday",
       "job_snapshot_hash": "a5c271a224102f9170f66fbcf5d319405696cfb89688a17bff9d28668472cbf7",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1473,21 +1473,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T06:46:56.204558+00:00",
+  "checked_at": "2026-12-08T06:48:07.084333+00:00",
   "legacy_backlog": {
-    "assessed": 609,
-    "pending": 2,
-    "unresolved": 70,
-    "in_progress": 6,
-    "total": 687,
+    "assessed": 611,
+    "pending": 0,
+    "unresolved": 71,
+    "in_progress": 2,
+    "total": 684,
     "strong": 83
   },
-  "batch_id": "257816d7381ebb950af09940876cb6df1c49cbb606db4b742e60bdee06125c64",
-  "status": "assessing",
+  "batch_id": "e2de27ad387c8e4b4c46f76374372e0e2007167d6863cd2ec8743ff582f84308",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "3d9487ec2ecd87bcc15d3d02a56188113bcafd95",
-    "fit_scores.json": "693941fa6a3e455a173e4662db6d396d37f5176a",
-    "fit_backfill.json": "a6c04f41febcb52147fd5d82919f335f13c7a119",
+    "fit_scores.json": "e06b3c069572fb295cc83fac96d3775750520b35",
+    "fit_backfill.json": "84859ae1160abe2543b846e999ceb58ad1bfd241",
     "meta.json": "0545583d33e084addcd662e84a2ba946cc55242e"
   }
 }
