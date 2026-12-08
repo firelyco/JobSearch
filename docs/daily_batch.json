@@ -7,15 +7,15 @@
   "collection_at": "2026-12-08T06:01:08.068298+00:00",
   "counts": {
     "found": 69,
-    "eligible": 41,
-    "completed": 1,
-    "strong": 0,
+    "eligible": 40,
+    "completed": 5,
+    "strong": 3,
     "middle": 1,
-    "pass": 0,
-    "waiting": 29,
-    "processing": 11,
+    "pass": 1,
+    "waiting": 30,
+    "processing": 5,
     "blocked": 0,
-    "excluded": 28,
+    "excluded": 29,
     "unverified_links": 0
   },
   "members": [
@@ -125,7 +125,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "9a721726e457eaac1add2c965d5f3b313575eadacf33b8e14120c8794361fb18",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -301,9 +301,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "a787d2213b6aa6543eb976dcab2ebd48fe5f25ce02b70155a08dc8a5168d9a77",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Pingidentity:senior-technical-support-engineer-ii-sydney-australia-96025",
@@ -488,9 +488,9 @@
       "source": "google",
       "job_snapshot_hash": "fec85d2a6f60c0734488e424ebb10db907262ac32218e8536457dc6e6164f32d",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "google:google:105725921377297094",
@@ -564,9 +564,9 @@
       "url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5319352007",
       "source": "greenhouse",
       "job_snapshot_hash": "5c9450353394a700e7b7799c361e08c59f0132f8fc179b44486a04d16bec737b",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -620,9 +620,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "dc559f5f2f7141c17affdf9c86c6dce35bd71dd90d16e913cd91a43fcc6a85e5",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "greenhouse:tenstorrent:5319016007",
@@ -697,9 +697,9 @@
       "source": "workday",
       "job_snapshot_hash": "aba498daddae76e5f300c18fc5867c760b4d1f9c76b7d72b89b0900cfa027e10",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "workday:procore:/job/US---Texas---Austin/Staff-Security-Engineer_R0018148",
@@ -1473,21 +1473,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-08T06:33:55.438055+00:00",
+  "checked_at": "2026-12-08T06:35:16.688602+00:00",
   "legacy_backlog": {
-    "assessed": 591,
-    "pending": 33,
+    "assessed": 595,
+    "pending": 34,
     "unresolved": 66,
-    "in_progress": 11,
-    "total": 701,
-    "strong": 76
+    "in_progress": 5,
+    "total": 700,
+    "strong": 79
   },
-  "batch_id": "181dd7ddadd6cf550c15623d6eb4104cf9a0772d958ec5470d1cc1d1a30238f4",
+  "batch_id": "813c42d1c9159d82c00e06ba9e53bfbf4263ab7ebbd0b63ce5bc7c9137f2f8cd",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "3d9487ec2ecd87bcc15d3d02a56188113bcafd95",
-    "fit_scores.json": "54a0b255ff46d172af5d6f4d548591a05bc80809",
-    "fit_backfill.json": "c44556fbb7fefac67097f1e4d439de5d7b4c609d",
+    "fit_scores.json": "59f1a633f9cbd9f26d672285d95ed529ac1cfe42",
+    "fit_backfill.json": "b6887850069c72579bb9534ca94adcbb0f619d31",
     "meta.json": "0545583d33e084addcd662e84a2ba946cc55242e"
   }
 }
