@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:01:05.132458+00:00",
   "counts": {
     "found": 123,
-    "eligible": 62,
-    "completed": 6,
-    "strong": 1,
-    "middle": 4,
+    "eligible": 59,
+    "completed": 9,
+    "strong": 2,
+    "middle": 6,
     "pass": 1,
-    "waiting": 45,
-    "processing": 11,
+    "waiting": 47,
+    "processing": 3,
     "blocked": 0,
-    "excluded": 61,
+    "excluded": 64,
     "unverified_links": 0
   },
   "members": [
@@ -740,9 +740,9 @@
       "url": "https://boards.greenhouse.io/andurilindustries/jobs/5320914007?gh_jid=5320914007",
       "source": "greenhouse",
       "job_snapshot_hash": "5f8ce64db9b068fcebd8dc46af11cc1958f4f4ace0456ab5d9699cc1ad92957e",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1027,7 +1027,7 @@
       "source": "lever",
       "job_snapshot_hash": "e6a9ec9eca94382e22c2268b6641c7580910e0ad048198910103a0c0e767e5c1",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1037,9 +1037,9 @@
       "url": "https://jobs.lever.co/jobgether/40a3f2d1-21aa-444b-9ebe-3469b0e8945e",
       "source": "lever",
       "job_snapshot_hash": "7364f4fe9c8d2d29f52b59e33a59243001288ea32739226412d3731ce32443b3",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1059,9 +1059,9 @@
       "url": "https://jobs.lever.co/jobgether/a7ef1cbe-610b-463a-a598-d3d1b98efef9",
       "source": "lever",
       "job_snapshot_hash": "9b9110405dbb1070fd405f8005bbb5fa0a595bb22de74f8b2fbffe6186cc6082",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1071,9 +1071,9 @@
       "source": "lever",
       "job_snapshot_hash": "ec50c4a548038314b1677df1e27e033c6eb2dad3526556a0c873db13860b57f8",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393556939562",
@@ -1148,9 +1148,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "a34405c5e8819cb31125a30b61bf599f82dc65ec7ee7de633af3c52f5247d2b0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "microsoft:microsoft:1970393557078553",
@@ -1181,7 +1181,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "97765bd188d6abbba5282cf5d2c6a50d1cac6d019267e2c134a758d3938a042c",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1357,9 +1357,9 @@
       "source": "workday",
       "job_snapshot_hash": "9f14795c4cc5f07da23a25ac3264cc0ed58b452ec75b2e996ec4027fec00b43e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:wgu:/job/Salt-Lake-City-UT/Senior-Technical-Program-Manager_JR-026701",
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:23:38.123227+00:00",
+  "checked_at": "2026-12-09T06:24:43.734890+00:00",
   "legacy_backlog": {
-    "assessed": 598,
-    "pending": 57,
+    "assessed": 601,
+    "pending": 59,
     "unresolved": 71,
-    "in_progress": 11,
-    "total": 737,
-    "strong": 83
+    "in_progress": 3,
+    "total": 734,
+    "strong": 84
   },
-  "batch_id": "77fd07c29d4e864bdd6481698e91949ebe63119562b7b6f24a3cfedba2b9b842",
+  "batch_id": "ef1f963a6adf9f73885461d0381a0df3e39823f90e78876a69a11e3b43ebc8bc",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "306f86fc0ec8b8c786aa7b12fa815770c33d7a14",
-    "fit_backfill.json": "1c4c3f71f94eefb334dd9bb124688b3be3396910",
+    "fit_scores.json": "0c85f51064034f887829d6b283ecbf7c3dfedfb7",
+    "fit_backfill.json": "d2e91a86e82a7d1eae8e26d0d42e1b81c060e5ef",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
