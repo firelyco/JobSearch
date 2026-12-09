@@ -1732,7 +1732,7 @@
       "last_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -1779,7 +1779,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -6077,11 +6077,10 @@
       "last_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -6110,13 +6109,13 @@
           "source_url": "https://www.mongodb.com/careers/job/?gh_jid=8412225",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-09T06:33:48.493290+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -7979,7 +7978,7 @@
       "last_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -8011,7 +8010,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "manager",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -53628,12 +53627,10 @@
       "last_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -53654,13 +53651,13 @@
           "source_url": "https://citi.wd5.myworkdayjobs.com/en-US/2/job/Tampa-Florida-United-States/Program-Management-Sr-Program-Manager_261003770",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-09T06:33:48.493290+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -198601,10 +198598,9 @@
     }
   ],
   "counts": {
-    "excluded": 1919,
-    "assessment_pending": 482,
+    "excluded": 1921,
+    "assessment_pending": 484,
     "qualified": 741,
-    "processing": 4,
     "unassessed": 194,
     "closed": 24
   },
@@ -198669,30 +198665,30 @@
     "removed": []
   },
   "processing": {
-    "complete": 2663,
-    "waiting": 2,
-    "processing": 4,
+    "complete": 2665,
+    "waiting": 4,
+    "processing": 0,
     "blocked": 1,
     "outside_scope": 402,
     "unassessed": 194,
     "total": 3266,
-    "finished": 3259,
+    "finished": 3261,
     "percent": 99.8,
     "new_arrivals": 99,
     "started_at": "2026-12-08T07:50:44.729670+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 0,
-      "completed": 0,
-      "seconds": 63.86,
-      "completed_per_minute": 0.0,
+      "attempted": 51,
+      "completed": 44,
+      "seconds": 179.28,
+      "completed_per_minute": 14.73,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 0
+      "verification_checked": 5
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-09T06:34:48.375138+00:00",
+  "assessment_updated_at": "2026-12-09T06:36:11.424510+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",

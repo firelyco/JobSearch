@@ -3272,15 +3272,15 @@
     ],
     "started_at": "2026-12-08T07:50:44.729670+00:00"
   },
-  "updated_at": "2026-12-09T06:34:48.375138+00:00",
+  "updated_at": "2026-12-09T06:36:11.424510+00:00",
   "throughput": {
-    "attempted": 0,
-    "completed": 0,
-    "seconds": 63.86,
-    "completed_per_minute": 0.0,
+    "attempted": 51,
+    "completed": 44,
+    "seconds": 179.28,
+    "completed_per_minute": 14.73,
     "workers": 24,
     "scheduling": "rolling",
-    "verification_checked": 0
+    "verification_checked": 5
   },
   "attempts": {
     "greenhouse:wonderschool:7792214003": {
@@ -7360,9 +7360,10 @@
       "job_snapshot_hash": "37c5a04b40f05ad470a9a8aa983021b8e46fd1e41d695820639a13c3f8f1bae2",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-09T06:33:58.303833+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "apple:apple:200690185": {
       "snapshot": "51200054d6c740fbecf840a2fe299e720c961e97de5ab7d4c632c57c69ae111c",
@@ -17244,9 +17245,10 @@
       "job_snapshot_hash": "1a634b4c59fca5cf399e7f15a02100bc3855defc7483c72c153ab6f67eca3da7",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-09T06:33:48.646722+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "workday:ouryahoo:/job/United-States-of-America/Distinguished-Technical-Program-Manager--Yahoo-DSP-Engineering_JR0027662": {
       "snapshot": "aba498daddae76e5f300c18fc5867c760b4d1f9c76b7d72b89b0900cfa027e10",
@@ -17390,7 +17392,7 @@
       "job_snapshot_hash": "4b69d8cbb60b9369d0e9f7ca7b61a28fd85769d6f4e3910b621f37c9950cab33",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:33:48.614698+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -17938,7 +17940,7 @@
       "job_snapshot_hash": "4d27dab83f3e3d5634abdd418c47355f6bcfddf33d812ce030490e2ec224dd2f",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:33:48.581718+00:00",
       "pipeline_version": "remote-v1"
     },
