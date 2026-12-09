@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:51:02.198662+00:00",
   "counts": {
     "found": 139,
-    "eligible": 50,
-    "completed": 34,
+    "eligible": 49,
+    "completed": 35,
     "strong": 6,
-    "middle": 17,
+    "middle": 18,
     "pass": 11,
     "waiting": 0,
-    "processing": 10,
+    "processing": 8,
     "blocked": 6,
-    "excluded": 89,
+    "excluded": 90,
     "unverified_links": 0
   },
   "members": [
@@ -751,9 +751,9 @@
       "url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5321132007",
       "source": "greenhouse",
       "job_snapshot_hash": "1a718838d0febffaf05b942a23a07e616e4bf9974d8f69fe6d41bed043f4d5bd",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1390,9 +1390,9 @@
       "source": "workday",
       "job_snapshot_hash": "df20b08ecb2fe30b996247eb52c65aba64c0e972db469bac90dc57a9aa4320ba",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:mymoose:/job/Northern-Ireland---Belfast/Senior-Technical-Program-Manager_R12656",
@@ -2418,21 +2418,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T07:15:22.068223+00:00",
+  "checked_at": "2026-12-09T07:16:31.141804+00:00",
   "legacy_backlog": {
-    "assessed": 622,
-    "pending": 2,
+    "assessed": 624,
+    "pending": 0,
     "unresolved": 76,
-    "in_progress": 11,
-    "total": 711,
+    "in_progress": 10,
+    "total": 710,
     "strong": 88
   },
-  "batch_id": "97e244c6be6bc54cf1c6d0b2d1c3d10cda21c8171416658498a89aa29b54e0d1",
+  "batch_id": "924bbdbeddcb262b5102dd46581174c870e62bc1a8ffa284a77360d79cd157ce",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "12e6b36b5caa01a1de9483d362a76c5c882db5ca",
-    "fit_scores.json": "225daea26f9108cb674ca49a92f3f1e88d479516",
-    "fit_backfill.json": "1fb5dfe1699fc68d4ae5528ccc9fb30ecf619933",
+    "fit_scores.json": "9f798faf34efdabc7865d1d3e944f6eec9cabfde",
+    "fit_backfill.json": "830008c83e6b3c253a7a7524853a3e5bb4667d7f",
     "meta.json": "a2020ac18ab44dbaef0dca9e6df55216b9d4034d"
   }
 }
