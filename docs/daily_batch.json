@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:01:05.132458+00:00",
   "counts": {
     "found": 123,
-    "eligible": 44,
-    "completed": 26,
+    "eligible": 39,
+    "completed": 30,
     "strong": 5,
-    "middle": 12,
-    "pass": 9,
+    "middle": 14,
+    "pass": 11,
     "waiting": 3,
-    "processing": 10,
+    "processing": 1,
     "blocked": 5,
-    "excluded": 79,
+    "excluded": 84,
     "unverified_links": 0
   },
   "members": [
@@ -25,9 +25,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10601351/senior-technical-program-manager-amazon-travel-events",
       "source": "amazon_jobs",
       "job_snapshot_hash": "9cb495f444cdcfb015599a868b8bc4900592803f0449707e0cb7b3792c238630",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10619320/senior-technical-program-manager-data-center-engineering-global-integrated-facilities-team",
       "source": "amazon_jobs",
       "job_snapshot_hash": "f7b22466979e8e70166fd92d99c57045607c2e8f2705df199d356effeef10650",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -806,9 +806,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/7612137003",
       "source": "greenhouse",
       "job_snapshot_hash": "9f15d434db7dfcfc1dce476740943284325231e78765e9199097a8734e64b249",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -872,9 +872,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/8015911003",
       "source": "greenhouse",
       "job_snapshot_hash": "08d6bd89cc763fd87be08f83257620a49ebab4a3e2ec98cc393553a44c9a820a",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -917,9 +917,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "e3e3055657214b0bc94827c3a59654333bb79965327a2261746a2c67f2c9a3e0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:axon:8205772003",
@@ -927,9 +927,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/8205772003",
       "source": "greenhouse",
       "job_snapshot_hash": "2ecfd6d6afd455bb895c38b76f06afc3db5defdf589334b9feffd9dd5aa0b66e",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -950,9 +950,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "20e50e112bdfe176ae4691d22c9a8d8185c0eb72de5e7a82e4538034c7954946",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:globalizationpartners:8214161003",
@@ -972,9 +972,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "dd19d60e80bd9998626efc28193552082c5a2d3133ad1935d597a64e5b700fac",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "greenhouse:okta:8293675",
@@ -983,9 +983,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "ddb62971fa08007ea8f40cb445077e3d0e762eb9f762284c83c24c8a4ae0066a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "greenhouse:okta:8411878",
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:39:27.915741+00:00",
+  "checked_at": "2026-12-09T06:40:28.164409+00:00",
   "legacy_backlog": {
-    "assessed": 620,
+    "assessed": 624,
     "pending": 9,
     "unresolved": 76,
-    "in_progress": 10,
-    "total": 715,
+    "in_progress": 1,
+    "total": 710,
     "strong": 87
   },
-  "batch_id": "68b1a38da3ea2ff5428215e113e2674dfd1342467e4c88d5bab2acf82047c0bf",
+  "batch_id": "109731058a1559be92c4492450eb474e86f473a463e9b894777d132a5bd95e6d",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "bd8ba319a6b066189e0921ac015ae5c2ef8fcbb9",
-    "fit_backfill.json": "a08ad96dcee970a7e1696a4ac669cfc241d59001",
+    "fit_scores.json": "e10c9527204068bd1f34386d0950b837af215ed1",
+    "fit_backfill.json": "3a751a8e7b9c9a643255813df6c9292cb0144a90",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
