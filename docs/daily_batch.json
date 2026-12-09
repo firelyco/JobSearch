@@ -8,13 +8,13 @@
   "counts": {
     "found": 123,
     "eligible": 59,
-    "completed": 9,
+    "completed": 11,
     "strong": 2,
     "middle": 6,
-    "pass": 1,
-    "waiting": 47,
-    "processing": 3,
-    "blocked": 0,
+    "pass": 3,
+    "waiting": 36,
+    "processing": 10,
+    "blocked": 2,
     "excluded": 64,
     "unverified_links": 0
   },
@@ -147,7 +147,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "bf1cdc9002d43f454cb6e6a451b43e4ed36cc594aab405d413891aa6f3305c57",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -158,7 +158,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "1f982d68023c1a1e1eacd19a548553677d8e61a83e1e32b12a0aad70d359852f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -169,7 +169,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "525f4587982f83e5a26203b33f7f5c4c37cf51d1990fb0e03d2455807618b974",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -191,7 +191,7 @@
       "source": "apple",
       "job_snapshot_hash": "addab3f7fc6de6485f3d96fdbd59ada59d3eaca2602786b491d5ce91731c599c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -202,7 +202,7 @@
       "source": "apple",
       "job_snapshot_hash": "df705aa9bf2e162c68edc304f18159eccd9d643bb4ae4f95f7b75b05f5197805",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -939,7 +939,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "ee745d3557b8a4c3f51192f91dfd2b3177593fe4691ca2b5c3b27979261c52f9",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1027,8 +1027,8 @@
       "source": "lever",
       "job_snapshot_hash": "e6a9ec9eca94382e22c2268b6641c7580910e0ad048198910103a0c0e767e5c1",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1126,7 +1126,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "ae60239991105073e64f7c8145d17f60c47208d1fb25502d94c9c4d2d76260f0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1159,7 +1159,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "0f2e3a0ace1700b83d43abf9b62aa8e07cbc18bab7fe5e5c5fea6f8ede230d99",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1181,8 +1181,8 @@
       "source": "microsoft",
       "job_snapshot_hash": "97765bd188d6abbba5282cf5d2c6a50d1cac6d019267e2c134a758d3938a042c",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1214,7 +1214,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "b831f8d39026ff8c8e99358099e8f1f16ef3e315adb9cf174909f2304a756afc",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1324,9 +1324,9 @@
       "source": "workday",
       "job_snapshot_hash": "b03996be47877261c94fdcc61ce5e728bbdbe518f87ff414109e7b2e4327876e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:capitalone:/job/McLean-VA/Director--Technical-Program-Manager_R1006674-1",
@@ -1335,9 +1335,9 @@
       "source": "workday",
       "job_snapshot_hash": "5f09368ee963668cc336d001162fa42082401af221cdb934f29a4a537e562b1e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:citi:/job/Irving-Texas-United-States/Lead-Technical-Program-Manager--Fraud-Technology_261003872",
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:24:43.734890+00:00",
+  "checked_at": "2026-12-09T06:25:52.791656+00:00",
   "legacy_backlog": {
-    "assessed": 601,
-    "pending": 59,
-    "unresolved": 71,
-    "in_progress": 3,
+    "assessed": 603,
+    "pending": 48,
+    "unresolved": 73,
+    "in_progress": 10,
     "total": 734,
     "strong": 84
   },
-  "batch_id": "ef1f963a6adf9f73885461d0381a0df3e39823f90e78876a69a11e3b43ebc8bc",
+  "batch_id": "e75f085bf9efcaa44919ab7446537148707d7909480e121a9359a800a0d4e952",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "0c85f51064034f887829d6b283ecbf7c3dfedfb7",
-    "fit_backfill.json": "d2e91a86e82a7d1eae8e26d0d42e1b81c060e5ef",
+    "fit_scores.json": "9586a09d7d0c4a14780d13dac297615553bae14a",
+    "fit_backfill.json": "93984acfb436b20fc79d524b3d79673467c0d82a",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
