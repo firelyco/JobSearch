@@ -3370,12 +3370,12 @@
     ],
     "started_at": "2026-12-09T06:47:41.314390+00:00"
   },
-  "updated_at": "2026-12-09T06:51:06.224889+00:00",
+  "updated_at": "2026-12-09T06:52:37.759795+00:00",
   "throughput": {
-    "attempted": 4,
-    "completed": 1,
-    "seconds": 100.34,
-    "completed_per_minute": 0.6,
+    "attempted": 74,
+    "completed": 64,
+    "seconds": 284.23,
+    "completed_per_minute": 13.51,
     "workers": 24,
     "scheduling": "rolling",
     "verification_checked": 0
@@ -18520,7 +18520,7 @@
       "job_snapshot_hash": "9f8da843172601df9e73e01910ed3173654772969f321c5306140e22c3133769",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:49:58.716466+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -18665,7 +18665,7 @@
       "job_snapshot_hash": "1910b8944e1c31b33a408f5060d41cb1cf1a1c20a4fa1ddff598bb02c17d5982",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:50:24.834606+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -18674,9 +18674,10 @@
       "job_snapshot_hash": "49122c55f6d987b02c088503a3d881027688dc00b5f0a8626bd3e76b0e39b278",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-09T06:50:29.932996+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "oracle_cloud:oracle:349611": {
       "snapshot": "931008a0ecf5b3d83861c8dbc4db84871a04a8eb35a4e004fa256c89f9a3cf2e",
@@ -18692,7 +18693,7 @@
       "job_snapshot_hash": "e3e3055657214b0bc94827c3a59654333bb79965327a2261746a2c67f2c9a3e0",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:50:33.185400+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -18701,7 +18702,7 @@
       "job_snapshot_hash": "2ecfd6d6afd455bb895c38b76f06afc3db5defdf589334b9feffd9dd5aa0b66e",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:50:36.072447+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -18710,7 +18711,7 @@
       "job_snapshot_hash": "08d6bd89cc763fd87be08f83257620a49ebab4a3e2ec98cc393553a44c9a820a",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "complete",
       "last_attempt_at": "2026-12-09T06:50:36.953884+00:00",
       "pipeline_version": "remote-v1"
     },
@@ -18719,18 +18720,20 @@
       "job_snapshot_hash": "9f15d434db7dfcfc1dce476740943284325231e78765e9199097a8734e64b249",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-09T06:50:37.831157+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     },
     "greenhouse:dominodatalab:8325816": {
       "snapshot": "20e50e112bdfe176ae4691d22c9a8d8185c0eb72de5e7a82e4538034c7954946",
       "job_snapshot_hash": "20e50e112bdfe176ae4691d22c9a8d8185c0eb72de5e7a82e4538034c7954946",
       "context_hash": "86f8097cb23bf779d15c6ddc2c40c1941a5563d04de9e1e8794e0f55cb9f9cca",
       "count": 1,
-      "status": "processing",
+      "status": "failed",
       "last_attempt_at": "2026-12-09T06:50:38.045673+00:00",
-      "pipeline_version": "remote-v1"
+      "pipeline_version": "remote-v1",
+      "reason": "No validated result; private retry ledger retained."
     }
   },
   "source_retry_keys": [],
