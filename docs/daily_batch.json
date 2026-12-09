@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:01:05.132458+00:00",
   "counts": {
     "found": 123,
-    "eligible": 39,
-    "completed": 30,
-    "strong": 5,
+    "eligible": 37,
+    "completed": 31,
+    "strong": 6,
     "middle": 14,
     "pass": 11,
     "waiting": 0,
-    "processing": 4,
-    "blocked": 5,
-    "excluded": 84,
+    "processing": 0,
+    "blocked": 6,
+    "excluded": 86,
     "unverified_links": 0
   },
   "members": [
@@ -839,9 +839,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/7933317003",
       "source": "greenhouse",
       "job_snapshot_hash": "977d121b0364ac5a98b89c4704244165fbecbbc62ac6b0d7dd3f153e318eddb5",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -861,9 +861,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/7994974003",
       "source": "greenhouse",
       "job_snapshot_hash": "1722ab459e57e4ebc36a204104e57a7993eb3a98fec48f9f27353fa851b30454",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -906,9 +906,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "548d5ec38fd27c8c1c3629bd905071571dc95c0dd8e2674ffb89aa0d2c6b49bc",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "greenhouse:axon:8042001003",
@@ -1368,8 +1368,8 @@
       "source": "workday",
       "job_snapshot_hash": "eb9b9d2960f2e0df583b13a0de2d9bdad14b73cf945c7241e84791f83ebc6a94",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     }
   ],
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:41:59.530582+00:00",
+  "checked_at": "2026-12-09T06:42:48.946996+00:00",
   "legacy_backlog": {
-    "assessed": 624,
+    "assessed": 627,
     "pending": 0,
-    "unresolved": 76,
-    "in_progress": 8,
-    "total": 708,
-    "strong": 87
+    "unresolved": 78,
+    "in_progress": 0,
+    "total": 705,
+    "strong": 88
   },
-  "batch_id": "8d775ff6fbdb6a3d84881f237dcf5176a3c2c85015cddf41af800598d27cda60",
-  "status": "assessing",
+  "batch_id": "e4daea046ffb54a99a6cd094b2493ee54750252ba2d7df8b0160b14df178430d",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "bcb7a075bc7d1cd19c08aea815cd9e0f9f4e4345",
-    "fit_backfill.json": "1dac61bf3aaccd5ebfb8eeffe53141b0a21647c4",
+    "fit_scores.json": "ebb5eeb077969d304308af46e99c59649638b734",
+    "fit_backfill.json": "ad3e8ae874fe5d9b268fcf0dc8458d2fe2c1b1e5",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
