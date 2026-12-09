@@ -1016,14 +1016,14 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Posting is absent from the current collection or its source is unavailable; open status needs verification.",
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1050,7 +1050,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -1076,14 +1076,12 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
           "Posting is absent from the current collection or its source is unavailable; open status needs verification.",
           "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1104,13 +1102,13 @@
           "source_url": "https://comcast.wd115.myworkdayjobs.com/en-US/Comcast_Careers/job/PA---Philadelphia-1701-John-F-Kennedy-Blvd/Director--PMO-Governance---Prioritization_R447332-1",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "director",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -1183,6 +1181,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -1215,8 +1214,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/New-York-New-York-United-States/Program-Management-Lead_261014475",
@@ -1900,12 +1898,10 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1934,13 +1930,13 @@
           "source_url": "https://job-boards.greenhouse.io/altentechnologyusa/jobs/5321132007",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -2624,11 +2620,10 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Pay not published in the captured posting; confirm with the employer."
         ],
         "notes": [
           "Pay not published in captured posting"
@@ -2652,13 +2647,13 @@
           "source_url": "https://jobs.ashbyhq.com/pencil/9cd96c87-b754-4d43-bf98-e01d915d561a",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -4649,42 +4644,62 @@
       "open_status": "unverified_source_failure",
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
+      "remote_jd": "Hardware Infrastructure is seeking a Senior Technical Program Manager to lead the strategy and execution of programs to support the reliability, scalability and modernization of the infrastructure that supports NVIDIA's Hardware ecosystem. This infrastructure directly supports the development and tapeout of NVIDIA's chips, it must be highly reliable, performant and efficient for our internal users. They will partner with senior management to plan our future programs, and work with internal customers to align across the company and achieve excellent execution. They will be involved with our CSP and SW tooling partners, leading close engineering collaborations. They will develop and standardize planning, reporting and execution methodologies and metrics to enable meeting of challenging objectives in a fast-paced environment. What You'll Be Doing: Engage with cross-company partners to plan programs and coordinate teams to meet key business objectives. Guide engineering programs in all aspects of program management – planning, forecasting, documenting, scheduling, effective meetings, multi-faceted prioritization, management of dependencies, reporting, and effective handling of critical and blocking issues Guide engineering teams in the use of agile methodologies Develop and implement metrics for measuring program effectiveness and improvement areas, collect and analyze data in support of planning and data driven decisions Report on overall program status, providing insights and recommendations to senior management. Drive organizational alignment and efficiency by coordinating with multi-functional leads and streamlining processes. Guide teams designing for advanced, complex, competing and often conflicting customer requirements Moderate technical discussions to successful conclusions Act as liaison between developers and customers, between technical and non-technical audiences Cultivate a culture of continuous improvement, finding opportunities for process enhancements. What We Need To See: Bachelors degree (or equivalent experience). 12+ years program management experience including proven ability managing global projects, adaptable to multiple time zones. Demonstrated skill in engaging and moderating successful engagements with engineering partners and vendors. Exceptional communication and presentation skills for diverse technical and non-technical audiences. In-depth understanding of software engineering principles and quality requirements in enterprise systems. Strong multitasking abilities with a focus on thoroughness and rapid context switching. Knowledge of agile methodologies and tools, project planning, and task tracking tools Proactive and enthusiastic in identifying and implementing positive changes in software engineering and release management within a fast-paced environment. Ways To Stand Out From The Crowd: Background in computer science, machine learning, deep learning, open source software, infrastructure technologies, and GPU technology. Prior experience in infrastructure software, production application software development, software development, release and support methodology and devops Prior experience in the management of customer workflows using large scale distributed computing and working with AI researchers or directly training AI models Consistent track record of driving process improvements and measuring efficiency. A passion for sharing knowledge and experience driving complex projects end-to-end. #LI-Hybrid Your base salary will be determined based on your location, experience, and other objective job-related factors. The expected base salary ranges for this position are: 200,000 USD – 322,000 USD for Level 5; and 240,000 USD – 379,500 USD for Level 6. You will also be eligible for equity and benefits. Applications for this job will be accepted at least until November 6, 2026. This posting is for an existing vacancy. NVIDIA uses AI tools in its recruiting processes. NVIDIA is committed to fostering an inclusive work environment and proud to be an equal opportunity employer. As we highly value diversity in our current and future employees, we do not discriminate (including in our hiring and promotion practices) on the basis of race, religion, color, national origin, gender, gender expression, sexual orientation, age, marital status, veteran status, disability status or any other characteristic protected by law.",
+      "remote_jd_provenance": "Archived employer description; current posting availability unverified.",
+      "remote_source_unverified": true,
       "remote": {
-        "status": "posting_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Posting is absent from the current collection or its source is unavailable; open status needs verification.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Posting is absent from the current collection or its source is unavailable; open status needs verification."
         ],
         "notes": [
-          "Pay not published in captured posting"
+          "Archived employer description; current posting availability unverified."
         ],
-        "details_verified": false,
+        "details_verified": true,
         "remote": {
           "status": "eligible",
           "label": "US remote",
           "quote": "US, CA, Santa Clara | US, CA, Remote ",
-          "restrictions": [],
+          "restrictions": [
+            "12+ years program management experience including proven ability managing global projects, adaptable to multiple time zones",
+            "Exceptional communication and presentation skills for diverse technical and non-technical audiences"
+          ],
           "excluded_states": [],
           "allowed_states": []
         },
         "salary": {
-          "status": "pending",
-          "maximum": null,
-          "minimum": null,
-          "bands": [],
+          "status": "eligible",
+          "maximum": 379500.0,
+          "minimum": 200000.0,
+          "bands": [
+            {
+              "min": 200000.0,
+              "max": 322000.0,
+              "currency": "USD",
+              "period": "YEAR",
+              "quote": "base salary ranges for this position are: 200,000 USD – 322,000 USD for Level 5; and 240,000 USD – 379",
+              "currency_basis": "explicit"
+            },
+            {
+              "min": 240000.0,
+              "max": 379500.0,
+              "currency": "USD",
+              "period": "YEAR",
+              "quote": "base salary ranges for this position are: 200,000 USD – 322,000 USD for Level 5; and 240,000 USD – 379,500 USD for Level 6. You will also be elig",
+              "currency_basis": "explicit"
+            }
+          ],
           "source_url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Technical-Program-Manager--EDA-Compute-Infrastructure_JR2029139",
-          "reason": "Applicable published annual USD base salary is unverified."
+          "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -4830,14 +4845,12 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Posting is absent from the current collection or its source is unavailable; open status needs verification.",
-          "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -4866,15 +4879,14 @@
           "source_url": "https://boeing.wd1.myworkdayjobs.com/en-US/EXTERNAL_CAREERS/job/USA---Mesa-AZ/Quality-Engineering-and-Program-Manager_JR2026523800-1",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+        "processing_stage": "complete"
+      }
     },
     {
       "id": "/job/Roswell-GA-USA/Technical-Program-Manager_884181-1",
@@ -5405,11 +5417,10 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -5438,13 +5449,13 @@
           "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353208",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-09T07:28:56.493053+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -12045,6 +12056,7 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -12080,8 +12092,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/USA---Remote/Facilitator---Program-Manager--Contract-_R12884",
@@ -12096,6 +12107,7 @@
       "first_seen_at": "2026-12-05T06:01:02.858067+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -12141,8 +12153,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "352887",
@@ -16077,6 +16088,7 @@
       "first_seen_at": "2026-12-02T21:55:03.692809+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "unassessed",
         "recovery_pending": false,
@@ -16136,8 +16148,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "unassessed"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/San-Jose-California-US/Program-Manager---Data---Analytics---Components-Transformation_2030623",
@@ -16158,6 +16169,7 @@
         "checked_at": "2026-12-09T07:17:27.241233+00:00",
         "source_url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/San-Jose-California-US/Program-Manager---Data---Analytics---Components-Transformation_2030623"
       },
+      "remote_source_unverified": true,
       "remote": {
         "status": "unassessed",
         "recovery_pending": false,
@@ -16194,8 +16206,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "unassessed"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/San-Jose-California-US/Planning-Program-Manager---Components-Transformation_2023580",
@@ -16210,6 +16221,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -16267,8 +16279,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/USA-Crossman-Excellence-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Staff--Technical-Program-Manager_R-2676067",
@@ -20605,6 +20616,7 @@
       "first_seen_at": "2026-12-04T06:51:04.202918+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -20646,8 +20658,7 @@
         "startup_sources": [],
         "seniority": "director",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/McLean-VA/Senior-Manager--Technical-Program-Manager_R1005929-2",
@@ -23458,6 +23469,7 @@
       "first_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -23506,8 +23518,7 @@
         "startup_sources": [],
         "seniority": "staff_principal",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/USA-Crossman-Respect-Building-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2720037-1",
@@ -27597,6 +27608,7 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -27632,8 +27644,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "302016",
@@ -33817,6 +33828,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -33866,8 +33878,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-NPI-Program-Manager_JR2016872",
@@ -33882,6 +33893,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -33922,8 +33934,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-NPI-Program-Manager_JR2021498",
@@ -33938,6 +33949,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -33978,8 +33990,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-Account-Program-Manager--Creative-Operations_JR2017929",
@@ -33993,6 +34004,7 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -34028,8 +34040,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Software-Program-Manager--New-Product-Introduction_JR2024902",
@@ -34043,6 +34054,7 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -34078,8 +34090,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-CA-Santa-Clara/Senior-Software-Program-Manager---CSP-Engagements_JR2013691",
@@ -34093,6 +34104,7 @@
       "first_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "posting_pending",
         "recovery_pending": false,
@@ -34128,8 +34140,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "waiting"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/Bentonville-AR/Staff-Technical-Program-Manager_R-2705903-1",
@@ -35552,6 +35563,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -35586,8 +35598,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "source": "microsoft",
@@ -35838,6 +35849,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -35872,8 +35884,7 @@
         "startup_sources": [],
         "seniority": "individual_contributor",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "63b55e26-311f-45da-81fd-50b649da6305",
@@ -55218,6 +55229,7 @@
       "first_seen_at": "2026-11-20T06:04:24.365825+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -55258,8 +55270,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "5299112007",
@@ -68688,12 +68699,13 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -68720,7 +68732,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -70983,6 +70995,7 @@
       "first_seen_at": "2026-12-09T06:01:05.132458+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "qualified",
         "recovery_pending": false,
@@ -71032,8 +71045,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/Santa-ClaraCA/Technical-Project-Program-Management-IV_R2633643",
@@ -83973,6 +83985,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -84005,8 +84018,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/US-Ohio-New-Albany/Factory-Construction-Project---Program-Manager_JR0288592-1",
@@ -84084,6 +84096,7 @@
       "first_seen_at": "2026-11-29T08:39:44.917933+00:00",
       "last_seen_at": "2026-12-09T06:51:02.198662+00:00",
       "aliases": [],
+      "remote_source_unverified": true,
       "remote": {
         "status": "excluded",
         "recovery_pending": false,
@@ -84124,8 +84137,7 @@
         "startup_sources": [],
         "seniority": "senior",
         "processing_stage": "complete"
-      },
-      "remote_source_unverified": true
+      }
     },
     {
       "id": "/job/Bentonville-AR/XMLNAME--USA--Group-Director--Technical-Program-Management_R-2687048",
@@ -146355,12 +146367,13 @@
       "last_seen_at": "2026-12-09T07:21:03.844199+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -146387,7 +146400,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -199821,11 +199834,11 @@
     }
   ],
   "counts": {
-    "excluded": 1959,
-    "unassessed": 199,
-    "qualified": 764,
-    "assessment_pending": 420,
-    "posting_pending": 14,
+    "excluded": 1962,
+    "unassessed": 202,
+    "qualified": 767,
+    "assessment_pending": 412,
+    "posting_pending": 13,
     "closed": 24
   },
   "coverage": {
@@ -199884,42 +199897,35 @@
     "posting_checks_deferred": 284
   },
   "publication_changes": {
-    "previous_qualified": 765,
-    "current_qualified": 764,
-    "removed": [
-      {
-        "key": "netflix:netflix:790319955827",
-        "reasons": [
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
-        ]
-      }
-    ]
+    "previous_qualified": 764,
+    "current_qualified": 767,
+    "removed": []
   },
   "processing": {
-    "complete": 2745,
-    "waiting": 13,
+    "complete": 2750,
+    "waiting": 19,
     "processing": 0,
-    "blocked": 1,
+    "blocked": 3,
     "outside_scope": 406,
-    "unassessed": 199,
-    "total": 3364,
-    "finished": 3350,
-    "percent": 99.6,
-    "new_arrivals": 17,
-    "started_at": "2026-12-09T06:47:41.314390+00:00",
+    "unassessed": 202,
+    "total": 3380,
+    "finished": 3358,
+    "percent": 99.3,
+    "new_arrivals": 3,
+    "started_at": "2026-12-09T07:28:01.591189+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 22,
-      "completed": 20,
-      "seconds": 148.4,
-      "completed_per_minute": 8.09,
+      "attempted": 1,
+      "completed": 0,
+      "seconds": 78.73,
+      "completed_per_minute": 0.0,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 9
+      "verification_checked": 0
     },
     "pause_reason": null
   },
+  "assessment_updated_at": "2026-12-09T07:35:33.249883+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
