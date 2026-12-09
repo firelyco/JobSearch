@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:01:05.132458+00:00",
   "counts": {
     "found": 123,
-    "eligible": 59,
-    "completed": 11,
-    "strong": 2,
-    "middle": 6,
-    "pass": 3,
+    "eligible": 56,
+    "completed": 15,
+    "strong": 3,
+    "middle": 8,
+    "pass": 4,
     "waiting": 36,
-    "processing": 10,
-    "blocked": 2,
-    "excluded": 64,
+    "processing": 2,
+    "blocked": 3,
+    "excluded": 67,
     "unverified_links": 0
   },
   "members": [
@@ -146,9 +146,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624005/technical-infrastructure-program-manager-data-center-delivery",
       "source": "amazon_jobs",
       "job_snapshot_hash": "bf1cdc9002d43f454cb6e6a451b43e4ed36cc594aab405d413891aa6f3305c57",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -157,9 +157,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624006/sr-technical-infrastructure-program-manager-infra-capacity-delivery-infra-capacity-delivery",
       "source": "amazon_jobs",
       "job_snapshot_hash": "1f982d68023c1a1e1eacd19a548553677d8e61a83e1e32b12a0aad70d359852f",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -168,9 +168,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624053/sr-technical-program-manager-aws-manufacturing-operations",
       "source": "amazon_jobs",
       "job_snapshot_hash": "525f4587982f83e5a26203b33f7f5c4c37cf51d1990fb0e03d2455807618b974",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -191,9 +191,9 @@
       "source": "apple",
       "job_snapshot_hash": "addab3f7fc6de6485f3d96fdbd59ada59d3eaca2602786b491d5ce91731c599c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "apple:apple:200698556",
@@ -202,9 +202,9 @@
       "source": "apple",
       "job_snapshot_hash": "df705aa9bf2e162c68edc304f18159eccd9d643bb4ae4f95f7b75b05f5197805",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "arbeitnow:Attio:senior-design-engineer-united-kingdom-380304",
@@ -1126,9 +1126,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "ae60239991105073e64f7c8145d17f60c47208d1fb25502d94c9c4d2d76260f0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557078519",
@@ -1137,8 +1137,8 @@
       "source": "microsoft",
       "job_snapshot_hash": "bed345cd8bdef2d5fe89c6c368f90a210696151207203a8460a7099e633aee6f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1159,9 +1159,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "0f2e3a0ace1700b83d43abf9b62aa8e07cbc18bab7fe5e5c5fea6f8ede230d99",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557078632",
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:25:52.791656+00:00",
+  "checked_at": "2026-12-09T06:26:54.625499+00:00",
   "legacy_backlog": {
-    "assessed": 603,
+    "assessed": 607,
     "pending": 48,
-    "unresolved": 73,
-    "in_progress": 10,
-    "total": 734,
-    "strong": 84
+    "unresolved": 74,
+    "in_progress": 2,
+    "total": 731,
+    "strong": 85
   },
-  "batch_id": "e75f085bf9efcaa44919ab7446537148707d7909480e121a9359a800a0d4e952",
+  "batch_id": "6f5d58ff982bbe339efd4580020971f738f488c8f1b347a590d80ebaad112528",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "9586a09d7d0c4a14780d13dac297615553bae14a",
-    "fit_backfill.json": "93984acfb436b20fc79d524b3d79673467c0d82a",
+    "fit_scores.json": "f9e72f52f3d4634488bc55a3a47df63c137d9ebd",
+    "fit_backfill.json": "3f5ba2e2baf00fe5d4f1f17a448020bce2fa3109",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
