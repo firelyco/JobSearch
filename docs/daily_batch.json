@@ -7,15 +7,15 @@
   "collection_at": "2026-12-09T06:01:05.132458+00:00",
   "counts": {
     "found": 123,
-    "eligible": 56,
-    "completed": 17,
-    "strong": 3,
-    "middle": 9,
-    "pass": 5,
+    "eligible": 52,
+    "completed": 23,
+    "strong": 5,
+    "middle": 10,
+    "pass": 8,
     "waiting": 26,
-    "processing": 10,
+    "processing": 0,
     "blocked": 3,
-    "excluded": 67,
+    "excluded": 71,
     "unverified_links": 0
   },
   "members": [
@@ -92,9 +92,9 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "0025125e6e2bc419c492f9abbaf412b534e20922b399cfbef3446821cbd1a66c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "amazon_jobs:amazon:10623804",
@@ -113,9 +113,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10623809/principal-technical-program-manager-wwde-fast-fulfillment",
       "source": "amazon_jobs",
       "job_snapshot_hash": "cb73b75f064c9432f7176ee572d38a3c21e52e1ed8768eb632c1baa298202a84",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1016,9 +1016,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "5f65809594006bd2a6277832ad1bfad48d63e68970d73a90bbb0a71840df8d06",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "lever:jobgether:02b5f3dd-6ca5-4589-95ef-b5a5d6a971de",
@@ -1192,9 +1192,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "4e09e130768920f7e0b477f4f8efb5bf2d5c2b6418e9d37e6d667871e401ab1e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "microsoft:microsoft:1970393557114695",
@@ -1203,9 +1203,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "9ff0167bfd6f32c6c9a927fb88459bc26237ccd46bd6225d256214d08b15dc50",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "microsoft:microsoft:1970393557115281",
@@ -1225,9 +1225,9 @@
       "source": "netflix",
       "job_snapshot_hash": "44f011a3ee0fdac752206f111429f129d24a18e36fab436795e93938ab949cf5",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "oracle_cloud:dell:304148",
@@ -1280,9 +1280,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "1910b8944e1c31b33a408f5060d41cb1cf1a1c20a4fa1ddff598bb02c17d5982",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "oracle_cloud:oracle:349611",
@@ -1290,9 +1290,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/349611",
       "source": "oracle_cloud",
       "job_snapshot_hash": "931008a0ecf5b3d83861c8dbc4db84871a04a8eb35a4e004fa256c89f9a3cf2e",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1301,9 +1301,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351996",
       "source": "oracle_cloud",
       "job_snapshot_hash": "e7031a7c056256c52d1de3ebb0d71669708a750b43484d3144ecae39ce1687d3",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1312,9 +1312,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353116",
       "source": "oracle_cloud",
       "job_snapshot_hash": "49122c55f6d987b02c088503a3d881027688dc00b5f0a8626bd3e76b0e39b278",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -2102,21 +2102,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-09T06:28:11.698261+00:00",
+  "checked_at": "2026-12-09T06:29:42.366716+00:00",
   "legacy_backlog": {
-    "assessed": 609,
+    "assessed": 615,
     "pending": 38,
     "unresolved": 74,
-    "in_progress": 10,
-    "total": 731,
-    "strong": 85
+    "in_progress": 0,
+    "total": 727,
+    "strong": 87
   },
-  "batch_id": "22ee64aadb28908cb5457e0c5a6142cc52b01ab661766cee36f033b8294c2dfe",
+  "batch_id": "77fe54ea1b715945a1a6229067d2f4f30d219742919f6bd37b5de4ee4d10ba49",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5934ea0b1c9be5791e6f8acda85aaf03e41bc45e",
-    "fit_scores.json": "dd2648e16ca844ce326bbf448da9efa24ce97523",
-    "fit_backfill.json": "9b56889d2ed572697c1e81ade4ccea8a62893135",
+    "fit_scores.json": "accf42b6b3396fa16a5b8b040c357ce9b05e56c2",
+    "fit_backfill.json": "5c2dd29481248caa8ef784b03b8a8f15c9749a03",
     "meta.json": "0cc15d47b59d23769dc11f603cea54d5d2ba1899"
   }
 }
