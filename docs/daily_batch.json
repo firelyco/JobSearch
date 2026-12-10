@@ -7,15 +7,15 @@
   "collection_at": "2026-12-10T06:01:09.314054+00:00",
   "counts": {
     "found": 59,
-    "eligible": 32,
-    "completed": 1,
+    "eligible": 30,
+    "completed": 4,
     "strong": 0,
-    "middle": 1,
-    "pass": 0,
-    "waiting": 20,
-    "processing": 11,
+    "middle": 2,
+    "pass": 2,
+    "waiting": 21,
+    "processing": 5,
     "blocked": 0,
-    "excluded": 27,
+    "excluded": 29,
     "unverified_links": 0
   },
   "members": [
@@ -158,9 +158,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "1d9ab32f153408395b2a2716a7f42112b6c8298fd60293b8f98989616606d75c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Lilt Corporate:director-of-delivery-applied-ai-london-495448",
@@ -366,9 +366,9 @@
       "url": "https://jobs.ashbyhq.com/fluidstack/4117a63b-5e13-4c13-8e12-99ace554abda",
       "source": "ashby",
       "job_snapshot_hash": "283d3a2d9fe8e39b90abb5979f3c5cc5b9d93210aad66d532f4a59922ed3cda5",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -411,9 +411,9 @@
       "source": "google",
       "job_snapshot_hash": "0709916e082d47602f8538d738ebdedb884c4eed5411b93036bfa39f99760e2c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "greenhouse:axon:8221858003",
@@ -432,9 +432,9 @@
       "url": "https://job-boards.greenhouse.io/axon/jobs/8230017003",
       "source": "greenhouse",
       "job_snapshot_hash": "3f02bef4bd3f4f59f4267eb24a3832daeed702be326b5c706acf7e3bce7e76fc",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -653,9 +653,9 @@
       "source": "workday",
       "job_snapshot_hash": "c5bded2f3ef30df201731c1eb3ae3e4274202a6b7c6dd66e0e8f674185471b69",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:capitalone:/job/Plano-TX/Senior-Director--Technical-Program-Management---FS-Tech_R1007368-1",
@@ -664,7 +664,7 @@
       "source": "workday",
       "job_snapshot_hash": "4eaf09754017ecf180744462017cc1c9a54ab50cab089247d5ff624e6128a67d",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:27:47.667707+00:00",
+  "checked_at": "2026-12-10T06:28:50.055420+00:00",
   "legacy_backlog": {
-    "assessed": 604,
-    "pending": 41,
+    "assessed": 607,
+    "pending": 42,
     "unresolved": 85,
-    "in_progress": 11,
-    "total": 741,
+    "in_progress": 5,
+    "total": 739,
     "strong": 87
   },
-  "batch_id": "80b41f1aa2e2cf582e74ac26df113f7d6bb4b520892cdc0c8a31146adb38ef05",
+  "batch_id": "a2eeb682b8b3069a5a918ea06123fdda76d672c416f3085ecd149dce60e515f3",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "9952bae9a91c402dbcd7957117a104742c60aee6",
-    "fit_backfill.json": "02619a9e202a2ebd2319ef7098567956ec9de107",
+    "fit_scores.json": "08d253aa977d3df7d404bcc9feea554730424149",
+    "fit_backfill.json": "820e3d1e3ea8604b7d59b8539b4e71a8299ce2ab",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
