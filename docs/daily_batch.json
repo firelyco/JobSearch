@@ -7,15 +7,15 @@
   "collection_at": "2026-12-10T06:01:09.314054+00:00",
   "counts": {
     "found": 59,
-    "eligible": 28,
-    "completed": 10,
-    "strong": 0,
+    "eligible": 27,
+    "completed": 11,
+    "strong": 1,
     "middle": 6,
     "pass": 4,
-    "waiting": 14,
-    "processing": 3,
-    "blocked": 1,
-    "excluded": 31,
+    "waiting": 3,
+    "processing": 11,
+    "blocked": 2,
+    "excluded": 32,
     "unverified_links": 0
   },
   "members": [
@@ -26,7 +26,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "1503824a10fec0468bf75304db558cea3888eb364cc3f3f92df8af386836bb11",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -37,7 +37,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "baf0b0c9a206f1ef5fa7022a00701d4dafbeae71aaa7cfa57ee8dab250d017a1",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -48,7 +48,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "4cb9346b306fa2a0cb955e08ef4e68f6213f71a143a198911f180bd4d70e1d85",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -69,9 +69,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624912/principal-technical-program-manager-ivr-labs-release-amazon-leo-d2d-software-amazon-leo-direct-to-device-software",
       "source": "amazon_jobs",
       "job_snapshot_hash": "e734732dcce54d4e3d11fb347cd539d4e16ce3e446f4c3807eda648896df9304",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -477,7 +477,7 @@
       "source": "lever",
       "job_snapshot_hash": "7f7876da315378db371da51ea41fdcb6d7181b6a5b508ee96248a3650806d7bc",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -488,7 +488,7 @@
       "source": "lever",
       "job_snapshot_hash": "0381cd254e56afd03fda8de3ca64bba247440601308c2cc0c0d2af5cc623ac49",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -510,8 +510,8 @@
       "source": "lever",
       "job_snapshot_hash": "024921d7332263e6078987547fb442b4b04fe52a91f52ae593b7d23797c48256",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -521,7 +521,7 @@
       "source": "lever",
       "job_snapshot_hash": "7d070163ee482b7eb014419ca9ef9d94b2d04fcb28aef1b153fe21335ac24895",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "lever",
       "job_snapshot_hash": "d9582b72519b969421f3a034396f08fec2345bd9780badb4bbf7619d08caa71c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -587,7 +587,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "c6eabb5543b5ecfce533a60e9c9323386fcdcfde70df6aef93257323e6eaa942",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -609,7 +609,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "13ee6b40f778608d339f937f508aa2409c2fae7e26fa3368d919eb7703a9d9ea",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -620,9 +620,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "1072ac3e81bf0d522baa4d5946d8f0199b186972b46f7c7d69a29225a633cfe7",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "oracle_cloud:oracle:353304",
@@ -642,7 +642,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "2845ebc155aed61dc70482ba7ab871d65a29b952392fd7568399d9be30622f96",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:31:25.319918+00:00",
+  "checked_at": "2026-12-10T06:32:31.208292+00:00",
   "legacy_backlog": {
-    "assessed": 613,
-    "pending": 35,
-    "unresolved": 86,
-    "in_progress": 3,
-    "total": 737,
-    "strong": 87
+    "assessed": 614,
+    "pending": 24,
+    "unresolved": 87,
+    "in_progress": 11,
+    "total": 736,
+    "strong": 88
   },
-  "batch_id": "0da15df872b6eb07531afd8c03c359acacefac5df4a40cbe8051df4882e539ac",
+  "batch_id": "fda34380a4ffa5b074aea5bc105cdcaeb7e92600d0c453aedd4defcd251b11ff",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "61fcc273db4e6b5e0229b458fbcbfe27398b7af2",
-    "fit_backfill.json": "dc5417291f39b925d450531d40c8897dd0f9b2b6",
+    "fit_scores.json": "cabba5ee27257ceec04616483d62197513e83217",
+    "fit_backfill.json": "a54cd4abb48c1bf4185c44ec46dd9a7adbaadd62",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
