@@ -8,12 +8,12 @@
   "counts": {
     "found": 59,
     "eligible": 23,
-    "completed": 14,
-    "strong": 1,
-    "middle": 8,
+    "completed": 17,
+    "strong": 2,
+    "middle": 10,
     "pass": 5,
     "waiting": 0,
-    "processing": 3,
+    "processing": 0,
     "blocked": 6,
     "excluded": 36,
     "unverified_links": 0
@@ -466,9 +466,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "d76edd4e64acefcd7d43d7d9a260193a37b462ad2fd1580614554f9ec3ea44bc",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "lever:jobgether:08fe4695-0838-4da7-8219-12d29bf1d551",
@@ -576,9 +576,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "08a03f1a6fab5c5e393028ac953f947be99bcf34df90babe616e6d75137aa4ac",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:353082",
@@ -598,9 +598,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "abf2beac7715e843cd18effe31cd0371ee2753f44885df1f3c19397e46c5faef",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "oracle_cloud:oracle:353200",
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:35:03.417633+00:00",
+  "checked_at": "2026-12-10T06:36:04.577236+00:00",
   "legacy_backlog": {
-    "assessed": 618,
+    "assessed": 622,
     "pending": 12,
     "unresolved": 91,
-    "in_progress": 10,
-    "total": 731,
-    "strong": 89
+    "in_progress": 0,
+    "total": 725,
+    "strong": 90
   },
-  "batch_id": "fee9fb65c02c19a68daa77b87c02fb7eb4362863c7657b94c46995f8b0d81e09",
-  "status": "assessing",
+  "batch_id": "78f3c0a8b7a8e3e6ae1cfb25862a62b5cb1c365c799d32f3cf1660fa2915fcb0",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "fcca18b2140eb87664a42e2e797a180e1d804d6a",
-    "fit_backfill.json": "31b9cfb64be09086dda990103231416cd3a840f3",
+    "fit_scores.json": "7cb66d2b3a6d8d71619e0517f06bd932c89e11b9",
+    "fit_backfill.json": "ecac583168e61586a910747ba0b71b67820d1ead",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
