@@ -7,15 +7,15 @@
   "collection_at": "2026-12-10T06:01:09.314054+00:00",
   "counts": {
     "found": 59,
-    "eligible": 30,
-    "completed": 4,
+    "eligible": 29,
+    "completed": 8,
     "strong": 0,
-    "middle": 2,
-    "pass": 2,
-    "waiting": 21,
-    "processing": 5,
-    "blocked": 0,
-    "excluded": 29,
+    "middle": 5,
+    "pass": 3,
+    "waiting": 9,
+    "processing": 11,
+    "blocked": 1,
+    "excluded": 30,
     "unverified_links": 0
   },
   "members": [
@@ -59,7 +59,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "3ba0eef67ad57b0de66da33b929c59ba636a33daa3074d8d43366694315a4fcd",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -70,7 +70,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "e734732dcce54d4e3d11fb347cd539d4e16ce3e446f4c3807eda648896df9304",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -80,9 +80,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10625188/technical-program-manager-capacity-delivery-planning-ml-capacity-delivery-planning",
       "source": "amazon_jobs",
       "job_snapshot_hash": "83ffe92054cfd058e2c4bb72a1ac9899dfd226b8e28c97c9604c3389725cdd34",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -356,9 +356,9 @@
       "source": "ashby",
       "job_snapshot_hash": "37b9f5120b271f27553f43a30dcb9330460ee729c5744a2dc24c8eb8518e381a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "ashby:fluidstack:4117a63b-5e13-4c13-8e12-99ace554abda",
@@ -378,9 +378,9 @@
       "source": "ashby",
       "job_snapshot_hash": "d8b8ba8be642318c191ca5d2b00d3114a80dc740f3c7e4ab6bff4cae0d6e1fcd",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "github:github:8559",
@@ -389,7 +389,7 @@
       "source": "github",
       "job_snapshot_hash": "3292d426e28151738b04a263311f0cbcfd0bbc79511abb8fbc89b148fb59ee5c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -400,7 +400,7 @@
       "source": "google",
       "job_snapshot_hash": "670211835ba9c6e37af088cbd9d028cc284815353dff9dbedeb676717ae3781d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -422,9 +422,9 @@
       "source": "greenhouse",
       "job_snapshot_hash": "f010c3967a4a90790274cdec71b5e8dd7f53626bf512422b174c9f7e51b6e98f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "greenhouse:axon:8230017003",
@@ -477,7 +477,7 @@
       "source": "lever",
       "job_snapshot_hash": "7f7876da315378db371da51ea41fdcb6d7181b6a5b508ee96248a3650806d7bc",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -488,7 +488,7 @@
       "source": "lever",
       "job_snapshot_hash": "0381cd254e56afd03fda8de3ca64bba247440601308c2cc0c0d2af5cc623ac49",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -499,7 +499,7 @@
       "source": "lever",
       "job_snapshot_hash": "7ab842576fe7e9933f4ad464292a8c182ebfa7656a13bca10d667a084a23768c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -510,7 +510,7 @@
       "source": "lever",
       "job_snapshot_hash": "024921d7332263e6078987547fb442b4b04fe52a91f52ae593b7d23797c48256",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -521,7 +521,7 @@
       "source": "lever",
       "job_snapshot_hash": "7d070163ee482b7eb014419ca9ef9d94b2d04fcb28aef1b153fe21335ac24895",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "lever",
       "job_snapshot_hash": "d9582b72519b969421f3a034396f08fec2345bd9780badb4bbf7619d08caa71c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,9 +543,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "d6d534128ccf7f4e92945caa4ac897128c2d6cb8c23b1c2b42e481948e8e2bac",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:dell:303207",
@@ -620,7 +620,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "1072ac3e81bf0d522baa4d5946d8f0199b186972b46f7c7d69a29225a633cfe7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -664,8 +664,8 @@
       "source": "workday",
       "job_snapshot_hash": "4eaf09754017ecf180744462017cc1c9a54ab50cab089247d5ff624e6128a67d",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     }
   ],
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:28:50.055420+00:00",
+  "checked_at": "2026-12-10T06:30:24.638841+00:00",
   "legacy_backlog": {
-    "assessed": 607,
-    "pending": 42,
-    "unresolved": 85,
-    "in_progress": 5,
-    "total": 739,
+    "assessed": 611,
+    "pending": 30,
+    "unresolved": 86,
+    "in_progress": 11,
+    "total": 738,
     "strong": 87
   },
-  "batch_id": "a2eeb682b8b3069a5a918ea06123fdda76d672c416f3085ecd149dce60e515f3",
+  "batch_id": "daefc91ba63e21a8ef6894981a3a768f2431e33c42b3263b72d1dea79b9e0df5",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "08d253aa977d3df7d404bcc9feea554730424149",
-    "fit_backfill.json": "820e3d1e3ea8604b7d59b8539b4e71a8299ce2ab",
+    "fit_scores.json": "550cd1ea93da307c23850f11b4d43db8056efa2c",
+    "fit_backfill.json": "335829d63c2c6ff215bb1a15c7469f24c9084874",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
