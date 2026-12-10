@@ -8,12 +8,12 @@
   "counts": {
     "found": 59,
     "eligible": 32,
-    "completed": 0,
+    "completed": 1,
     "strong": 0,
-    "middle": 0,
+    "middle": 1,
     "pass": 0,
-    "waiting": 32,
-    "processing": 0,
+    "waiting": 20,
+    "processing": 11,
     "blocked": 0,
     "excluded": 27,
     "unverified_links": 0
@@ -81,7 +81,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "83ffe92054cfd058e2c4bb72a1ac9899dfd226b8e28c97c9604c3389725cdd34",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -92,9 +92,9 @@
       "source": "apple",
       "job_snapshot_hash": "01eb2fa581a157901ed999cb5d5fc2cc3d5be263fbd0a3048e348ebfdad312e5",
       "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "arbeitnow:Affirm:senior-software-engineer-backend-identity-international-73701",
@@ -158,7 +158,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "1d9ab32f153408395b2a2716a7f42112b6c8298fd60293b8f98989616606d75c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -356,7 +356,7 @@
       "source": "ashby",
       "job_snapshot_hash": "37b9f5120b271f27553f43a30dcb9330460ee729c5744a2dc24c8eb8518e381a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -367,7 +367,7 @@
       "source": "ashby",
       "job_snapshot_hash": "283d3a2d9fe8e39b90abb5979f3c5cc5b9d93210aad66d532f4a59922ed3cda5",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -378,7 +378,7 @@
       "source": "ashby",
       "job_snapshot_hash": "d8b8ba8be642318c191ca5d2b00d3114a80dc740f3c7e4ab6bff4cae0d6e1fcd",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -411,7 +411,7 @@
       "source": "google",
       "job_snapshot_hash": "0709916e082d47602f8538d738ebdedb884c4eed5411b93036bfa39f99760e2c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -422,7 +422,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "f010c3967a4a90790274cdec71b5e8dd7f53626bf512422b174c9f7e51b6e98f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -433,7 +433,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "3f02bef4bd3f4f59f4267eb24a3832daeed702be326b5c706acf7e3bce7e76fc",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,7 +543,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "d6d534128ccf7f4e92945caa4ac897128c2d6cb8c23b1c2b42e481948e8e2bac",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -653,7 +653,7 @@
       "source": "workday",
       "job_snapshot_hash": "c5bded2f3ef30df201731c1eb3ae3e4274202a6b7c6dd66e0e8f674185471b69",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -664,7 +664,7 @@
       "source": "workday",
       "job_snapshot_hash": "4eaf09754017ecf180744462017cc1c9a54ab50cab089247d5ff624e6128a67d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:26:20.603924+00:00",
+  "checked_at": "2026-12-10T06:27:47.667707+00:00",
   "legacy_backlog": {
-    "assessed": 600,
-    "pending": 63,
+    "assessed": 604,
+    "pending": 41,
     "unresolved": 85,
-    "in_progress": 0,
-    "total": 748,
-    "strong": 85
+    "in_progress": 11,
+    "total": 741,
+    "strong": 87
   },
-  "batch_id": "233721133202812930318c05157f62cc53d1ad3b46819981c579b19f187053e1",
+  "batch_id": "80b41f1aa2e2cf582e74ac26df113f7d6bb4b520892cdc0c8a31146adb38ef05",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "bffe7db808e75e6c4ea3e60b442a6d6f10055a81",
-    "fit_backfill.json": "a38ad2fe5a32f63e4c24b5499629a54f611f576a",
+    "fit_scores.json": "9952bae9a91c402dbcd7957117a104742c60aee6",
+    "fit_backfill.json": "02619a9e202a2ebd2319ef7098567956ec9de107",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
