@@ -7,15 +7,15 @@
   "collection_at": "2026-12-10T06:01:09.314054+00:00",
   "counts": {
     "found": 59,
-    "eligible": 27,
-    "completed": 11,
+    "eligible": 23,
+    "completed": 13,
     "strong": 1,
-    "middle": 6,
-    "pass": 4,
+    "middle": 7,
+    "pass": 5,
     "waiting": 3,
-    "processing": 11,
-    "blocked": 2,
-    "excluded": 32,
+    "processing": 1,
+    "blocked": 6,
+    "excluded": 36,
     "unverified_links": 0
   },
   "members": [
@@ -25,9 +25,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624403/technical-program-manager-iii-amz10265229",
       "source": "amazon_jobs",
       "job_snapshot_hash": "1503824a10fec0468bf75304db558cea3888eb364cc3f3f92df8af386836bb11",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624414/technical-program-manager-iii-amz10564012",
       "source": "amazon_jobs",
       "job_snapshot_hash": "baf0b0c9a206f1ef5fa7022a00701d4dafbeae71aaa7cfa57ee8dab250d017a1",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624445/sr-technical-program-manager-amazon-leo-international-expansion-amazon-leo",
       "source": "amazon_jobs",
       "job_snapshot_hash": "4cb9346b306fa2a0cb955e08ef4e68f6213f71a143a198911f180bd4d70e1d85",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -477,8 +477,8 @@
       "source": "lever",
       "job_snapshot_hash": "7f7876da315378db371da51ea41fdcb6d7181b6a5b508ee96248a3650806d7bc",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -488,9 +488,9 @@
       "source": "lever",
       "job_snapshot_hash": "0381cd254e56afd03fda8de3ca64bba247440601308c2cc0c0d2af5cc623ac49",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "lever:jobgether:54f8731c-62c3-4266-8881-16683a7fee53",
@@ -499,8 +499,8 @@
       "source": "lever",
       "job_snapshot_hash": "7ab842576fe7e9933f4ad464292a8c182ebfa7656a13bca10d667a084a23768c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -521,8 +521,8 @@
       "source": "lever",
       "job_snapshot_hash": "7d070163ee482b7eb014419ca9ef9d94b2d04fcb28aef1b153fe21335ac24895",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -532,8 +532,8 @@
       "source": "lever",
       "job_snapshot_hash": "d9582b72519b969421f3a034396f08fec2345bd9780badb4bbf7619d08caa71c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -609,9 +609,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "13ee6b40f778608d339f937f508aa2409c2fae7e26fa3368d919eb7703a9d9ea",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:353288",
@@ -641,9 +641,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353383",
       "source": "oracle_cloud",
       "job_snapshot_hash": "2845ebc155aed61dc70482ba7ab871d65a29b952392fd7568399d9be30622f96",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:32:31.208292+00:00",
+  "checked_at": "2026-12-10T06:33:31.611064+00:00",
   "legacy_backlog": {
-    "assessed": 614,
+    "assessed": 616,
     "pending": 24,
-    "unresolved": 87,
-    "in_progress": 11,
-    "total": 736,
+    "unresolved": 91,
+    "in_progress": 1,
+    "total": 732,
     "strong": 88
   },
-  "batch_id": "fda34380a4ffa5b074aea5bc105cdcaeb7e92600d0c453aedd4defcd251b11ff",
+  "batch_id": "dc2fe511274d216cce6ce2aa40cb40829c436898bb681664a5c8a38a2e937659",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "cabba5ee27257ceec04616483d62197513e83217",
-    "fit_backfill.json": "a54cd4abb48c1bf4185c44ec46dd9a7adbaadd62",
+    "fit_scores.json": "844b9d9c937cfabe47267feb4702ac821bd5e012",
+    "fit_backfill.json": "47cb5c2296cd91475a6d43818896fe980b3dfcef",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
