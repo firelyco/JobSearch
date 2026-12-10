@@ -7,15 +7,15 @@
   "collection_at": "2026-12-10T06:01:09.314054+00:00",
   "counts": {
     "found": 59,
-    "eligible": 29,
-    "completed": 8,
+    "eligible": 28,
+    "completed": 10,
     "strong": 0,
-    "middle": 5,
-    "pass": 3,
-    "waiting": 9,
-    "processing": 11,
+    "middle": 6,
+    "pass": 4,
+    "waiting": 14,
+    "processing": 3,
     "blocked": 1,
-    "excluded": 30,
+    "excluded": 31,
     "unverified_links": 0
   },
   "members": [
@@ -58,9 +58,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624780/sr-technical-program-manager-selection-monitoring",
       "source": "amazon_jobs",
       "job_snapshot_hash": "3ba0eef67ad57b0de66da33b929c59ba636a33daa3074d8d43366694315a4fcd",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -389,9 +389,9 @@
       "source": "github",
       "job_snapshot_hash": "3292d426e28151738b04a263311f0cbcfd0bbc79511abb8fbc89b148fb59ee5c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "google:google:128455231905112774",
@@ -400,9 +400,9 @@
       "source": "google",
       "job_snapshot_hash": "670211835ba9c6e37af088cbd9d028cc284815353dff9dbedeb676717ae3781d",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "google:google:79600494309188294",
@@ -477,7 +477,7 @@
       "source": "lever",
       "job_snapshot_hash": "7f7876da315378db371da51ea41fdcb6d7181b6a5b508ee96248a3650806d7bc",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -488,7 +488,7 @@
       "source": "lever",
       "job_snapshot_hash": "0381cd254e56afd03fda8de3ca64bba247440601308c2cc0c0d2af5cc623ac49",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -510,7 +510,7 @@
       "source": "lever",
       "job_snapshot_hash": "024921d7332263e6078987547fb442b4b04fe52a91f52ae593b7d23797c48256",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -521,7 +521,7 @@
       "source": "lever",
       "job_snapshot_hash": "7d070163ee482b7eb014419ca9ef9d94b2d04fcb28aef1b153fe21335ac24895",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "lever",
       "job_snapshot_hash": "d9582b72519b969421f3a034396f08fec2345bd9780badb4bbf7619d08caa71c",
       "eligible": true,
-      "status": "processing",
+      "status": "waiting",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -1358,21 +1358,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-10T06:30:24.638841+00:00",
+  "checked_at": "2026-12-10T06:31:25.319918+00:00",
   "legacy_backlog": {
-    "assessed": 611,
-    "pending": 30,
+    "assessed": 613,
+    "pending": 35,
     "unresolved": 86,
-    "in_progress": 11,
-    "total": 738,
+    "in_progress": 3,
+    "total": 737,
     "strong": 87
   },
-  "batch_id": "daefc91ba63e21a8ef6894981a3a768f2431e33c42b3263b72d1dea79b9e0df5",
+  "batch_id": "0da15df872b6eb07531afd8c03c359acacefac5df4a40cbe8051df4882e539ac",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "f01ad5df7fc7d3218d0e469dfb9833716e95ac67",
-    "fit_scores.json": "550cd1ea93da307c23850f11b4d43db8056efa2c",
-    "fit_backfill.json": "335829d63c2c6ff215bb1a15c7469f24c9084874",
+    "fit_scores.json": "61fcc273db4e6b5e0229b458fbcbfe27398b7af2",
+    "fit_backfill.json": "dc5417291f39b925d450531d40c8897dd0f9b2b6",
     "meta.json": "81e2243930e12728bbdec9458449122003a46240"
   }
 }
