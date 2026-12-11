@@ -7,15 +7,15 @@
   "collection_at": "2026-12-11T06:01:07.012541+00:00",
   "counts": {
     "found": 57,
-    "eligible": 23,
-    "completed": 13,
-    "strong": 2,
-    "middle": 5,
+    "eligible": 17,
+    "completed": 15,
+    "strong": 3,
+    "middle": 6,
     "pass": 6,
     "waiting": 0,
-    "processing": 9,
+    "processing": 1,
     "blocked": 1,
-    "excluded": 34,
+    "excluded": 40,
     "unverified_links": 0
   },
   "members": [
@@ -25,9 +25,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10610802/sr-technical-program-manager-building-connectivity-engineering",
       "source": "amazon_jobs",
       "job_snapshot_hash": "888ae21f60741d51822a1b980d3ad3f0c60cdce2f842c8cac67c53060d9407bf",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -36,9 +36,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10624410/technical-program-manager-iii-amz10563934",
       "source": "amazon_jobs",
       "job_snapshot_hash": "011adfe726528938380bdf29c91bbd796da04c9e163956970971c18b021663b2",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10625124/senior-technical-infrastructure-program-manager-data-center-launch",
       "source": "amazon_jobs",
       "job_snapshot_hash": "1e4ca28fb6f6b7d679336ed3ec6eae306cb58eed3528acbaccbc8f1614682983",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -58,9 +58,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10625172/senior-technical-infrastructure-program-manager-data-center-launch",
       "source": "amazon_jobs",
       "job_snapshot_hash": "cfe02c52cee4da969578a1a9ea162279f425aec26774328911e5e3c943fd67c9",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -433,9 +433,9 @@
       "source": "ashby",
       "job_snapshot_hash": "27eb4e7faf1afa531a63667a7489a4a3005d6cbfaa66a956f9ad7a7d4ea997a3",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "ashby:marianaminerals:06723e18-2c44-4daa-aa8b-cde75ec53bc9",
@@ -586,9 +586,9 @@
       "url": "https://iawmqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/careers/job/304079",
       "source": "oracle_cloud",
       "job_snapshot_hash": "211d91fe15e1bd3b8de41f0b8aeb0f2959a671fb806c5492068f032db7ded9de",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -609,9 +609,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "5f899f99b090861bbacd4bc6b670f9332d4f65bdc1de4843d4ab08b3eeb4634c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:353278",
@@ -630,9 +630,9 @@
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353367",
       "source": "oracle_cloud",
       "job_snapshot_hash": "38ce444df29ff5788c2ed2661460ca7ebeda5f8cf82f0084cd2f41921d924f59",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -1321,21 +1321,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-11T06:30:47.667644+00:00",
+  "checked_at": "2026-12-11T06:31:48.896825+00:00",
   "legacy_backlog": {
-    "assessed": 625,
-    "pending": 8,
+    "assessed": 627,
+    "pending": 0,
     "unresolved": 91,
-    "in_progress": 11,
-    "total": 735,
-    "strong": 92
+    "in_progress": 8,
+    "total": 726,
+    "strong": 93
   },
-  "batch_id": "802fb4a1e53cf049097483a43d5e74bc5ee74f2396c5315fa5ce01b021e38826",
+  "batch_id": "a16babc338fc2727e3820249063900afc010c426e014e9303b178ba7fd595f5e",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "93190d021d8fd3a3d84ece26f87a8dedb1b14fc0",
-    "fit_scores.json": "b067528311d7a013eafa3954877c1294f1484c81",
-    "fit_backfill.json": "c933f1afbde2266ce6cf38ab2d2be32d9f72fcb0",
+    "fit_scores.json": "c93ef8c102287dfba5625c6989cd7536cb838975",
+    "fit_backfill.json": "d4370831464857ebf901db03ee6812e46b63d4f5",
     "meta.json": "2a87e274ed7df4397027d0b7f36196c2f82d52bb"
   }
 }
