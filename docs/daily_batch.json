@@ -8,13 +8,13 @@
   "counts": {
     "found": 62,
     "eligible": 21,
-    "completed": 16,
-    "strong": 3,
-    "middle": 7,
+    "completed": 19,
+    "strong": 4,
+    "middle": 9,
     "pass": 6,
     "waiting": 0,
-    "processing": 4,
-    "blocked": 1,
+    "processing": 0,
+    "blocked": 2,
     "excluded": 41,
     "unverified_links": 0
   },
@@ -510,9 +510,9 @@
       "source": "lever",
       "job_snapshot_hash": "77bb44ea8f22271b49c6cfe29dec7c08dc791cb56f7b5f8f0eb909e46ef67148",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "lever:jobgether:22c66f85-a4d9-4b46-829d-6aecb010f02a",
@@ -521,9 +521,9 @@
       "source": "lever",
       "job_snapshot_hash": "528d219a8f1ac60b1c0f614c2ceecb6e7d0b9bb22b07dac77f118e21fe836938",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "lever:jobgether:68a2227a-8199-4af9-b722-7ec0f7a6e99f",
@@ -532,8 +532,8 @@
       "source": "lever",
       "job_snapshot_hash": "04d7814802c605f808c927ad5bb2f503d7f85ac1baa51dc3ff64bd5897674b2e",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -686,9 +686,9 @@
       "source": "workday",
       "job_snapshot_hash": "842b54872e6ea302b33b1c5044c7ad66b93569aef913a0e5b6565b450ac825b4",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "workday:salesforce:/job/California---San-Francisco/AI-Governance-and-Assurance-Senior-Lead_JR368587-1",
@@ -1381,21 +1381,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-11T07:16:14.935416+00:00",
+  "checked_at": "2026-12-11T07:17:23.007626+00:00",
   "legacy_backlog": {
-    "assessed": 624,
+    "assessed": 628,
     "pending": 0,
-    "unresolved": 94,
-    "in_progress": 7,
+    "unresolved": 95,
+    "in_progress": 2,
     "total": 725,
-    "strong": 93
+    "strong": 94
   },
-  "batch_id": "0aa4ce9b52353bae002fbee04e27239c76a3d7d0396c477a8dbe204c501e1406",
-  "status": "assessing",
+  "batch_id": "2636fadc45ba07bd69fef7bd2ba8f198cfdceb48ea87501b1d14105bd6a376dc",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "51289d82cb8ae2951b8f436a897285baf6954107",
-    "fit_scores.json": "a3d0eb3f214564ba034576a16eaa51fe21d953b1",
-    "fit_backfill.json": "f9ab2165cdcb54f2b52bc479615e6b3e97363fd6",
+    "fit_scores.json": "1d3f5e4b65ff671d430730541ece709b5771b60a",
+    "fit_backfill.json": "1b953084994beb712290ff3c1a5fccaf70b03db4",
     "meta.json": "bf5f46f183813b9853bb9623f4eb0ac8cd7be9fe"
   }
 }
