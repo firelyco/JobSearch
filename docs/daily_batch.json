@@ -8,12 +8,12 @@
   "counts": {
     "found": 65,
     "eligible": 22,
-    "completed": 19,
+    "completed": 20,
     "strong": 4,
-    "middle": 9,
+    "middle": 10,
     "pass": 6,
     "waiting": 0,
-    "processing": 1,
+    "processing": 0,
     "blocked": 2,
     "excluded": 43,
     "unverified_links": 0
@@ -730,9 +730,9 @@
       "source": "workday",
       "job_snapshot_hash": "f15be3aee8eac753bc586befa8530c232e9763a4f4c38f2051d30dc59be790f7",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     }
   ],
   "link_ids": [],
@@ -1454,21 +1454,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-11T07:40:38.445279+00:00",
+  "checked_at": "2026-12-11T07:41:38.577508+00:00",
   "legacy_backlog": {
-    "assessed": 619,
+    "assessed": 620,
     "pending": 0,
     "unresolved": 98,
-    "in_progress": 1,
+    "in_progress": 0,
     "total": 718,
     "strong": 94
   },
-  "batch_id": "1ca0cef9d8e384580b8f20f020ee49e6d9db4dfa3d4d4094eaf7f938fa0db6fd",
-  "status": "assessing",
+  "batch_id": "4d921fd22684af6c3dc4b85791f410d5b13a8f2376d259d4cdadf6a2c85dce6f",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "c4044b744efc97537fbac20bbbe8dce65452d761",
-    "fit_scores.json": "58f7ba8e539b5e818256a1a847218bc4e3cc15d4",
-    "fit_backfill.json": "6d52f644a4c809bb95a66174de97b54a6bdf7c44",
+    "fit_scores.json": "8d07e17ed664bb5bff1e9d03158bde873d7e903a",
+    "fit_backfill.json": "3c8e62a127a490cc7fe46a25e1f9458f1a9afd00",
     "meta.json": "c4f34edeaba208595ca4b0ce78b90e11e15726c4"
   }
 }
