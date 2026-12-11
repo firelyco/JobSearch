@@ -7,15 +7,15 @@
   "collection_at": "2026-12-11T06:01:07.012541+00:00",
   "counts": {
     "found": 57,
-    "eligible": 32,
+    "eligible": 31,
     "completed": 0,
     "strong": 0,
     "middle": 0,
     "pass": 0,
-    "waiting": 32,
-    "processing": 0,
+    "waiting": 20,
+    "processing": 11,
     "blocked": 0,
-    "excluded": 25,
+    "excluded": 26,
     "unverified_links": 0
   },
   "members": [
@@ -81,7 +81,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "cc2b7484a9921e2fe794568eecf0a9724fa33789ec214d240a849fceb1cb26e4",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -103,7 +103,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "27cfb9708aa4d92dc4d8f76a8c08d161ca08b6d4490fbaa4aa24527e21f69d4b",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -114,7 +114,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "c2cbc17dc7530eef0230b3a8df733fcd8afd3e3c0bf50c9fa86aed06b6799558",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -135,9 +135,9 @@
       "url": "https://jobs.apple.com/en-us/details/200699209/engineering-program-manager-epm-siri-programs-release",
       "source": "apple",
       "job_snapshot_hash": "c58b191324501d94b1cc912e54cdf09f9b34338bae4223823b8f0c48832c8492",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -213,7 +213,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "6ab4fa84da617187c46cab5ad65c54bd81afe0cc364598232044dc0707e6e43e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -444,7 +444,7 @@
       "source": "ashby",
       "job_snapshot_hash": "990a6cf8385807b9fcdc427b2482fb85f84127f4388c96e7874159ad11a69e41",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -455,7 +455,7 @@
       "source": "ashby",
       "job_snapshot_hash": "1f493547db3ef6e0bfa8fc776591e1ebc43508e3ba1a8bf6612d5fe66afcb396",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -477,7 +477,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "9bd6ba73a63aa1cae6764503ca51b1106212c3c98db3df11960414ef41a9a827",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -488,7 +488,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "62e5716630cff06750271b372b90cd21cf2eb0e7bcb9183ef0187982efab15a7",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -510,7 +510,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "c86d87b9f3b743e04aee7096f157569d7e6f032cc63ee01b456098fafd30f796",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -532,7 +532,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "6182079621df6bc4c3765107813c579563011fee34338dc63dbe32777d6843cf",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -642,7 +642,7 @@
       "source": "workday",
       "job_snapshot_hash": "4d47a4ff436ca33223e19c9c6a4f5e6543a5c0d219c4a6e62096cb48aa59342c",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     }
@@ -1321,21 +1321,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-11T06:26:27.295039+00:00",
+  "checked_at": "2026-12-11T06:27:31.112186+00:00",
   "legacy_backlog": {
-    "assessed": 602,
-    "pending": 52,
+    "assessed": 612,
+    "pending": 30,
     "unresolved": 90,
-    "in_progress": 0,
-    "total": 744,
-    "strong": 84
+    "in_progress": 11,
+    "total": 743,
+    "strong": 90
   },
-  "batch_id": "edd59667fc2cc7b1d0ac368c7450f931669f9bc5da4084761817560421c68f09",
+  "batch_id": "3d0d3f24d04efc561d553e40f7f9de6b42e8527392e02ee6d531c4d171c968e0",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "93190d021d8fd3a3d84ece26f87a8dedb1b14fc0",
-    "fit_scores.json": "e7e90ed2daf4ce4c18f34099c7daeef038c059d6",
-    "fit_backfill.json": "77c479257b17d720ea69ff025c1da0a4f8590052",
+    "fit_scores.json": "795248773e2591c9d42797d106bdf365b675d4d9",
+    "fit_backfill.json": "280418b5672af4aab6f333f1786353db9cc87629",
     "meta.json": "2a87e274ed7df4397027d0b7f36196c2f82d52bb"
   }
 }
