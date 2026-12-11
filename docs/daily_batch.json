@@ -8,12 +8,12 @@
   "counts": {
     "found": 57,
     "eligible": 17,
-    "completed": 15,
+    "completed": 16,
     "strong": 3,
-    "middle": 6,
+    "middle": 7,
     "pass": 6,
     "waiting": 0,
-    "processing": 1,
+    "processing": 0,
     "blocked": 1,
     "excluded": 40,
     "unverified_links": 0
@@ -576,9 +576,9 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "e14861932404e20ac3914e197ba4b15be3fcd5054049651cc53dcba3b05ca887",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:dell:304079",
@@ -1321,21 +1321,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-11T06:31:48.896825+00:00",
+  "checked_at": "2026-12-11T06:32:40.173483+00:00",
   "legacy_backlog": {
-    "assessed": 627,
+    "assessed": 630,
     "pending": 0,
-    "unresolved": 91,
-    "in_progress": 8,
-    "total": 726,
+    "unresolved": 95,
+    "in_progress": 0,
+    "total": 725,
     "strong": 93
   },
-  "batch_id": "a16babc338fc2727e3820249063900afc010c426e014e9303b178ba7fd595f5e",
-  "status": "assessing",
+  "batch_id": "b19da5dbd8c49b0185f29bdd62d671d116def2428ca7c7af7b1cf10a17e8791a",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "93190d021d8fd3a3d84ece26f87a8dedb1b14fc0",
-    "fit_scores.json": "c93ef8c102287dfba5625c6989cd7536cb838975",
-    "fit_backfill.json": "d4370831464857ebf901db03ee6812e46b63d4f5",
+    "fit_scores.json": "bc8123f30386e576bdcce9a03b2c9e2be1cb4548",
+    "fit_backfill.json": "6480b356a6ac58db015926359fde18048de3fe44",
     "meta.json": "2a87e274ed7df4397027d0b7f36196c2f82d52bb"
   }
 }
