@@ -479,11 +479,12 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -520,7 +521,7 @@
           "a16z"
         ],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -983,12 +984,13 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1015,7 +1017,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -1888,12 +1890,13 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1920,7 +1923,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -3102,11 +3105,12 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -3141,7 +3145,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -15005,11 +15009,12 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -15044,7 +15049,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -40963,11 +40968,10 @@
       "last_seen_at": "2026-12-11T06:01:07.012541+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -40996,13 +41000,13 @@
           "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/351661",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-11T06:45:25.725119+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -205987,11 +205991,11 @@
     }
   ],
   "counts": {
-    "qualified": 809,
+    "qualified": 810,
     "excluded": 2010,
-    "unassessed": 222,
-    "assessment_pending": 419,
-    "closed": 26
+    "unassessed": 227,
+    "closed": 26,
+    "assessment_pending": 413
   },
   "coverage": {
     "sources": {
@@ -206048,35 +206052,35 @@
     "posting_checks_deferred": 323
   },
   "publication_changes": {
-    "previous_qualified": 809,
-    "current_qualified": 809,
+    "previous_qualified": 810,
+    "current_qualified": 810,
     "removed": []
   },
   "processing": {
-    "complete": 2845,
-    "waiting": 6,
+    "complete": 2846,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 413,
-    "unassessed": 222,
+    "unassessed": 227,
     "total": 3486,
-    "finished": 3480,
-    "percent": 99.8,
+    "finished": 3486,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-11T06:38:17.712191+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 40,
-      "completed": 34,
-      "seconds": 163.87,
-      "completed_per_minute": 12.45,
+      "attempted": 6,
+      "completed": 1,
+      "seconds": 79.84,
+      "completed_per_minute": 0.75,
       "workers": 24,
       "scheduling": "rolling",
       "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-11T06:44:55.552817+00:00",
+  "assessment_updated_at": "2026-12-11T06:46:02.646343+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
