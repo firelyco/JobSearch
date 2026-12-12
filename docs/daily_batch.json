@@ -7,15 +7,15 @@
   "collection_at": "2026-12-12T06:01:15.113191+00:00",
   "counts": {
     "found": 60,
-    "eligible": 28,
-    "completed": 4,
-    "strong": 0,
-    "middle": 3,
-    "pass": 1,
-    "waiting": 12,
-    "processing": 8,
-    "blocked": 4,
-    "excluded": 32,
+    "eligible": 27,
+    "completed": 11,
+    "strong": 2,
+    "middle": 6,
+    "pass": 3,
+    "waiting": 0,
+    "processing": 11,
+    "blocked": 5,
+    "excluded": 33,
     "unverified_links": 0
   },
   "members": [
@@ -26,7 +26,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "9181d1d7cf744e96c7b2d8ce3d6ff9134788c8d95437cf72d357120cc5ab02d9",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -37,7 +37,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "202ed6a2b6d41cdb5b41ef6b46d3b16cd5a4b1da06f9563138468649de125785",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -47,9 +47,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10625049/senior-technical-infrastructure-program-manager-data-center-launch",
       "source": "amazon_jobs",
       "job_snapshot_hash": "119714002452390266c5f004b61e5418e5cb1157178b82c26b80f02111b1f19b",
-      "eligible": true,
-      "status": "waiting",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -59,7 +59,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "fbbde4ae256b0c2598a71e37157d59874b86801fccf7761e2bb201d3207144c0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -70,7 +70,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "0ac0e7af36073d6637ca57570b356fe62e9d6ed78ba7b917d658eea301ceef61",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -81,7 +81,7 @@
       "source": "amazon_jobs",
       "job_snapshot_hash": "5e86cfe0a08ec77f5223761fff459efde984f6a2a04c267be7b464b12a8e7c30",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -279,7 +279,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "624e9ec5e04515794ef34404628a028866feadbaaab95469b6a2fefcbeadb46a",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -290,7 +290,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "6bfdecbf80316a86da8e684607c1921eb288b3ddcc278e6fd428c7f5a13c8c86",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -433,9 +433,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "bad6a3dbd5cb0dbed5ef3c1775c86b973d5e5e7995f22c90ba1d93f8bf7e8c58",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:Vertical Compute:remote-senior-program-manager-product-development-grenoble-266495",
@@ -477,9 +477,9 @@
       "source": "ashby",
       "job_snapshot_hash": "7ff3310b07187aa24d6a021ea221d45ce684190022a4ef88b66fbd7e38b8476f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "ashby:openai:4dbef746-0bbc-44b6-bf99-fca3cafb4bd7",
@@ -499,9 +499,9 @@
       "source": "google",
       "job_snapshot_hash": "bf8cc7809dc58081b07558b110439aed68caecfbfede9f3118b48074793f0cf0",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "google:google:127387314056766150",
@@ -510,9 +510,9 @@
       "source": "google",
       "job_snapshot_hash": "3af022dc963777c54c6ac8b264f5b454c53a5c575ab9772655c59092f6f6819d",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "google:google:74698716853740230",
@@ -521,9 +521,9 @@
       "source": "google",
       "job_snapshot_hash": "23024e9a203bbd7a495a988b2d175eaa6715a0bee89a3ef329e6c3e6f24df639",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "greenhouse:altentechnologyusa:5253286007",
@@ -532,7 +532,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "a90b257d1354f67ae1455a02eee6401577a7558d5cf57b07bdec48e3e70a2024",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -543,7 +543,7 @@
       "source": "greenhouse",
       "job_snapshot_hash": "2723c372f2e4ad0417bd25418fb07880791ad270dd06bdc550dcbf091142f8c0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -598,8 +598,8 @@
       "source": "microsoft",
       "job_snapshot_hash": "cce9036e696798aad19acad12892f4abca67e2e4cc23418fd896e1a61ea7aba1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -609,9 +609,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "ab570a0ef605604519d701b98f409994fcd6780c06b18fc0822099099e97379f",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "microsoft:microsoft:1970393557132196",
@@ -631,7 +631,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "1a817c1bdb36806c0c1b0782011e6be1d8c6a2cc52ac47c2dc3f6e54d6dbfd6b",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -642,7 +642,7 @@
       "source": "oracle_cloud",
       "job_snapshot_hash": "3724f85a4b2ae194ffb1a3d3c47f2e7b750e368bdc21a1ac06bd814834a3d66e",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -675,9 +675,9 @@
       "source": "workday",
       "job_snapshot_hash": "17d944172aeb8ef3acecedf7d74e82c530fb813bc94f6afe10cbeec6eee64f43",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     }
   ],
   "link_ids": [],
@@ -1354,21 +1354,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-12T06:26:12.663747+00:00",
+  "checked_at": "2026-12-12T06:27:39.618905+00:00",
   "legacy_backlog": {
-    "assessed": 615,
-    "pending": 58,
-    "unresolved": 96,
-    "in_progress": 8,
-    "total": 777,
-    "strong": 92
+    "assessed": 622,
+    "pending": 46,
+    "unresolved": 97,
+    "in_progress": 11,
+    "total": 776,
+    "strong": 94
   },
-  "batch_id": "42209888560e971582fd83f6cdc73a927fb08f74dc8b558e31f62b5016a1c501",
+  "batch_id": "902d9b655f063e9f04d0855d267fb6a7369e0e34be1c6eef376b57c9ebf100a6",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5168460ef6b1e2783f549dacedfa6ddaea53ffb7",
-    "fit_scores.json": "71a505524aae5d09d2ab1d807ae13eae91358c7b",
-    "fit_backfill.json": "fc78ff6cecc5d3a5a535d4933a1b3cfe3f7f3618",
+    "fit_scores.json": "30eed41a592f658895667956bbfa51bcaa959127",
+    "fit_backfill.json": "63ac077f56127f9625e2767a449fde89d75e33f0",
     "meta.json": "6eb55a21c4e7c754a75073080a1a11e7f852589a"
   }
 }
