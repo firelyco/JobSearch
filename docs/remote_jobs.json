@@ -2190,11 +2190,12 @@
       "last_seen_at": "2026-12-12T06:31:06.623230+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Aggregator posting: the original employer and employment terms need verification.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [],
         "details_verified": true,
@@ -2234,7 +2235,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -210712,11 +210713,11 @@
     }
   ],
   "counts": {
-    "unassessed": 230,
+    "unassessed": 231,
     "excluded": 2050,
     "qualified": 828,
-    "assessment_pending": 416,
-    "closed": 34
+    "closed": 34,
+    "assessment_pending": 415
   },
   "coverage": {
     "sources": {
@@ -210779,29 +210780,29 @@
   },
   "processing": {
     "complete": 2912,
-    "waiting": 1,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 415,
-    "unassessed": 230,
+    "unassessed": 231,
     "total": 3558,
-    "finished": 3557,
+    "finished": 3558,
     "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-12T07:02:30.129413+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 12,
-      "completed": 11,
-      "seconds": 87.61,
-      "completed_per_minute": 7.53,
+      "attempted": 1,
+      "completed": 0,
+      "seconds": 72.5,
+      "completed_per_minute": 0.0,
       "workers": 24,
       "scheduling": "rolling",
       "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-12T07:07:03.939789+00:00",
+  "assessment_updated_at": "2026-12-12T07:08:03.353959+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
