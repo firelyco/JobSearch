@@ -17,7 +17,7 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -49,7 +49,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -270,7 +270,7 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -302,7 +302,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -1094,11 +1094,10 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1127,13 +1126,13 @@
           "source_url": "https://job-boards.greenhouse.io/anthropic/jobs/5508322008",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-12T06:42:02.673396+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -1157,11 +1156,10 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -1190,15 +1188,15 @@
           "source_url": "https://job-boards.greenhouse.io/atoms/jobs/8982017002",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "middle",
+        "fit_reason": "Some required capabilities or differentiators are not directly established.",
+        "assessment_date": "2026-12-12T06:42:02.673396+00:00",
         "company_stage": "unknown",
         "startup_sources": [
           "a16z"
         ],
         "seniority": "senior",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -2837,7 +2835,7 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "assessment_pending",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
@@ -2876,7 +2874,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "processing"
+        "processing_stage": "waiting"
       }
     },
     {
@@ -9471,12 +9469,10 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "processing",
+        "status": "qualified",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "The saved rating used a different rubric; reassessment under job-fitment-check is pending.",
-          "Awaiting the current approved career-fit assessment."
+          "Remote work not confirmed; confirm with the employer."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -9505,13 +9501,13 @@
           "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/353454",
           "reason": "Published annual base maximum meets $100K."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "strong",
+        "fit_reason": "The current fitment skill supports this role; the private assessment records evidence and caveats. Published base salary range verified; bonus, equity and benefits are additional.",
+        "assessment_date": "2026-12-12T06:42:02.673396+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "processing"
+        "processing_stage": "complete"
       }
     },
     {
@@ -209193,10 +209189,9 @@
     }
   ],
   "counts": {
-    "processing": 6,
-    "qualified": 828,
-    "excluded": 2037,
-    "assessment_pending": 417,
+    "assessment_pending": 420,
+    "qualified": 830,
+    "excluded": 2038,
     "unassessed": 227,
     "closed": 30
   },
@@ -209255,35 +209250,35 @@
     "posting_checks_deferred": 354
   },
   "publication_changes": {
-    "previous_qualified": 828,
-    "current_qualified": 828,
+    "previous_qualified": 830,
+    "current_qualified": 830,
     "removed": []
   },
   "processing": {
-    "complete": 2895,
-    "waiting": 2,
-    "processing": 6,
+    "complete": 2898,
+    "waiting": 5,
+    "processing": 0,
     "blocked": 0,
     "outside_scope": 415,
     "unassessed": 227,
     "total": 3545,
-    "finished": 3537,
-    "percent": 99.8,
+    "finished": 3540,
+    "percent": 99.9,
     "new_arrivals": 0,
     "started_at": "2026-12-12T06:40:56.656671+00:00",
     "status": "processing",
     "assessment": {
-      "attempted": 114,
-      "completed": 101,
-      "seconds": 164.35,
-      "completed_per_minute": 36.87,
+      "attempted": 30,
+      "completed": 25,
+      "seconds": 161.66,
+      "completed_per_minute": 9.28,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 8
+      "verification_checked": 3
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-12T06:43:02.922087+00:00",
+  "assessment_updated_at": "2026-12-12T06:43:54.580513+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
