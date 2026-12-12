@@ -8,13 +8,13 @@
   "counts": {
     "found": 63,
     "eligible": 21,
-    "completed": 15,
+    "completed": 17,
     "strong": 3,
     "middle": 9,
-    "pass": 3,
+    "pass": 5,
     "waiting": 0,
     "processing": 0,
-    "blocked": 6,
+    "blocked": 4,
     "excluded": 42,
     "unverified_links": 0
   },
@@ -686,9 +686,9 @@
       "source": "workday",
       "job_snapshot_hash": "0ac2c5f0e26e0410b88e58584cce85750de05d0b988137e4a92c9c4a26f073e3",
       "eligible": true,
-      "status": "blocked",
-      "reason": "Paid retry budget exhausted; review required.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:walmart:/job/USA-J-Street-Offices-Suite-B-AR-BENTONVILLE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2729069-2",
@@ -697,9 +697,9 @@
       "source": "workday",
       "job_snapshot_hash": "bb239501a60a8002cae04d67141ce8982c59e31eb187cd52b0b607a59b5e8cb7",
       "eligible": true,
-      "status": "blocked",
-      "reason": "Paid retry budget exhausted; review required.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "workday:walmart:/job/USA-SUNNYVALE-TECH-CORNERS-CA-SUNNYVALE-Home-Office/XMLNAME--USA--Principal--Technical-Program-Manager_R-2728371-1",
@@ -1382,21 +1382,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-12T07:28:40.044556+00:00",
+  "checked_at": "2026-12-12T07:29:32.568870+00:00",
   "legacy_backlog": {
-    "assessed": 626,
+    "assessed": 628,
     "pending": 0,
-    "unresolved": 99,
+    "unresolved": 97,
     "in_progress": 0,
     "total": 725,
     "strong": 95
   },
-  "batch_id": "5d499f188179b1a3017f33564395b2e7e7da55304cf79272443f9e770283ca9e",
+  "batch_id": "a399aa15b3fd359763a2b036ce85801fac21facee49432f573ebb8ae4201c678",
   "status": "blocked",
   "input_blobs": {
     "jobs.json": "caf15fd4da6a71992ae31aaf1fb8c9bfd7a6db17",
-    "fit_scores.json": "fba2995428fe0e1b0e22d80f25f292b10bdccf49",
-    "fit_backfill.json": "dc16556c600d067afdffb1e153ee84f856724e22",
+    "fit_scores.json": "8fbcab5d7990c7fe065ca51d7b3489b7bcc35e95",
+    "fit_backfill.json": "818f64ea061f3acf63b146779ad40123302633b6",
     "meta.json": "5fd75373be3aea9a3444b3fe0d907dfb9494e087"
   }
 }
