@@ -17,12 +17,13 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -49,7 +50,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -270,12 +271,10 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -296,13 +295,13 @@
           "source_url": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Indiana---Indianapolis/Program-Manager--Research---Insights_JR371287",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-12T06:47:22.106076+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -1456,12 +1455,10 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "excluded",
         "recovery_pending": false,
         "reasons": [
-          "Remote work not confirmed; confirm with the employer.",
-          "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Confirmed exclusion in a central required qualification."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -1482,13 +1479,13 @@
           "source_url": "https://stripe.com/jobs/search?gh_jid=8475690",
           "reason": "Applicable published annual USD base salary is unverified."
         },
-        "fit": "pending",
-        "fit_reason": "",
-        "assessment_date": null,
+        "fit": "pass",
+        "fit_reason": "Confirmed exclusion in a central required qualification.",
+        "assessment_date": "2026-12-12T06:47:22.106076+00:00",
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "senior",
-        "processing_stage": "waiting"
+        "processing_stage": "complete"
       }
     },
     {
@@ -2564,12 +2561,13 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
           "Pay not published in the captured posting; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Pay not published in captured posting",
@@ -2596,7 +2594,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "individual_contributor",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -2835,11 +2833,12 @@
       "last_seen_at": "2026-12-12T06:01:15.113191+00:00",
       "aliases": [],
       "remote": {
-        "status": "assessment_pending",
+        "status": "unassessed",
         "recovery_pending": false,
         "reasons": [
           "Remote work not confirmed; confirm with the employer.",
-          "Awaiting the current approved career-fit assessment."
+          "Awaiting the current approved career-fit assessment.",
+          "No validated result; private retry ledger retained."
         ],
         "notes": [
           "Remote work not confirmed"
@@ -2874,7 +2873,7 @@
         "company_stage": "unknown",
         "startup_sources": [],
         "seniority": "staff_principal",
-        "processing_stage": "waiting"
+        "processing_stage": "unassessed"
       }
     },
     {
@@ -209189,11 +209188,11 @@
     }
   ],
   "counts": {
-    "assessment_pending": 420,
+    "unassessed": 230,
     "qualified": 830,
-    "excluded": 2038,
-    "unassessed": 227,
-    "closed": 30
+    "excluded": 2040,
+    "closed": 30,
+    "assessment_pending": 415
   },
   "coverage": {
     "sources": {
@@ -209255,30 +209254,30 @@
     "removed": []
   },
   "processing": {
-    "complete": 2898,
-    "waiting": 5,
+    "complete": 2900,
+    "waiting": 0,
     "processing": 0,
     "blocked": 0,
     "outside_scope": 415,
-    "unassessed": 227,
+    "unassessed": 230,
     "total": 3545,
-    "finished": 3540,
-    "percent": 99.9,
+    "finished": 3545,
+    "percent": 100.0,
     "new_arrivals": 0,
     "started_at": "2026-12-12T06:40:56.656671+00:00",
-    "status": "processing",
+    "status": "complete",
     "assessment": {
-      "attempted": 30,
-      "completed": 25,
-      "seconds": 161.66,
-      "completed_per_minute": 9.28,
+      "attempted": 5,
+      "completed": 2,
+      "seconds": 67.21,
+      "completed_per_minute": 1.79,
       "workers": 24,
       "scheduling": "rolling",
-      "verification_checked": 3
+      "verification_checked": 0
     },
     "pause_reason": null
   },
-  "assessment_updated_at": "2026-12-12T06:47:01.533496+00:00",
+  "assessment_updated_at": "2026-12-12T06:48:00.488962+00:00",
   "fitment_policy": {
     "source_name": "job-fitment-check.md",
     "fitment_skill_hash": "07e50acf3bd06b22bb4ddd7e2f6ced730121641cceccfb7ad615b42370c72c8d",
