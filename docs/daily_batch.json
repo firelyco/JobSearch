@@ -13,8 +13,8 @@
     "middle": 3,
     "pass": 1,
     "waiting": 12,
-    "processing": 12,
-    "blocked": 0,
+    "processing": 8,
+    "blocked": 4,
     "excluded": 32,
     "unverified_links": 0
   },
@@ -103,8 +103,8 @@
       "source": "apple",
       "job_snapshot_hash": "f41e277dce03778e626cf20b3ce6f4ea08b425505c9bda347f92b641b6435d9a",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -444,8 +444,8 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "aad6e57e8d916608f40d761baee36023757aad77e73e43a7ec5fc7a6047c59b1",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -653,8 +653,8 @@
       "source": "workday",
       "job_snapshot_hash": "0ac2c5f0e26e0410b88e58584cce85750de05d0b988137e4a92c9c4a26f073e3",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -664,8 +664,8 @@
       "source": "workday",
       "job_snapshot_hash": "bb239501a60a8002cae04d67141ce8982c59e31eb187cd52b0b607a59b5e8cb7",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "status": "blocked",
+      "reason": "Paid retry budget exhausted; review required.",
       "verdict": null
     },
     {
@@ -1354,21 +1354,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-12T06:25:11.251620+00:00",
+  "checked_at": "2026-12-12T06:26:12.663747+00:00",
   "legacy_backlog": {
     "assessed": 615,
     "pending": 58,
-    "unresolved": 92,
-    "in_progress": 12,
+    "unresolved": 96,
+    "in_progress": 8,
     "total": 777,
     "strong": 92
   },
-  "batch_id": "a30b9c5318b62b179dc61f5231eeb9c36a129fc81ef85095702b6c20fe60d18b",
+  "batch_id": "42209888560e971582fd83f6cdc73a927fb08f74dc8b558e31f62b5016a1c501",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5168460ef6b1e2783f549dacedfa6ddaea53ffb7",
-    "fit_scores.json": "c1058e5df0052d3aab7cccd038a1a01c0269c05b",
-    "fit_backfill.json": "de734a984bc33fdd7ea5ddfde32cde353edef8e3",
+    "fit_scores.json": "71a505524aae5d09d2ab1d807ae13eae91358c7b",
+    "fit_backfill.json": "fc78ff6cecc5d3a5a535d4933a1b3cfe3f7f3618",
     "meta.json": "6eb55a21c4e7c754a75073080a1a11e7f852589a"
   }
 }
