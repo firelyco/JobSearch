@@ -7,15 +7,15 @@
   "collection_at": "2026-12-12T06:01:15.113191+00:00",
   "counts": {
     "found": 60,
-    "eligible": 30,
-    "completed": 1,
+    "eligible": 28,
+    "completed": 4,
     "strong": 0,
-    "middle": 1,
-    "pass": 0,
-    "waiting": 18,
-    "processing": 11,
+    "middle": 3,
+    "pass": 1,
+    "waiting": 12,
+    "processing": 12,
     "blocked": 0,
-    "excluded": 30,
+    "excluded": 32,
     "unverified_links": 0
   },
   "members": [
@@ -91,9 +91,9 @@
       "url": "https://www.amazon.jobs/en/jobs/10627449/sr-technical-program-manager-silicon-npi-amazon-leo",
       "source": "amazon_jobs",
       "job_snapshot_hash": "9ea6de5465e226ddbe2561d48af7910300881203644ca1aca426fb61e3e185ba",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -191,9 +191,9 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "6658b14d122ace2f80f6928ba005edb4a57d73a77a3b20b4d389a0feaa03044c",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "pass"
     },
     {
       "key": "arbeitnow:BLP Digital AG:senior-enterprise-ae-london-494515",
@@ -433,7 +433,7 @@
       "source": "arbeitnow",
       "job_snapshot_hash": "bad6a3dbd5cb0dbed5ef3c1775c86b973d5e5e7995f22c90ba1d93f8bf7e8c58",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -477,7 +477,7 @@
       "source": "ashby",
       "job_snapshot_hash": "7ff3310b07187aa24d6a021ea221d45ce684190022a4ef88b66fbd7e38b8476f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -488,9 +488,9 @@
       "source": "ashby",
       "job_snapshot_hash": "f52e188d8245aa416efbb551dd7391764ad3a2b87adb874aec4b725871cd9fa6",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "google:google:108809072240665286",
@@ -499,7 +499,7 @@
       "source": "google",
       "job_snapshot_hash": "bf8cc7809dc58081b07558b110439aed68caecfbfede9f3118b48074793f0cf0",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -510,7 +510,7 @@
       "source": "google",
       "job_snapshot_hash": "3af022dc963777c54c6ac8b264f5b454c53a5c575ab9772655c59092f6f6819d",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -521,7 +521,7 @@
       "source": "google",
       "job_snapshot_hash": "23024e9a203bbd7a495a988b2d175eaa6715a0bee89a3ef329e6c3e6f24df639",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -564,9 +564,9 @@
       "url": "https://job-boards.greenhouse.io/atoms/jobs/8959610002",
       "source": "greenhouse",
       "job_snapshot_hash": "8fc55cb42cbf61ffeb66e573efe12888032353891d8adbad0c957831a3518210",
-      "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
+      "eligible": false,
+      "status": "excluded",
+      "reason": "Outside agreed assessment criteria.",
       "verdict": null
     },
     {
@@ -609,7 +609,7 @@
       "source": "microsoft",
       "job_snapshot_hash": "ab570a0ef605604519d701b98f409994fcd6780c06b18fc0822099099e97379f",
       "eligible": true,
-      "status": "waiting",
+      "status": "processing",
       "reason": "Unfinished assessment.",
       "verdict": null
     },
@@ -620,9 +620,9 @@
       "source": "microsoft",
       "job_snapshot_hash": "1f97bc8129793e43c8791f19828d50095475f9a672e42dd6b2b7cf93d920ea67",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "middle"
     },
     {
       "key": "oracle_cloud:oracle:353454",
@@ -1354,21 +1354,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-12T06:24:09.341280+00:00",
+  "checked_at": "2026-12-12T06:25:11.251620+00:00",
   "legacy_backlog": {
-    "assessed": 612,
-    "pending": 64,
+    "assessed": 615,
+    "pending": 58,
     "unresolved": 92,
-    "in_progress": 11,
-    "total": 779,
+    "in_progress": 12,
+    "total": 777,
     "strong": 92
   },
-  "batch_id": "010292faeb83c433f0878c206caf948fea4deb5ae2c7985a4130d803849f7352",
+  "batch_id": "a30b9c5318b62b179dc61f5231eeb9c36a129fc81ef85095702b6c20fe60d18b",
   "status": "assessing",
   "input_blobs": {
     "jobs.json": "5168460ef6b1e2783f549dacedfa6ddaea53ffb7",
-    "fit_scores.json": "37ecfcbc373af19bbd469a7a3adf292ba135f182",
-    "fit_backfill.json": "da7e13e997f6e9f0f989cbb8fc3d4290c0ab71af",
+    "fit_scores.json": "c1058e5df0052d3aab7cccd038a1a01c0269c05b",
+    "fit_backfill.json": "de734a984bc33fdd7ea5ddfde32cde353edef8e3",
     "meta.json": "6eb55a21c4e7c754a75073080a1a11e7f852589a"
   }
 }
