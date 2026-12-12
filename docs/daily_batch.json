@@ -8,12 +8,12 @@
   "counts": {
     "found": 62,
     "eligible": 20,
-    "completed": 14,
-    "strong": 2,
+    "completed": 15,
+    "strong": 3,
     "middle": 9,
     "pass": 3,
     "waiting": 0,
-    "processing": 1,
+    "processing": 0,
     "blocked": 5,
     "excluded": 42,
     "unverified_links": 0
@@ -598,9 +598,9 @@
       "source": "lever",
       "job_snapshot_hash": "52d0f2d67e94013577946838c261c531b724abb9c71d19d7ca3a10b3b3ff8b33",
       "eligible": true,
-      "status": "processing",
-      "reason": "Unfinished assessment.",
-      "verdict": null
+      "status": "completed",
+      "reason": "Existing validated result reused.",
+      "verdict": "strong"
     },
     {
       "key": "microsoft:microsoft:1970393557008741",
@@ -1366,21 +1366,21 @@
       "status": "failed"
     }
   ],
-  "checked_at": "2026-12-12T06:57:05.642034+00:00",
+  "checked_at": "2026-12-12T06:57:47.457468+00:00",
   "legacy_backlog": {
-    "assessed": 622,
+    "assessed": 626,
     "pending": 0,
-    "unresolved": 97,
-    "in_progress": 5,
+    "unresolved": 98,
+    "in_progress": 0,
     "total": 724,
-    "strong": 94
+    "strong": 95
   },
-  "batch_id": "0c888d51ce136fb9ab61f09570e9c30323f2645bc3a2e44d343e25344ffac738",
-  "status": "assessing",
+  "batch_id": "ccece679fc5cec0cf94f6c12feb1d52f9a65e2f30ba5e163037499f0e12e12c9",
+  "status": "blocked",
   "input_blobs": {
     "jobs.json": "3d8e17336319384cd494ff73b653437b4aa80270",
-    "fit_scores.json": "9e2f4ed18a68e4d8b7ee1f8dbffcc2c0d17b7e68",
-    "fit_backfill.json": "a1ace89863b567d894538f2f47a800cca3717018",
+    "fit_scores.json": "c6dc7b7c0ee7fb3a0833b43941616ec00362aafd",
+    "fit_backfill.json": "808a7ab55dfe49270bda2b749db881da284627a1",
     "meta.json": "b3dfaf909540304c175400ed7d2d1be51771f10e"
   }
 }
